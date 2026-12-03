@@ -1,0 +1,18 @@
+{
+  "name": "SOULBOUND: พันธสัญญาอสูรบรรพกาล",
+  "short_name": "SOULBOUND",
+  "description": "16-Bit Dark-Fantasy Monster-Taming Web RPG (371 Species · 30 Zones)",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050812",
+  "theme_color": "#050812",
+  "icons": [
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

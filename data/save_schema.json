@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SOULBOUND Web RPG Save File Schema",
+  "type": "object",
+  "required": ["schema_version", "saved_at", "playtime_seconds", "player", "world", "party", "storage_box", "inventory", "bestiary", "quests", "settings"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "saved_at": { "type": "string" },
+    "playtime_seconds": { "type": "integer", "minimum": 0 },
+    "player": {
+      "type": "object",
+      "required": ["name", "guild_rank", "gold", "pact_alignment", "faction_rep"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "guild_rank": { "type": "string", "enum": ["Bronze", "Silver", "Gold", "Platinum", "Sovereign"] },
+        "gold": { "type": "integer", "minimum": 0 },
+        "pact_alignment": { "type": "integer", "minimum": -100, "maximum": 100, "description": "Positive = Resonance, Negative = Dominion" },
+        "faction_rep": {
+          "type": "object",
+          "properties": {
+            "iron_empire": { "type": "integer" },
+            "solar_inquisition": { "type": "integer" },
+            "wild_covenant": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": ["current_zone_id", "x", "y", "facing", "in_game_minutes", "active_act", "unlocked_zones", "opened_chests", "defeated_battles", "explored_tiles"],
+      "properties": {
+        "current_zone_id": { "type": "string" },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "facing": { "type": "string", "enum": ["up", "down", "left", "right"] },
+        "in_game_minutes": { "type": "integer", "minimum": 0, "maximum": 1439, "description": "0..1439 (00:00..23:59; Midnight = 0..59)" },
+        "active_act": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "unlocked_zones": { "type": "array", "items": { "type": "string" } },
+        "opened_chests": { "type": "array", "items": { "type": "string" } },
+        "defeated_battles": { "type": "array", "items": { "type": "string" } },
+        "explored_tiles": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "integer" } } }
+      }
+    },
+    "party": {
+      "type": "array",
+      "maxItems": 6,
+      "items": { "$ref": "#/$defs/monster_instance" }
+    },
+    "storage_box": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/monster_instance" }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "qty"],
+        "properties": {
+          "item_id": { "type": "string" },
+          "qty": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "bestiary": {
+      "type": "object",
+      "required": ["seen_species", "caught_species", "shiny_species"],
+      "properties": {
+        "seen_species": { "type": "array", "items": { "type": "string" } },
+        "caught_species": { "type": "array", "items": { "type": "string" } },
+        "shiny_species": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "quests": {
+      "type": "object",
+      "required": ["active_quest_ids", "completed_quest_ids", "story_flags"],
+      "properties": {
+        "active_quest_ids": { "type": "array", "items": { "type": "string" } },
+        "completed_quest_ids": { "type": "array", "items": { "type": "string" } },
+        "story_flags": { "type": "object" }
+      }
+    },
+    "town_projects": {
+      "type": "object",
+      "properties": {
+        "expedition": {
+          "type": "object",
+          "required": ["quest_id", "monster", "steps_left"],
+          "properties": {
+            "quest_id": { "type": "string" },
+            "monster": { "$ref": "#/$defs/monster_instance" },
+            "steps_left": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "tower": {
+      "type": "object",
+      "properties": {
+        "run_cleared": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "best_floor": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "completed_runs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "achievements": {
+      "type": "object",
+      "properties": {
+        "visited_zone_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "claimed_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+        "high_trust_duo_win": { "type": "boolean" },
+        "equipped_title": { "type": ["string", "null"] },
+        "equipped_frame": { "type": ["string", "null"] },
+        "equipped_badge": { "type": ["string", "null"] }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "default_arena_format": { "type": "string", "enum": ["1v1", "2v2"] },
+        "enforce_soul_capacity": { "type": "boolean" },
+        "bgm_volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sfx_volume": { "type": "number", "minimum": 0, "maximum": 1 },
+        "fog_of_war": { "type": "boolean" },
+        "text_speed": { "type": "string", "enum": ["normal", "fast", "instant"] }
+      }
+    }
+  },
+  "$defs": {
+    "stat_block": {
+      "type": "object",
+      "required": ["hp", "atk", "def", "spa", "spd", "spe"],
+      "properties": {
+        "hp": { "type": "integer", "minimum": 0, "maximum": 252 },
+        "atk": { "type": "integer", "minimum": 0, "maximum": 252 },
+        "def": { "type": "integer", "minimum": 0, "maximum": 252 },
+        "spa": { "type": "integer", "minimum": 0, "maximum": 252 },
+        "spd": { "type": "integer", "minimum": 0, "maximum": 252 },
+        "spe": { "type": "integer", "minimum": 0, "maximum": 252 }
+      }
+    },
+    "monster_instance": {
+      "type": "object",
+      "required": ["uid", "species_id", "stage", "is_shiny", "level", "exp", "nature_id", "ability_slot", "ivs", "evs", "current_hp", "primary_status", "trust", "held_item_id", "moves", "ritual_path"],
+      "properties": {
+        "uid": { "type": "string" },
+        "species_id": { "type": "string", "pattern": "^[0-9]{3}$" },
+        "stage": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "is_shiny": { "type": "boolean", "description": "Rare alternate-color Soul-Glint variant (base 1/512 odds)" },
+        "nickname": { "type": ["string", "null"] },
+        "level": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "exp": { "type": "integer", "minimum": 0 },
+        "nature_id": { "type": "string" },
+        "ability_slot": { "type": "string", "enum": ["primary", "secondary", "hidden"] },
+        "ivs": { "$ref": "#/$defs/stat_block" },
+        "evs": { "$ref": "#/$defs/stat_block" },
+        "current_hp": { "type": "integer", "minimum": 0 },
+        "primary_status": { "type": ["string", "null"], "enum": ["Burn", "Frostbite", "Shock", "Toxic", "Curse", null] },
+        "trust": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "held_item_id": { "type": ["string", "null"] },
+        "ritual_path": { "type": ["string", "null"], "enum": ["Light", "Dark", "Neutral", null] },
+        "caught_zone_id": { "type": "string" },
+        "caught_with_item_id": { "type": "string" },
+        "moves": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["skill_id", "pp", "max_pp"],
+            "properties": {
+              "skill_id": { "type": "string" },
+              "pp": { "type": "integer", "minimum": 0 },
+              "max_pp": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "default_new_game_save": {
+    "schema_version": "1.0.0",
+    "saved_at": "2026-01-01T00:00:00Z",
+    "playtime_seconds": 0,
+    "player": {
+      "name": "Soul-Binder",
+      "guild_rank": "Bronze",
+      "gold": 500,
+      "pact_alignment": 0,
+      "faction_rep": { "iron_empire": 0, "solar_inquisition": 0, "wild_covenant": 0 }
+    },
+    "world": {
+      "current_zone_id": "zone_border_town",
+      "x": 26,
+      "y": 15,
+      "facing": "down",
+      "in_game_minutes": 540,
+      "active_act": 1,
+      "unlocked_zones": ["zone_border_town"],
+      "opened_chests": [],
+      "defeated_battles": [],
+      "explored_tiles": {}
+    },
+    "party": [],
+    "storage_box": [],
+    "inventory": [
+      { "item_id": "pact_basic_ring", "qty": 10 },
+      { "item_id": "med_herb_salve", "qty": 5 }
+    ],
+    "bestiary": { "seen_species": [], "caught_species": [], "shiny_species": [] },
+    "quests": {
+      "active_quest_ids": ["mq_a1_01_awakening"],
+      "completed_quest_ids": [],
+      "story_flags": {
+        "act1_started": false,
+        "starter_chosen": false,
+        "guild_rank": "Bronze",
+        "ending_choice": "none"
+      }
+    },
+    "settings": {
+      "default_arena_format": "2v2",
+      "enforce_soul_capacity": false,
+      "bgm_volume": 0.6,
+      "sfx_volume": 0.8,
+      "fog_of_war": true,
+      "text_speed": "fast"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "elements": [
+    "Fire", "Water", "Plant", "Earth", "Wind",
+    "Ice", "Lightning", "Poison", "Light", "Dark"
+  ],
+  "matrix": {
+    "Fire":      { "Fire": 0.5, "Water": 0.5, "Plant": 2.0, "Earth": 0.5, "Wind": 1.0, "Ice": 2.0, "Lightning": 1.0, "Poison": 1.0, "Light": 1.0, "Dark": 1.0 },
+    "Water":     { "Fire": 2.0, "Water": 0.5, "Plant": 0.5, "Earth": 2.0, "Wind": 1.0, "Ice": 0.5, "Lightning": 1.0, "Poison": 1.0, "Light": 1.0, "Dark": 1.0 },
+    "Plant":     { "Fire": 0.5, "Water": 2.0, "Plant": 0.5, "Earth": 2.0, "Wind": 0.5, "Ice": 1.0, "Lightning": 1.0, "Poison": 0.5, "Light": 1.0, "Dark": 1.0 },
+    "Earth":     { "Fire": 2.0, "Water": 1.0, "Plant": 0.5, "Earth": 1.0, "Wind": 0.5, "Ice": 1.0, "Lightning": 2.0, "Poison": 2.0, "Light": 1.0, "Dark": 1.0 },
+    "Wind":      { "Fire": 1.0, "Water": 1.0, "Plant": 2.0, "Earth": 1.0, "Wind": 0.5, "Ice": 0.5, "Lightning": 0.5, "Poison": 2.0, "Light": 1.0, "Dark": 1.0 },
+    "Ice":       { "Fire": 0.5, "Water": 0.5, "Plant": 2.0, "Earth": 2.0, "Wind": 2.0, "Ice": 0.5, "Lightning": 1.0, "Poison": 1.0, "Light": 1.0, "Dark": 1.0 },
+    "Lightning": { "Fire": 1.0, "Water": 2.0, "Plant": 0.5, "Earth": 0.5, "Wind": 2.0, "Ice": 1.0, "Lightning": 0.5, "Poison": 1.0, "Light": 1.0, "Dark": 1.0 },
+    "Poison":    { "Fire": 1.0, "Water": 1.0, "Plant": 2.0, "Earth": 0.5, "Wind": 0.5, "Ice": 1.0, "Lightning": 1.0, "Poison": 0.5, "Light": 2.0, "Dark": 1.0 },
+    "Light":     { "Fire": 1.0, "Water": 1.0, "Plant": 1.0, "Earth": 1.0, "Wind": 1.0, "Ice": 1.0, "Lightning": 1.0, "Poison": 0.5, "Light": 0.5, "Dark": 2.0 },
+    "Dark":      { "Fire": 1.0, "Water": 1.0, "Plant": 1.0, "Earth": 1.0, "Wind": 1.0, "Ice": 1.0, "Lightning": 1.0, "Poison": 1.0, "Light": 2.0, "Dark": 0.5 }
+  },
+  "status_conditions": [
+    {
+      "status_id": "Burn",
+      "name_th": "เผาไหม้",
+      "element_id": "Fire",
+      "status_type": "primary",
+      "effect_summary": "เสีย HP 1/16 ทุกสิ้นเทิร์น และลดดาเมจกายภาพ (Physical) ที่ทำได้ลง 50% (ธาตุ Fire ต้านทาน)",
+      "mechanics": { "dot_fraction": 0.0625, "physical_damage_mult": 0.5, "catch_bonus": 1.5, "immune_elements": ["Fire"] }
+    },
+    {
+      "status_id": "Frostbite",
+      "name_th": "กัดกร่อนเยือกแข็ง",
+      "element_id": "Ice",
+      "status_type": "primary",
+      "effect_summary": "เสีย HP 1/16 ทุกสิ้นเทิร์น และลดดาเมจเวท (Special) ที่ทำได้ลง 50% (ธาตุ Ice ต้านทาน)",
+      "mechanics": { "dot_fraction": 0.0625, "special_damage_mult": 0.5, "catch_bonus": 1.5, "immune_elements": ["Ice"] }
+    },
+    {
+      "status_id": "Shock",
+      "name_th": "ช็อตไฟฟ้า",
+      "element_id": "Lightning",
+      "status_type": "primary",
+      "effect_summary": "ลด SPE ลง 50% และมีโอกาส 25% ที่จะชะงักไม่สามารถออกท่าในเทิร์นนั้น (ธาตุ Lightning ต้านทาน)",
+      "mechanics": { "spe_mult": 0.5, "skip_turn_chance": 0.25, "catch_bonus": 1.5, "immune_elements": ["Lightning"] }
+    },
+    {
+      "status_id": "Toxic",
+      "name_th": "พิษร้ายแรง",
+      "element_id": "Poison",
+      "status_type": "primary",
+      "effect_summary": "เสีย HP เพิ่มทวีคูณทุกสิ้นเทิร์น (1/16, 2/16, 3/16... สูงสุด 8/16) (ธาตุ Poison และเผ่า Cursed ต้านทาน)",
+      "mechanics": { "dot_base_fraction": 0.0625, "escalating": true, "max_stacks": 8, "catch_bonus": 1.5, "immune_elements": ["Poison"], "immune_tribes": ["Cursed"] }
+    },
+    {
+      "status_id": "Curse",
+      "name_th": "คำสาปเลือด",
+      "element_id": "Dark",
+      "status_type": "primary",
+      "effect_summary": "เสีย HP 1/8 ทุกสิ้นเทิร์น และลดประสิทธิภาพการฟื้นฟู HP ทั้งหมดลง 50% (ธาตุ Dark ต้านทาน)",
+      "mechanics": { "dot_fraction": 0.125, "healing_received_mult": 0.5, "catch_bonus": 2.0, "immune_elements": ["Dark"] }
+    },
+    {
+      "status_id": "Soaked",
+      "name_th": "เปียกโชก",
+      "element_id": "Water",
+      "status_type": "volatile",
+      "effect_summary": "คงอยู่ 3 เทิร์น: รับดาเมจธาตุ Lightning แรงขึ้น 1.5x และใช้ท่าธาตุ Fire เบาลง 50%",
+      "mechanics": { "duration_turns": 3, "incoming_lightning_mult": 1.5, "outgoing_fire_mult": 0.5 }
+    },
+    {
+      "status_id": "Root",
+      "name_th": "รากพันธนาการ",
+      "element_id": "Plant",
+      "status_type": "volatile",
+      "effect_summary": "คงอยู่ 3 เทิร์น: ไม่สามารถสลับตัวออกจากสนาม (Trap) และลดความแม่นยำการหลบหลีก",
+      "mechanics": { "duration_turns": 3, "prevent_switch": true }
+    },
+    {
+      "status_id": "Sunder",
+      "name_th": "เกราะแตก",
+      "element_id": "Earth",
+      "status_type": "volatile",
+      "effect_summary": "ลด DEF -1 ขั้นทันที และทำลายสถานะ Protect / ม่านป้องกันบนสนาม",
+      "mechanics": { "def_stage_delta": -1, "breaks_protect_and_screens": true }
+    },
+    {
+      "status_id": "Stagger",
+      "name_th": "ชะงักงัน",
+      "element_id": "Wind",
+      "status_type": "volatile",
+      "effect_summary": "Flinch: ยกเลิกแอ็กชันของเป้าหมายในเทิร์นนั้นหากโดนก่อนเป้าหมายออกท่า",
+      "mechanics": { "duration_turns": 1, "flinch": true }
+    },
+    {
+      "status_id": "Blind",
+      "name_th": "พร่ามัว",
+      "element_id": "Light",
+      "status_type": "volatile",
+      "effect_summary": "ลด Accuracy ของเป้าหมายลง 1 ขั้น (สูงสุด -6 ขั้น)",
+      "mechanics": { "acc_stage_delta": -1 }
+    },
+    {
+      "status_id": "Bleed",
+      "name_th": "เลือดออก",
+      "element_id": null,
+      "status_type": "volatile",
+      "effect_summary": "คงอยู่ 3 เทิร์น: เสีย HP 1/12 ทุกครั้งที่ใช้ท่าสัมผัสตัว (Contact) และโดนเผ่า Beast ตีแรงขึ้น 20% (เผ่า Cursed ต้านทาน)",
+      "mechanics": { "duration_turns": 3, "contact_recoil_fraction": 0.0833, "incoming_beast_mult": 1.2, "immune_tribes": ["Cursed"] }
+    }
+  ]
+}

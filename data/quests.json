@@ -1,0 +1,1867 @@
+{
+    "story_flags":  [
+                        {
+                            "flag_id":  "rescue_mistwood_safe",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ช่วย Manecub ได้แล้ว"
+                        },
+                        {
+                            "flag_id":  "rescue_meadow_safe",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ช่วย Dashcub ได้แล้ว"
+                        },
+                        {
+                            "flag_id":  "rescue_river_safe",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ช่วย Kelpshell ได้แล้ว"
+                        },
+                        {
+                            "flag_id":  "border_training_yard_restored",
+                            "category":  "feature",
+                            "default_value":  "false",
+                            "description":  "ซ่อมลานฝึกเมืองชายแดนเสร็จแล้ว"
+                        },
+                        {
+                            "flag_id":  "act1_started",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "เริ่มเกมและได้รับรอยสลักพันธสัญญาเลือดที่ค่ายสมาคม"
+                        },
+                        {
+                            "flag_id":  "starter_chosen",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "เลือกอสูรเริ่มต้น 1 ใน 3 (001/002/003) แล้ว"
+                        },
+                        {
+                            "flag_id":  "binding_tutorial_done",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "ผ่านการฝึกจับอสูรป่ากับวาร์เรนและลิเลียน่าที่ Route 1"
+                        },
+                        {
+                            "flag_id":  "maren_pen_unlocked",
+                            "category":  "feature",
+                            "default_value":  "false",
+                            "description":  "ปลดล็อกสมุดพันธสัญญา (คลังเก็บอสูร) และบริการรักษาของป้ามาเรน"
+                        },
+                        {
+                            "flag_id":  "guild_rank",
+                            "category":  "progression",
+                            "default_value":  "Bronze",
+                            "description":  "แรงก์สมาคมผู้ผูกวิญญาณ: Bronze -\u003e Silver -\u003e Gold -\u003e Platinum -\u003e Sovereign"
+                        },
+                        {
+                            "flag_id":  "warden_garen_defeated",
+                            "category":  "boss",
+                            "default_value":  "false",
+                            "description":  "ผ่านบททดสอบ 2v2 ของกาเรน และเลื่อนเป็นแรงก์เงิน"
+                        },
+                        {
+                            "flag_id":  "act1_cursed_pin_found",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "ปราบบอสอสูรคลั่งและพบหมุดเหล็กต้องสาป ปลดล็อกองก์ 2"
+                        },
+                        {
+                            "flag_id":  "war_council_attended",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "เข้าร่วมโต๊ะเจรจา 3 ขั้วอำนาจที่ป้อมชายแดนเมืองหลวง"
+                        },
+                        {
+                            "flag_id":  "champ_valen_defeated",
+                            "category":  "boss",
+                            "default_value":  "false",
+                            "description":  "ชนะแชมเปี้ยนจักรวรรดิ วาเลน (ปลดล็อกพิธีกรรมขั้น 4 สายมืด)"
+                        },
+                        {
+                            "flag_id":  "champ_aurelia_defeated",
+                            "category":  "boss",
+                            "default_value":  "false",
+                            "description":  "ชนะแชมเปี้ยนศาสนจักร ออเรเลีย (ปลดล็อกพิธีกรรมขั้น 4 สายสว่าง)"
+                        },
+                        {
+                            "flag_id":  "champ_sylva_defeated",
+                            "category":  "boss",
+                            "default_value":  "false",
+                            "description":  "ชนะแชมเปี้ยนภาคีพงไพร ซิลวา (ปลดล็อกทางขึ้นเสาหลักที่ 3)"
+                        },
+                        {
+                            "flag_id":  "stage4_ritual_unlocked",
+                            "category":  "feature",
+                            "default_value":  "false",
+                            "description":  "ปลดล็อกพิธีกรรมวิวัฒนาการขั้น 4 ที่แคมป์ลิเลียน่า"
+                        },
+                        {
+                            "flag_id":  "monolith3_climax_done",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "จบศึกไคเรนและมัลคอร์ที่เสาหลักมานาต้นที่ 3 ปลดล็อกองก์ 3"
+                        },
+                        {
+                            "flag_id":  "kairen_allied",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "ช่วยชีวิตไคเรนกลางทะเลทรายออบซิเดียนและจับมือเป็นพันธมิตร"
+                        },
+                        {
+                            "flag_id":  "unbound_four_cleared",
+                            "category":  "boss",
+                            "default_value":  "false",
+                            "description":  "ผ่านด่าน 4 จตุรเทพผู้ไร้พันธะครบทั้ง 4 ทิศ"
+                        },
+                        {
+                            "flag_id":  "stage5_mythic_unlocked",
+                            "category":  "feature",
+                            "default_value":  "false",
+                            "description":  "ปลดล็อกแท่นบูชา Mythic Ascension ขั้น 5 (สกิล Domain)"
+                        },
+                        {
+                            "flag_id":  "pillar_glaciapard_cleared",
+                            "category":  "legendary",
+                            "default_value":  "false",
+                            "description":  "ผ่านบททดสอบผู้พิทักษ์เสาหลักเหมันต์ #355 Glaciapard"
+                        },
+                        {
+                            "flag_id":  "pillar_necromoth_cleared",
+                            "category":  "legendary",
+                            "default_value":  "false",
+                            "description":  "ผ่านบททดสอบผู้พิทักษ์เสาหลักรัตติกาล #356 Necromoth"
+                        },
+                        {
+                            "flag_id":  "pillar_heliosecre_cleared",
+                            "category":  "legendary",
+                            "default_value":  "false",
+                            "description":  "ผ่านบททดสอบผู้พิทักษ์เสาหลักสุริยัน #357 Heliosecre"
+                        },
+                        {
+                            "flag_id":  "pillar_ourocaiman_cleared",
+                            "category":  "legendary",
+                            "default_value":  "false",
+                            "description":  "ผ่านบททดสอบผู้พิทักษ์เสาหลักบาดาล #358 Ouro-Caiman"
+                        },
+                        {
+                            "flag_id":  "three_banners_truce",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "3 ขั้วอำนาจสงบศึกชั่วคราวเปิดทางเข้าสู่รอยแยกแกนโลก"
+                        },
+                        {
+                            "flag_id":  "primordial_raid_cleared",
+                            "category":  "boss",
+                            "default_value":  "false",
+                            "description":  "ปราบ 3 มหาอสูรบรรพกาล (#362–#364) ในศึก Multi-Phase Raid"
+                        },
+                        {
+                            "flag_id":  "malkor_final_defeated",
+                            "category":  "boss",
+                            "default_value":  "false",
+                            "description":  "เอาชนะมัลคอร์ในศึกตัดสินใจกลางรอยแยกแกนโลก"
+                        },
+                        {
+                            "flag_id":  "ending_choice",
+                            "category":  "ending",
+                            "default_value":  "none",
+                            "description":  "ฉากจบองก์ 4: none | seal_eternal (ผนึกมานาตลอดกาล) | new_covenant (หลอมรวมพันธสัญญาใหม่)"
+                        },
+                        {
+                            "flag_id":  "act5_endgame_unlocked",
+                            "category":  "story",
+                            "default_value":  "false",
+                            "description":  "ปลดล็อกท่าเรือตะวันตก ทวีปใหม่ และ Rift Expeditions"
+                        },
+                        {
+                            "flag_id":  "aethel_owl_cleared",
+                            "category":  "legendary",
+                            "default_value":  "false",
+                            "description":  "จบเควสต์ลับเที่ยงคืน พยานแห่งการทรยศ #365 Aethel-Owl"
+                        },
+                        {
+                            "flag_id":  "binding_tutorial_caught",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "จับอสูรป่าตัวแรกที่ชายป่าสนหมอก"
+                        },
+                        {
+                            "flag_id":  "council_scene_finished",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "เข้าฟังคำของผู้นำทั้งสามจนครบในฉากโต๊ะเจรจา"
+                        },
+                        {
+                            "flag_id":  "monolith_kairen_defeated",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ผ่านการดวลไคเรนที่เสาหลักมานาต้นที่ 3"
+                        },
+                        {
+                            "flag_id":  "silver_river_fishing_catches",
+                            "category":  "quest",
+                            "default_value":  "0",
+                            "description":  "จำนวนอสูร Aquatic หรือ Wyrm ธาตุน้ำที่จับได้ด้วยการตกปลาในลุ่มน้ำซิลเวอร์"
+                        },
+                        {
+                            "flag_id":  "border_apothecary_restored",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ฟื้นฟูโรงปรุงยาขั้นสูงของป้ามาเรนในเมืองชายแดนป่าสนหมอกแล้ว"
+                        },
+                        {
+                            "flag_id":  "border_soul_forge_restored",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ฟื้นฟูแท่นหลอมพันธสัญญาในเมืองชายแดนป่าสนหมอกแล้ว"
+                        },
+                        {
+                            "flag_id":  "epilogue_echo_cleared",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ปราบผู้คุมเสียงสะท้อนแห่งรอยแยกในบทเสริมหลังจบองก์ 5 แล้ว"
+                        },
+                        {
+                            "flag_id":  "epilogue_sentinels_cleared",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "ผ่านบททดสอบผู้เฝ้าประตูบรรพกาลในบทเสริมแล้ว"
+                        },
+                        {
+                            "flag_id":  "epilogue_rift_cleared",
+                            "category":  "quest",
+                            "default_value":  "false",
+                            "description":  "พิชิตบอสลับจักรพรรดิแห่งรอยแยกในบทเสริมหลังจบองก์ 5 สำเร็จแล้ว"
+                        }
+                    ],
+    "quests":  [
+                   {
+                       "quest_id":  "sq_rescue_mistwood",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  124,
+                       "title":  "กู้ภัย · ลูกอสูรใต้กิ่งไม้",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ไปช่วย Manecub ในพื้นที่เกิดเหตุ แล้วกลับมารายงานที่กระดานสมาคม",
+                       "reward_gold":  200,
+                       "reward_items":  [
+                                            "material_mistwood_timber",
+                                            "material_mistwood_timber"
+                                        ],
+                       "completion":  {
+                                          "flags":  [
+                                                        "rescue_mistwood_safe"
+                                                    ],
+                                          "rescue":  {
+                                                         "zone_id":  "zone_mistwood_outskirts",
+                                                         "npc_id":  "rescue_mistwood",
+                                                         "safe_flag":  "rescue_mistwood_safe",
+                                                         "name":  "Manecub",
+                                                         "hint":  "Manecub ติดอยู่ใต้กิ่งไม้ข้างทาง เก็บแรงไว้จนกว่าจะพาออกมาได้",
+                                                         "treatment_label":  "ใช้ยาสมุนไพรให้ Manecub มีแรงคลานออกมา",
+                                                         "treatment_item":  "med_herb_salve",
+                                                         "battle_label":  "ขับไล่ Venomsting ที่วนเฝ้าทางออก",
+                                                         "enemy_species_id":  "064",
+                                                         "enemy_level":  6
+                                                     }
+                                      }
+                   },
+                   {
+                       "quest_id":  "sq_rescue_meadow",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  125,
+                       "title":  "กู้ภัย · เสียงร้องในทุ่งหญ้า",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ไปช่วย Dashcub ในพื้นที่เกิดเหตุ แล้วกลับมารายงานที่กระดานสมาคม",
+                       "reward_gold":  300,
+                       "reward_items":  [
+                                            "material_foundation_stone",
+                                            "material_foundation_stone"
+                                        ],
+                       "completion":  {
+                                          "flags":  [
+                                                        "rescue_meadow_safe"
+                                                    ],
+                                          "rescue":  {
+                                                         "zone_id":  "zone_mistwood_meadow",
+                                                         "npc_id":  "rescue_meadow",
+                                                         "safe_flag":  "rescue_meadow_safe",
+                                                         "name":  "Dashcub",
+                                                         "hint":  "Dashcub ติดในพงหนามและมี Spurchick หวงถิ่นขวางทาง",
+                                                         "treatment_label":  "ใช้ยาสมุนไพรรักษาขาให้ Dashcub วิ่งออกมาได้",
+                                                         "treatment_item":  "med_herb_salve",
+                                                         "battle_label":  "ขับไล่ Spurchick แล้วเปิดทางให้ออกมา",
+                                                         "enemy_species_id":  "054",
+                                                         "enemy_level":  9
+                                                     }
+                                      }
+                   },
+                   {
+                       "quest_id":  "sq_rescue_river",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  126,
+                       "title":  "กู้ภัย · หลงกระแสน้ำเงิน",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen",
+                                            "binding_tutorial_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ไปช่วย Kelpshell ในพื้นที่เกิดเหตุ แล้วกลับมารายงานที่กระดานสมาคม",
+                       "reward_gold":  450,
+                       "reward_items":  [
+                                            "material_mistwood_timber",
+                                            "material_foundation_stone",
+                                            "pact_runic_sigil"
+                                        ],
+                       "completion":  {
+                                          "flags":  [
+                                                        "rescue_river_safe"
+                                                    ],
+                                          "rescue":  {
+                                                         "zone_id":  "zone_silver_river",
+                                                         "npc_id":  "rescue_river",
+                                                         "safe_flag":  "rescue_river_safe",
+                                                         "name":  "Kelpshell",
+                                                         "hint":  "Kelpshell ติดอยู่บนโขดหินริมแม่น้ำ Bandkrait ขวางทางที่ตื้นที่สุด",
+                                                         "treatment_label":  "ลงตามตลิ่งด้านข้างแล้วใช้ยาบำรุงให้ Kelpshell กลับลงน้ำได้",
+                                                         "treatment_item":  "med_alchemist_tonic",
+                                                         "battle_label":  "ขับไล่ Bandkrait เพื่อเปิดทางข้ามตื้น",
+                                                         "enemy_species_id":  "039",
+                                                         "enemy_level":  12
+                                                     }
+                                      }
+                   },
+                   {
+                       "quest_id":  "sq_border_training_yard",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  120,
+                       "title":  "ฟื้นฟูเมือง · ลานฝึกของทอร์ฟ",
+                       "giver_npc_id":  "torv",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+                                         "border_training_yard_restored"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "นำไม้สนหมอก 3 ชิ้นและหินฐาน 3 ก้อนมาส่งทอร์ฟ หาได้ที่ชายป่าสนหมอกหรือส่งอสูรออกสำรวจจากกระดานใกล้น้ำพุ",
+                       "reward_gold":  350,
+                       "reward_items":  [
+                                            "med_alchemist_tonic"
+                                        ],
+                       "completion":  {
+                                          "deliver_items":  {
+                                                                "material_mistwood_timber":  3,
+                                                                "material_foundation_stone":  3
+                                                            },
+                                          "material_sources":  {
+                                                                   "material_mistwood_timber":  {
+                                                                                                    "zone_id":  "zone_mistwood_outskirts",
+                                                                                                    "chest_id":  "chest_project_timber"
+                                                                                                },
+                                                                   "material_foundation_stone":  {
+                                                                                                     "zone_id":  "zone_mistwood_outskirts",
+                                                                                                     "chest_id":  "chest_project_stone"
+                                                                                                 }
+                                                               }
+                                      }
+                   },
+                   {
+                       "quest_id":  "sq_border_apothecary",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  127,
+                       "title":  "ฟื้นฟูเมือง · โรงปรุงยาขั้นสูงของป้ามาเรน",
+                       "giver_npc_id":  "maren",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "maren_pen_unlocked"
+                                        ],
+                       "set_flags":  [
+                                         "border_apothecary_restored"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "นำไม้สนหมอก 3 ชิ้นและหินฐาน 2 ก้อนมาส่งป้ามาเรน เพื่อเปิดโต๊ะปรุงยาและม้วนพันธสัญญาขั้นสูง",
+                       "reward_gold":  900,
+                       "reward_items":  [
+                                            "med_full_draught",
+                                            "repel_super_incense"
+                                        ],
+                       "completion":  {
+                                          "deliver_items":  {
+                                                                "material_mistwood_timber":  3,
+                                                                "material_foundation_stone":  2
+                                                            },
+                                          "material_sources":  {
+                                                                   "material_mistwood_timber":  {
+                                                                                                    "zone_id":  "zone_mistwood_outskirts",
+                                                                                                    "chest_id":  "chest_project_timber"
+                                                                                                },
+                                                                   "material_foundation_stone":  {
+                                                                                                     "zone_id":  "zone_mistwood_outskirts",
+                                                                                                     "chest_id":  "chest_project_stone"
+                                                                                                 }
+                                                               }
+                                      }
+                   },
+                   {
+                       "quest_id":  "sq_border_soul_forge",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  128,
+                       "title":  "ฟื้นฟูเมือง · แท่นหลอมพันธสัญญา",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "binding_tutorial_done"
+                                        ],
+                       "set_flags":  [
+                                         "border_soul_forge_restored"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "นำไม้สนหมอก 4 ชิ้นและหินฐาน 4 ก้อนมาส่งลิเลียน่า เพื่อปลดล็อกแท่นเปลี่ยนนิสัย ขัดเกลา IV และล้าง EV",
+                       "reward_gold":  1200,
+                       "reward_items":  [
+                                            "train_pact_reforger"
+                                        ],
+                       "completion":  {
+                                          "deliver_items":  {
+                                                                "material_mistwood_timber":  4,
+                                                                "material_foundation_stone":  4
+                                                            },
+                                          "material_sources":  {
+                                                                   "material_mistwood_timber":  {
+                                                                                                    "zone_id":  "zone_mistwood_outskirts",
+                                                                                                    "chest_id":  "chest_project_timber"
+                                                                                                },
+                                                                   "material_foundation_stone":  {
+                                                                                                     "zone_id":  "zone_mistwood_outskirts",
+                                                                                                     "chest_id":  "chest_project_stone"
+                                                                                                 }
+                                                               }
+                                      }
+                   },
+                   {
+                       "quest_id":  "exp_border_timber",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  121,
+                       "title":  "งานสำรวจ · เก็บไม้สนหมอก",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ส่งอสูรสำรองไปเก็บไม้สนหมอกจากกระดานสำรวจใกล้น้ำพุ แล้วกลับมารับอสูรและของที่หาได้",
+                       "reward_gold":  80,
+                       "reward_items":  [
+                                            "material_mistwood_timber",
+                                            "material_mistwood_timber",
+                                            "med_herb_salve"
+                                        ],
+                       "completion":  {
+                                          "expedition":  {
+                                                             "area":  "ชายป่าสนหมอก",
+                                                             "tribe":  "Beast",
+                                                             "steps":  24
+                                                         }
+                                      }
+                   },
+                   {
+                       "quest_id":  "exp_border_river",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  122,
+                       "title":  "งานสำรวจ · หาเสบียงริมแม่น้ำ",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ส่งอสูรสำรองไปหาเสบียงริมแม่น้ำจากกระดานสำรวจใกล้น้ำพุ แล้วกลับมารับอสูรและของที่หาได้",
+                       "reward_gold":  100,
+                       "reward_items":  [
+                                            "material_foundation_stone",
+                                            "med_alchemist_tonic"
+                                        ],
+                       "completion":  {
+                                          "expedition":  {
+                                                             "area":  "ลำน้ำซิลเวอร์",
+                                                             "tribe":  "Aquatic",
+                                                             "steps":  32
+                                                         }
+                                      }
+                   },
+                   {
+                       "quest_id":  "exp_border_ridge",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  123,
+                       "title":  "งานสำรวจ · ขนหินจากสันเขา",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ส่งอสูรสำรองไปขนหินจากสันเขาจากกระดานสำรวจใกล้น้ำพุ แล้วกลับมารับอสูรและของที่หาได้",
+                       "reward_gold":  120,
+                       "reward_items":  [
+                                            "material_foundation_stone",
+                                            "material_foundation_stone",
+                                            "pact_basic_ring"
+                                        ],
+                       "completion":  {
+                                          "expedition":  {
+                                                             "area":  "สันเขาชายแดน",
+                                                             "tribe":  "Dragon",
+                                                             "steps":  40
+                                                         }
+                                      }
+                   },
+                   {
+                       "quest_id":  "mq_a1_01_awakening",
+                       "act_id":  1,
+                       "quest_type":  "main",
+                       "order_num":  1,
+                       "title":  "รอยสลักต้องสาป",
+                       "giver_npc_id":  "varran",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  "act1_s1_awakening",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+
+                                        ],
+                       "set_flags":  [
+                                         "act1_started"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_border_town"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ตื่นขึ้นที่ค่ายสมาคมผู้ผูกวิญญาณและรับฟังคำเตือนจากวาร์เรนกับลิเลียน่า",
+                       "reward_gold":  200,
+                       "reward_items":  [
+                                            "med_herb_salve"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a1_02_starter",
+                       "act_id":  1,
+                       "quest_type":  "main",
+                       "order_num":  2,
+                       "title":  "พันธสัญญาแรก (เลือกอสูรเริ่มต้น)",
+                       "giver_npc_id":  "varran",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  "act1_s2_starter_choice",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "act1_started"
+                                        ],
+                       "set_flags":  [
+                                         "starter_chosen"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_mistwood_outskirts"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ไปยังคอกอสูรกำพร้าและเลือกคู่หูตัวแรก 1 ใน 3 (#001 Cinderpup, #002 Mireling หรือ #003 Thornfawn)",
+                       "reward_gold":  300,
+                       "reward_items":  [
+                                            "pact_basic_ring"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a1_03_binding",
+                       "act_id":  1,
+                       "quest_type":  "main",
+                       "order_num":  3,
+                       "title":  "ศาสตร์แห่งการผูกวิญญาณ",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_mistwood_outskirts",
+                       "scene_id":  "act1_s3_binding_tutorial",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+                                         "binding_tutorial_done"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_silver_river"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ออกสู่ชายป่าสนหมอก (Route 1) ฝึกจับอสูรป่าอย่างน้อย 1 ตัวด้วยวงแหวนพันธสัญญา",
+                       "reward_gold":  400,
+                       "reward_items":  [
+                                            "pact_resonance_ring",
+                                            "med_herb_salve"
+                                        ],
+                       "completion":  {
+                                          "flags":  [
+                                                        "binding_tutorial_caught"
+                                                    ]
+                                      }
+                   },
+                   {
+                       "quest_id":  "mq_a1_04_maren",
+                       "act_id":  1,
+                       "quest_type":  "main",
+                       "order_num":  4,
+                       "title":  "คอกพักอสูรของป้ามาเรน",
+                       "giver_npc_id":  "maren",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  "act1_s4_maren_pen",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "binding_tutorial_done"
+                                        ],
+                       "set_flags":  [
+                                         "maren_pen_unlocked"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_mistwood_depths"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เยี่ยมโรงสมุนไพรป้ามาเรนเพื่อปลดล็อกสมุดพันธสัญญา (คลังฝากอสูร) และรับข่าวด่านหินโบราณ",
+                       "reward_gold":  350,
+                       "reward_items":  [
+                                            "held_crimson_fruit"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a1_05_warden",
+                       "act_id":  1,
+                       "quest_type":  "main",
+                       "order_num":  5,
+                       "title":  "บททดสอบผู้เฝ้าเขตป่าสนหมอก",
+                       "giver_npc_id":  "warden_garen",
+                       "zone_id":  "zone_mistwood_depths",
+                       "scene_id":  "act1_s5_zone_warden",
+                       "battle_id":  "battle_act1_warden_garen",
+                       "prereq_flags":  [
+                                            "maren_pen_unlocked"
+                                        ],
+                       "set_flags":  [
+                                         "warden_garen_defeated"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เอาชนะศึก 2v2 ของกาเรนและ Runebear เพื่อเลื่อนเป็นแรงก์เงินและรับตราผ่านด่าน",
+                       "reward_gold":  1800,
+                       "reward_items":  [
+                                            "pact_iron_seal",
+                                            "bane_charm_beast"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a1_06_cursed_pin",
+                       "act_id":  1,
+                       "quest_type":  "main",
+                       "order_num":  6,
+                       "title":  "หมุดเหล็กต้องสาป",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_mistwood_depths",
+                       "scene_id":  "act1_s6_cursed_pin",
+                       "battle_id":  "battle_act1_frenzied_boss",
+                       "prereq_flags":  [
+                                            "warden_garen_defeated"
+                                        ],
+                       "set_flags":  [
+                                         "act1_cursed_pin_found"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_iron_highlands",
+                                             "zone_solar_plains",
+                                             "zone_sacred_covenant_woods"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ปราบบอสอสูรคลั่ง ณ ลานหินกลางป่าสนหมอก และตรวจสอบหมุดเหล็กต้องสาปกับลิเลียน่า",
+                       "reward_gold":  2200,
+                       "reward_items":  [
+                                            "med_alchemist_tonic",
+                                            "pact_resonance_ring"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a2_01_council",
+                       "act_id":  2,
+                       "quest_type":  "main",
+                       "order_num":  7,
+                       "title":  "โต๊ะเจรจาที่เปื้อนเลือด",
+                       "giver_npc_id":  "varran",
+                       "zone_id":  "zone_iron_highlands",
+                       "scene_id":  "act2_s1_bloody_table",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "act1_cursed_pin_found"
+                                        ],
+                       "set_flags":  [
+                                         "war_council_attended"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เข้าพบผู้นำ 3 ขั้วอำนาจ (แคสเซียส, เซราฟีน่า, โอเรียน) เพื่อขอสิทธิ์เข้าถึงคลังพิธีกรรมขั้น 4",
+                       "reward_gold":  1500,
+                       "reward_items":  [
+                                            "pact_runic_sigil"
+                                        ],
+                       "completion":  {
+                                          "flags":  [
+                                                        "council_scene_finished"
+                                                    ],
+                                          "scene_id":  "act2_s1_bloody_table"
+                                      }
+                   },
+                   {
+                       "quest_id":  "mq_a2_02_valen",
+                       "act_id":  2,
+                       "quest_type":  "main",
+                       "order_num":  8,
+                       "title":  "ดวลเดือดแชมเปี้ยนจักรวรรดิ",
+                       "giver_npc_id":  "champ_valen",
+                       "zone_id":  "zone_iron_highlands",
+                       "scene_id":  "act2_s2_champ_empire",
+                       "battle_id":  "battle_act2_champ_valen",
+                       "prereq_flags":  [
+                                            "war_council_attended"
+                                        ],
+                       "set_flags":  [
+                                         "champ_valen_defeated",
+                                         "stage4_ritual_unlocked"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_frost_pillar_valley"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เอาชนะผู้บัญชาการวาเลนและ Aegis-Scarab (2v2) ณ ลานฝึกเหล็กไหล",
+                       "reward_gold":  4800,
+                       "reward_items":  [
+                                            "evo_abyssal_bloodstone",
+                                            "ward_relic_beast"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a2_03_aurelia",
+                       "act_id":  2,
+                       "quest_type":  "main",
+                       "order_num":  9,
+                       "title":  "บทพิสูจน์ต่อหน้าแสงสุริยัน",
+                       "giver_npc_id":  "champ_aurelia",
+                       "zone_id":  "zone_solar_plains",
+                       "scene_id":  "act2_s3_champ_inquisition",
+                       "battle_id":  "battle_act2_champ_aurelia",
+                       "prereq_flags":  [
+                                            "war_council_attended"
+                                        ],
+                       "set_flags":  [
+                                         "champ_aurelia_defeated",
+                                         "stage4_ritual_unlocked"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_sunfire_sanctum"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เอาชนะพาลาดินออเรเลีย (2v2) ณ มหาวิหารสุริยันเพื่อรับศิลาแสงบริสุทธิ์",
+                       "reward_gold":  5000,
+                       "reward_items":  [
+                                            "evo_sunlit_oathstone",
+                                            "bane_charm_cursed"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a2_04_sylva",
+                       "act_id":  2,
+                       "quest_type":  "main",
+                       "order_num":  10,
+                       "title":  "เสียงกระซิบของพงไพร",
+                       "giver_npc_id":  "champ_sylva",
+                       "zone_id":  "zone_sacred_covenant_woods",
+                       "scene_id":  "act2_s4_champ_covenant",
+                       "battle_id":  "battle_act2_champ_sylva",
+                       "prereq_flags":  [
+                                            "war_council_attended"
+                                        ],
+                       "set_flags":  [
+                                         "champ_sylva_defeated"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_monolith_3_spire",
+                                             "zone_nocturne_mire"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เอาชนะชาแมนซิลวา (2v2) ณ ป่าศักดิ์สิทธิ์และรับข่าวการโจมตีเสาหลักมานาต้นที่ 3",
+                       "reward_gold":  5200,
+                       "reward_items":  [
+                                            "evo_tyrant_crest",
+                                            "held_vampiric_ring"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a2_05_kairen",
+                       "act_id":  2,
+                       "quest_type":  "main",
+                       "order_num":  11,
+                       "title":  "รอยร้าวของคู่แข่ง",
+                       "giver_npc_id":  "kairen",
+                       "zone_id":  "zone_monolith_3_spire",
+                       "scene_id":  "act2_s5_kairen_clash",
+                       "battle_id":  "battle_act2_kairen_monolith",
+                       "prereq_flags":  [
+                                            "champ_valen_defeated",
+                                            "champ_aurelia_defeated",
+                                            "champ_sylva_defeated"
+                                        ],
+                       "set_flags":  [
+                                         "monolith_kairen_defeated"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "บุกขึ้นหอคอยเสาหลักมานาต้นที่ 3 และปะทะไคเรนในการดวล 2v2",
+                       "reward_gold":  5600,
+                       "reward_items":  [
+                                            "held_gale_anklet"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a2_06_malkor",
+                       "act_id":  2,
+                       "quest_type":  "main",
+                       "order_num":  12,
+                       "title":  "การปรากฏตัวของอดีตตำนาน",
+                       "giver_npc_id":  "malkor",
+                       "zone_id":  "zone_monolith_3_spire",
+                       "scene_id":  "act2_s6_malkor_reveal",
+                       "battle_id":  "battle_act2_malkor_monolith",
+                       "prereq_flags":  [
+                                            "champ_valen_defeated",
+                                            "champ_aurelia_defeated",
+                                            "champ_sylva_defeated",
+                                            "monolith_kairen_defeated"
+                                        ],
+                       "set_flags":  [
+                                         "monolith3_climax_done"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_obsidian_desert",
+                                             "zone_abyssal_caverns"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เผชิญหน้ามัลคอร์และมังกรเพลิง Ignis-Vritra บนยอดหอคอยเสาหลักต้นที่ 3",
+                       "reward_gold":  7500,
+                       "reward_items":  [
+                                            "pact_rift_seal",
+                                            "med_full_draught"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a3_01_kairen_ally",
+                       "act_id":  3,
+                       "quest_type":  "main",
+                       "order_num":  13,
+                       "title":  "ความจริงใต้ผืนทรายและพันธมิตร",
+                       "giver_npc_id":  "kairen",
+                       "zone_id":  "zone_obsidian_desert",
+                       "scene_id":  "act3_s1_kairen_alliance",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "monolith3_climax_done"
+                                        ],
+                       "set_flags":  [
+                                         "kairen_allied"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_ancients_necropolis"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ตามหาไคเรนที่บาดเจ็บกลางทะเลทรายออบซิเดียนและร่วมมือบุกสุสานบรรพกาล",
+                       "reward_gold":  4000,
+                       "reward_items":  [
+                                            "med_valdoria_elixir"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a3_02_elite_four",
+                       "act_id":  3,
+                       "quest_type":  "main",
+                       "order_num":  14,
+                       "title":  "สี่จตุรเทพแห่งกลุ่มผู้ไร้พันธะ",
+                       "giver_npc_id":  "e4_torin",
+                       "zone_id":  "zone_ancients_necropolis",
+                       "scene_id":  "act3_s2_elite_four",
+                       "battle_id":  "battle_act3_e4_torin",
+                       "prereq_flags":  [
+                                            "kairen_allied"
+                                        ],
+                       "set_flags":  [
+                                         "unbound_four_cleared"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ฝ่าป้อมทั้ง 4 ทิศ เอาชนะ เว็กซ์, ดราเวน, เลดี้อัมบรา และโทริน เขี้ยวเหล็ก (2v2 Gauntlet)",
+                       "reward_gold":  15000,
+                       "reward_items":  [
+                                            "evo_mythic_relic",
+                                            "bane_grand_hunter"
+                                        ],
+                       "completion":  {
+                                          "battle_ids":  [
+                                                             "battle_act3_e4_vex",
+                                                             "battle_act3_e4_draven",
+                                                             "battle_act3_e4_umbra",
+                                                             "battle_act3_e4_torin"
+                                                         ]
+                                      }
+                   },
+                   {
+                       "quest_id":  "mq_a3_03_mythic",
+                       "act_id":  3,
+                       "quest_type":  "main",
+                       "order_num":  15,
+                       "title":  "บททดสอบสู่ร่างเทพอสูร (Mythic Ascension)",
+                       "giver_npc_id":  "orian",
+                       "zone_id":  "zone_ancients_necropolis",
+                       "scene_id":  "act3_s3_mythic_ascension",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "unbound_four_cleared"
+                                        ],
+                       "set_flags":  [
+                                         "stage5_mythic_unlocked"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_abyssal_spire_rim"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "อ่านจารึกการทรยศพันปีที่แท่นบูชาบรรพกาลและปลดล็อกพิธีกรรมวิวัฒนาการขั้น 5 (สกิล Domain)",
+                       "reward_gold":  8000,
+                       "reward_items":  [
+                                            "evo_mythic_relic"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a3_04_pillars",
+                       "act_id":  3,
+                       "quest_type":  "legendary",
+                       "order_num":  16,
+                       "title":  "บททดสอบสี่ผู้พิทักษ์แห่งเสาหลัก",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_frost_pillar_valley",
+                       "scene_id":  "act3_s4_pillar_guardians",
+                       "battle_id":  "battle_act3_pillar_glaciapard",
+                       "prereq_flags":  [
+                                            "monolith3_climax_done"
+                                        ],
+                       "set_flags":  [
+                                         "pillar_glaciapard_cleared",
+                                         "pillar_necromoth_cleared",
+                                         "pillar_heliosecre_cleared",
+                                         "pillar_ourocaiman_cleared"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ผ่านบททดสอบของ Glaciapard, Necromoth, Heliosecre และ Ouro-Caiman ให้ครบทั้งสี่ ผู้พิทักษ์แต่ละตนจะนับเมื่อชนะบททดสอบ ชนะการต่อสู้กับตัวที่พบ หรือจับสำเร็จ",
+                       "reward_gold":  20000,
+                       "reward_items":  [
+                                            "pact_rift_seal",
+                                            "train_trait_catalyst"
+                                        ],
+                       "completion":  {
+                                          "battle_ids":  [
+                                                             "battle_act3_pillar_glaciapard",
+                                                             "battle_act3_pillar_necromoth",
+                                                             "battle_act3_pillar_heliosecre",
+                                                             "battle_act3_pillar_ourocaiman"
+                                                         ],
+                                          "battle_flags":  {
+                                                               "battle_act3_pillar_glaciapard":  "pillar_glaciapard_cleared",
+                                                               "battle_act3_pillar_necromoth":  "pillar_necromoth_cleared",
+                                                               "battle_act3_pillar_heliosecre":  "pillar_heliosecre_cleared",
+                                                               "battle_act3_pillar_ourocaiman":  "pillar_ourocaiman_cleared"
+                                                           }
+                                      },
+                       "auto_start":  true
+                   },
+                   {
+                       "quest_id":  "mq_a4_01_truce",
+                       "act_id":  4,
+                       "quest_type":  "main",
+                       "order_num":  17,
+                       "title":  "สงบศึกหน้าปากเหว",
+                       "giver_npc_id":  "varran",
+                       "zone_id":  "zone_abyssal_spire_rim",
+                       "scene_id":  "act4_s1_truce",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "stage5_mythic_unlocked"
+                                        ],
+                       "set_flags":  [
+                                         "three_banners_truce"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_core_chasm"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "รวมทัพ 3 ขั้วอำนาจที่ขอบรอยแยกแกนโลกเพื่อเปิดทางเข้าสู่ใจกลางรอยแยก",
+                       "reward_gold":  6000,
+                       "reward_items":  [
+                                            "med_full_draught",
+                                            "med_phoenix_vial"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a4_02_primordial",
+                       "act_id":  4,
+                       "quest_type":  "main",
+                       "order_num":  18,
+                       "title":  "มหาอสูรบรรพกาลตื่นรู้ (Multi-Phase Raid)",
+                       "giver_npc_id":  "kairen",
+                       "zone_id":  "zone_core_chasm",
+                       "scene_id":  "act4_s2_primordial_raid",
+                       "battle_id":  "battle_act4_raid_valkyr",
+                       "prereq_flags":  [
+                                            "three_banners_truce"
+                                        ],
+                       "set_flags":  [
+                                         "primordial_raid_cleared"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ร่วมมือกับไคเรนหยุดยั้ง Domain ของ 3 มหาอสูรบรรพกาล: Gorgon-Tusk, Abyssaloth และ Valkyr-Condor (2v2 Raid)",
+                       "reward_gold":  24000,
+                       "reward_items":  [
+                                            "bane_grand_calamity",
+                                            "pact_sovereign_crown"
+                                        ],
+                       "completion":  {
+                                          "battle_ids":  [
+                                                             "battle_act4_raid_gorgon",
+                                                             "battle_act4_raid_abyssaloth",
+                                                             "battle_act4_raid_valkyr"
+                                                         ]
+                                      }
+                   },
+                   {
+                       "quest_id":  "mq_a4_03_final_malkor",
+                       "act_id":  4,
+                       "quest_type":  "main",
+                       "order_num":  19,
+                       "title":  "ศึกตัดสินและพันธสัญญาใหม่",
+                       "giver_npc_id":  "malkor",
+                       "zone_id":  "zone_core_chasm",
+                       "scene_id":  "act4_s3_final_malkor",
+                       "battle_id":  "battle_act4_final_malkor",
+                       "prereq_flags":  [
+                                            "primordial_raid_cleared"
+                                        ],
+                       "set_flags":  [
+                                         "malkor_final_defeated",
+                                         "act5_endgame_unlocked"
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_western_port",
+                                             "zone_uncharted_wilds",
+                                             "zone_dimensional_rift_depths"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เอาชนะทีม 6 ตัวเต็มของมัลคอร์และตัดสินชะตาโลก (ผนึกมานาตลอดกาล vs หลอมรวมพันธสัญญาใหม่)",
+                       "reward_gold":  35000,
+                       "reward_items":  [
+                                            "evo_mythic_relic",
+                                            "train_trait_catalyst"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a5_01_uncharted",
+                       "act_id":  5,
+                       "quest_type":  "main",
+                       "order_num":  20,
+                       "title":  "ออกเรือสู่ทวีปใหม่",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_western_port",
+                       "scene_id":  "act5_s1_uncharted_continent",
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "act5_endgame_unlocked"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+                                             "zone_forgotten_moon_tower"
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "พบลิเลียน่าที่ท่าเรือตะวันตกเพื่อเริ่มการสำรวจทวีปใหม่และรับข้อมูลเส้นทางล่าที่ห้วงรอยแยก",
+                       "reward_gold":  15000,
+                       "reward_items":  [
+                                            "pact_rift_seal",
+                                            "train_pact_reforger"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_a5_02_aethel_owl",
+                       "act_id":  5,
+                       "quest_type":  "legendary",
+                       "order_num":  21,
+                       "title":  "พยานแห่งการทรยศ (อสูรมายา Aethel-Owl)",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_forgotten_moon_tower",
+                       "scene_id":  "act5_s2_mythical_aethel",
+                       "battle_id":  "battle_act5_aethel_owl",
+                       "prereq_flags":  [
+                                            "act5_endgame_unlocked"
+                                        ],
+                       "set_flags":  [
+                                         "aethel_owl_cleared"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Midnight",
+                       "objective":  "เยือนหอคอยจันทราที่ถูกลืมในเวลาเที่ยงคืน (Midnight Only) เพื่อเผชิญหน้าอสูรมายา #365 Aethel-Owl",
+                       "reward_gold":  30000,
+                       "reward_items":  [
+                                            "pact_sovereign_crown"
+                                        ],
+                       "auto_start":  true
+                   },
+                   {
+                       "quest_id":  "bq_01_poacher_sweep",
+                       "act_id":  1,
+                       "quest_type":  "bounty",
+                       "order_num":  101,
+                       "title":  "[ล่าค่าหัว] กวาดล้างกองโจรชายแดน",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_mistwood_outskirts",
+                       "scene_id":  null,
+                       "battle_id":  "battle_fc_bandit_poacher",
+                       "prereq_flags":  [
+                                            "starter_chosen"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ปราบกองโจรชายแดนที่ดักปล้นอสูรบริเวณ Route 1",
+                       "reward_gold":  800,
+                       "reward_items":  [
+                                            "pact_iron_seal"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_02_torv_craft",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  102,
+                       "title":  "บทเรียนเครื่องราง Tribe Bane ของทอร์ฟ",
+                       "giver_npc_id":  "torv",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "binding_tutorial_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "จับอสูรเผ่า Insectoid หรือ Cursed 1 ตัวแล้วนำมาให้ช่างเหล็กทอร์ฟตรวจสอบ",
+                       "reward_gold":  1000,
+                       "reward_items":  [
+                                            "bane_charm_insectoid"
+                                        ],
+                       "completion":  {
+                                          "caught_tribes":  [
+                                                                "Insectoid",
+                                                                "Cursed"
+                                                            ]
+                                      }
+                   },
+                   {
+                       "quest_id":  "bq_03_silver_angler",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  103,
+                       "title":  "นักตกปลาแห่งลุ่มน้ำซิลเวอร์",
+                       "giver_npc_id":  "dorian",
+                       "zone_id":  "zone_silver_river",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "binding_tutorial_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ตกและจับอสูรน้ำจากลุ่มน้ำซิลเวอร์ให้ครบ 3 ตัว",
+                       "reward_gold":  1200,
+                       "reward_items":  [
+                                            "pact_lure_aquatic",
+                                            "med_alchemist_tonic"
+                                        ],
+                       "completion":  {
+                                          "fishing_catches":  3
+                                      }
+                   },
+                   {
+                       "quest_id":  "bq_04_elite_magnus",
+                       "act_id":  2,
+                       "quest_type":  "bounty",
+                       "order_num":  104,
+                       "title":  "[ล่าค่าหัว Road Elite] แมกนัส กำแพงเหล็ก",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_iron_highlands",
+                       "scene_id":  null,
+                       "battle_id":  "battle_fc_elite_magnus",
+                       "prereq_flags":  [
+                                            "war_council_attended"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ท้าประลองและเอาชนะ แมกนัส (Full Wyrm Tank 2v2) ณ ที่ราบสูงเหล็กไหล",
+                       "reward_gold":  4200,
+                       "reward_items":  [
+                                            "ward_relic_wyrm",
+                                            "held_iron_vest"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_05_thomas_redemption",
+                       "act_id":  2,
+                       "quest_type":  "side",
+                       "order_num":  105,
+                       "title":  "คำภาวนาของภราดาโธมัส",
+                       "giver_npc_id":  "thomas",
+                       "zone_id":  "zone_solar_plains",
+                       "scene_id":  null,
+                       "battle_id":  "battle_fc_solar_patrol",
+                       "prereq_flags":  [
+                                            "war_council_attended"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Day",
+                       "objective":  "ช่วยภราดาโธมัสคุ้มกันอสูรที่บาดเจ็บจากหน่วยลาดตระเวนสุริยัน",
+                       "reward_gold":  2600,
+                       "reward_items":  [
+                                            "cat_light",
+                                            "med_panacea"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_06_garrick_trade",
+                       "act_id":  3,
+                       "quest_type":  "side",
+                       "order_num":  106,
+                       "title":  "ข้อเสนอใต้ผืนทรายของการ์ริค",
+                       "giver_npc_id":  "garrick",
+                       "zone_id":  "zone_obsidian_desert",
+                       "scene_id":  null,
+                       "battle_id":  "battle_fc_unbound_zealot",
+                       "prereq_flags":  [
+                                            "monolith3_climax_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Night",
+                       "objective":  "ขับไล่ผู้ศรัทธาคลั่งที่ปล้นคาราวานของการ์ริคในทะเลทรายออบซิเดียน",
+                       "reward_gold":  3800,
+                       "reward_items":  [
+                                            "held_soul_orb",
+                                            "pact_dominion_chain"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_07_elite_arthur",
+                       "act_id":  3,
+                       "quest_type":  "bounty",
+                       "order_num":  107,
+                       "title":  "[ล่าค่าหัว Road Elite] อาร์เธอร์ มือสังหารวิหค",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_sunfire_sanctum",
+                       "scene_id":  null,
+                       "battle_id":  "battle_fc_elite_arthur",
+                       "prereq_flags":  [
+                                            "monolith3_climax_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เอาชนะ อาร์เธอร์ (Full Avian Water+Lightning 2v2) หน้าซากวิหารสุริยัน",
+                       "reward_gold":  5500,
+                       "reward_items":  [
+                                            "bane_charm_avian",
+                                            "held_focus_scope"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_08_elite_vespera",
+                       "act_id":  3,
+                       "quest_type":  "bounty",
+                       "order_num":  108,
+                       "title":  "[ล่าค่าหัว Road Elite] เวสเปอรา ราชินีพิษ",
+                       "giver_npc_id":  "clara",
+                       "zone_id":  "zone_obsidian_desert",
+                       "scene_id":  null,
+                       "battle_id":  "battle_fc_elite_vespera",
+                       "prereq_flags":  [
+                                            "monolith3_climax_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เอาชนะ เวสเปอรา (Insectoid Venom+Fire 2v2) กลางทะเลทรายออบซิเดียน",
+                       "reward_gold":  5800,
+                       "reward_items":  [
+                                            "bane_charm_insectoid",
+                                            "held_soul_orb"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_09_rift_hunters",
+                       "act_id":  5,
+                       "quest_type":  "bounty",
+                       "order_num":  109,
+                       "title":  "[Rift Bounty] ตำนานห้วงรอยแยกมิติ",
+                       "giver_npc_id":  "bram",
+                       "zone_id":  "zone_dimensional_rift_depths",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "act5_endgame_unlocked"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "บุกห้วงรอยแยกมิติลึกและเผชิญหน้า #360 Fenrir-Dirus และ #361 Rift-Eurypterus",
+                       "reward_gold":  18000,
+                       "reward_items":  [
+                                            "train_trait_catalyst",
+                                            "held_unbound_cocoon"
+                                        ],
+                       "completion":  {
+                                          "encounter_species":  [
+                                                                    "360",
+                                                                    "361"
+                                                                ]
+                                      }
+                   },
+                   {
+                       "quest_id":  "bq_10_kairen_master",
+                       "act_id":  5,
+                       "quest_type":  "side",
+                       "order_num":  110,
+                       "title":  "ศึกประลองระดับมาสเตอร์: ไคเรน",
+                       "giver_npc_id":  "kairen",
+                       "zone_id":  "zone_western_port",
+                       "scene_id":  null,
+                       "battle_id":  "battle_act5_kairen_rematch",
+                       "prereq_flags":  [
+                                            "act5_endgame_unlocked"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ดวล 2v2 เต็มกำลังกับไคเรนและ Vajra-Ophiophagus ณ ท่าเรือตะวันตก",
+                       "reward_gold":  18000,
+                       "reward_items":  [
+                                            "train_pact_reforger",
+                                            "held_gale_anklet"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_11_varran_legend",
+                       "act_id":  5,
+                       "quest_type":  "side",
+                       "order_num":  111,
+                       "title":  "ศึกเกียรติยศหัวหน้าสมาคม: วาร์เรน",
+                       "giver_npc_id":  "varran",
+                       "zone_id":  "zone_western_port",
+                       "scene_id":  null,
+                       "battle_id":  "battle_act5_varran_exhibition",
+                       "prereq_flags":  [
+                                            "act5_endgame_unlocked"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "พิสูจน์ฝีมือระดับ Sovereign ในศึก 2v2 กับหัวหน้าสมาคมวาร์เรน",
+                       "reward_gold":  22000,
+                       "reward_items":  [
+                                            "bane_grand_inquisitor",
+                                            "train_trait_catalyst"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "bq_12_complete_bestiary",
+                       "act_id":  5,
+                       "quest_type":  "side",
+                       "order_num":  112,
+                       "title":  "ปฐมบทแห่งวาลโดเรีย (Bestiary 365/365)",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_western_port",
+                       "scene_id":  null,
+                       "battle_id":  null,
+                       "prereq_flags":  [
+                                            "act5_endgame_unlocked"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "จับอสูรทุกสายพันธุ์ในสารานุกรมอสูร แล้วกลับมารายงานลิเลียน่าที่ท่าเรือตะวันตก",
+                       "reward_gold":  50000,
+                       "reward_items":  [
+                                            "pact_sovereign_crown",
+                                            "evo_mythic_relic"
+                                        ],
+                       "completion":  {
+                                          "complete_bestiary":  true
+                                      }
+                   },
+                   {
+                       "quest_id":  "sq_crest_nerea",
+                       "act_id":  1,
+                       "quest_type":  "side",
+                       "order_num":  31,
+                       "title":  "บททดสอบศิลาชลธารเงิน",
+                       "giver_npc_id":  "seal_warden_nerea",
+                       "zone_id":  "zone_silver_falls_basin",
+                       "scene_id":  null,
+                       "battle_id":  "battle_seal_warden_nerea",
+                       "prereq_flags":  [
+                                            "binding_tutorial_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เดินทางไปหาเนเรอา แห่งน้ำตกเงิน และผ่านบททดสอบเพื่อรับศิลาชลธารเงิน",
+                       "reward_gold":  0,
+                       "reward_items":  [
+
+                                        ],
+                       "auto_start":  true
+                   },
+                   {
+                       "quest_id":  "sq_crest_kerras",
+                       "act_id":  3,
+                       "quest_type":  "side",
+                       "order_num":  35,
+                       "title":  "บททดสอบศิลาเถ้าออบซิเดียน",
+                       "giver_npc_id":  "seal_warden_kerras",
+                       "zone_id":  "zone_scorpion_oasis_canyon",
+                       "scene_id":  null,
+                       "battle_id":  "battle_seal_warden_kerras",
+                       "prereq_flags":  [
+                                            "monolith3_climax_done"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เดินทางไปหาแม่ทัพเคอร์ราส และผ่านบททดสอบเพื่อรับศิลาเถ้าออบซิเดียน",
+                       "reward_gold":  0,
+                       "reward_items":  [
+
+                                        ],
+                       "auto_start":  true
+                   },
+                   {
+                       "quest_id":  "sq_crest_selena",
+                       "act_id":  3,
+                       "quest_type":  "side",
+                       "order_num":  36,
+                       "title":  "บททดสอบศิลาเหมันต์รัตติกาล",
+                       "giver_npc_id":  "seal_warden_selena",
+                       "zone_id":  "zone_glacier_crystal_shelf",
+                       "scene_id":  null,
+                       "battle_id":  "battle_seal_warden_selena",
+                       "prereq_flags":  [
+                                            "kairen_allied"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เดินทางไปหาดัชเชสเซเลน่า และผ่านบททดสอบเพื่อรับศิลาเหมันต์รัตติกาล",
+                       "reward_gold":  0,
+                       "reward_items":  [
+
+                                        ],
+                       "auto_start":  true
+                   },
+                   {
+                       "quest_id":  "sq_crest_draconis",
+                       "act_id":  4,
+                       "quest_type":  "side",
+                       "order_num":  37,
+                       "title":  "บททดสอบศิลาราชันมังกร",
+                       "giver_npc_id":  "seal_warden_draconis",
+                       "zone_id":  "zone_abyssal_spire_rim",
+                       "scene_id":  null,
+                       "battle_id":  "battle_seal_warden_draconis",
+                       "prereq_flags":  [
+                                            "stage5_mythic_unlocked"
+                                        ],
+                       "set_flags":  [
+
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "เดินทางไปหาลอร์ดดราโกนิส และผ่านบททดสอบเพื่อรับศิลาราชันมังกร",
+                       "reward_gold":  0,
+                       "reward_items":  [
+
+                                        ],
+                       "auto_start":  true
+                   },
+                   {
+                       "quest_id":  "mq_epilogue_01_echo",
+                       "act_id":  5,
+                       "quest_type":  "main",
+                       "order_num":  121,
+                       "title":  "เถ้าถ่านแห่งรอยแยก I · เสียงสะท้อนห้วงลึก",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  "battle_epilogue_rift_echo",
+                       "prereq_flags":  [
+                                            "act5_endgame_unlocked"
+                                        ],
+                       "set_flags":  [
+                                         "epilogue_echo_cleared"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "คุยกับลิเลียน่าในเมืองชายแดนเพื่อตรวจสอบคลื่นรอยแยกที่หลงเหลือ และปราบเงาผู้คุมรอยแยก (2v2)",
+                       "reward_gold":  12000,
+                       "reward_items":  [
+                                            "material_foundation_stone",
+                                            "pact_rift_seal"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_epilogue_02_sentinels",
+                       "act_id":  5,
+                       "quest_type":  "main",
+                       "order_num":  122,
+                       "title":  "เถ้าถ่านแห่งรอยแยก II · ผู้เฝ้าประตูบรรพกาล",
+                       "giver_npc_id":  "varran",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  "battle_epilogue_ancient_sentinels",
+                       "prereq_flags":  [
+                                            "epilogue_echo_cleared"
+                                        ],
+                       "set_flags":  [
+                                         "epilogue_sentinels_cleared"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "คุยกับหัวหน้าสมาคมวาร์เรนเพื่อท้าดวลผู้เฝ้าประตูบรรพกาลทั้งสี่และเปิดทางสู่ใจกลางรอยแยก (2v2)",
+                       "reward_gold":  18000,
+                       "reward_items":  [
+                                            "train_pact_reforger",
+                                            "med_valdoria_elixir"
+                                        ]
+                   },
+                   {
+                       "quest_id":  "mq_epilogue_03_sovereign",
+                       "act_id":  5,
+                       "quest_type":  "legendary",
+                       "order_num":  123,
+                       "title":  "เถ้าถ่านแห่งรอยแยก III · จักรพรรดิแห่งรอยแยก",
+                       "giver_npc_id":  "liliana",
+                       "zone_id":  "zone_border_town",
+                       "scene_id":  null,
+                       "battle_id":  "battle_epilogue_rift_sovereign",
+                       "prereq_flags":  [
+                                            "epilogue_sentinels_cleared"
+                                        ],
+                       "set_flags":  [
+                                         "epilogue_rift_cleared"
+                                     ],
+                       "unlocks_zones":  [
+
+                                         ],
+                       "time_requirement":  "Any",
+                       "objective":  "ท้าชิงศึกบอสลับ 2v2 กับจักรพรรดิแห่งรอยแยกผ่านลิเลียน่าเพื่อผนึกต้นตอรอยแยกและปลดล็อกศึกท้าซ้ำระดับตำนาน",
+                       "reward_gold":  35000,
+                       "reward_items":  [
+                                            "pact_sovereign_crown",
+                                            "train_pact_reforger"
+                                        ],
+                       "auto_start":  true
+                   }
+               ],
+    "soul_crests":  [
+                        {
+                            "id":  "crest_garen",
+                            "name":  "ศิลาพงไพรหมอก",
+                            "warden":  "กาเรน",
+                            "blessing":  "EXP จากการต่อสู้ +8%",
+                            "bonus":  {
+                                          "exp":  1.08
+                                      },
+                            "quest_id":  "mq_a1_05_warden",
+                            "battle_id":  "battle_act1_warden_garen",
+                            "rematch_battle_id":  "battle_crest_rematch_garen",
+                            "zone_id":  "zone_mistwood_depths",
+                            "weather":  null
+                        },
+                        {
+                            "id":  "crest_nerea",
+                            "name":  "ศิลาชลธารเงิน",
+                            "warden":  "เนเรอา แห่งน้ำตกเงิน",
+                            "blessing":  "โอกาสจับอสูร +6% ของโอกาสเดิม",
+                            "bonus":  {
+                                          "capture":  1.06
+                                      },
+                            "quest_id":  "sq_crest_nerea",
+                            "battle_id":  "battle_seal_warden_nerea",
+                            "rematch_battle_id":  "battle_crest_rematch_nerea",
+                            "zone_id":  "zone_silver_falls_basin",
+                            "weather":  "Deluge"
+                        },
+                        {
+                            "id":  "crest_valen",
+                            "name":  "ศิลาเหล็กหลอม",
+                            "warden":  "ผู้บัญชาการวาเลน",
+                            "blessing":  "ทองจากการต่อสู้ +15%",
+                            "bonus":  {
+                                          "gold":  1.15
+                                      },
+                            "quest_id":  "mq_a2_02_valen",
+                            "battle_id":  "battle_act2_champ_valen",
+                            "rematch_battle_id":  "battle_crest_rematch_valen",
+                            "zone_id":  "zone_iron_highlands",
+                            "weather":  null
+                        },
+                        {
+                            "id":  "crest_aurelia",
+                            "name":  "ศิลาสุริยฉาย",
+                            "warden":  "พาลาดินออเรเลีย",
+                            "blessing":  "ความเสียหายต่อเนื่องจากสถานะ −20%",
+                            "bonus":  {
+                                          "statusDamage":  0.8
+                                      },
+                            "quest_id":  "mq_a2_03_aurelia",
+                            "battle_id":  "battle_act2_champ_aurelia",
+                            "rematch_battle_id":  "battle_crest_rematch_aurelia",
+                            "zone_id":  "zone_solar_plains",
+                            "weather":  null
+                        },
+                        {
+                            "id":  "crest_sylva",
+                            "name":  "ศิลาพฤกษาศักดิ์สิทธิ์",
+                            "warden":  "ชาแมนซิลวา",
+                            "blessing":  "Trust จากการต่อสู้ +25%",
+                            "bonus":  {
+                                          "trust":  1.25
+                                      },
+                            "quest_id":  "mq_a2_04_sylva",
+                            "battle_id":  "battle_act2_champ_sylva",
+                            "rematch_battle_id":  "battle_crest_rematch_sylva",
+                            "zone_id":  "zone_sacred_covenant_woods",
+                            "weather":  null
+                        },
+                        {
+                            "id":  "crest_kerras",
+                            "name":  "ศิลาเถ้าออบซิเดียน",
+                            "warden":  "แม่ทัพเคอร์ราส",
+                            "blessing":  "โอกาสคริติคอล +3 จุดเปอร์เซ็นต์",
+                            "bonus":  {
+                                          "crit":  0.03
+                                      },
+                            "quest_id":  "sq_crest_kerras",
+                            "battle_id":  "battle_seal_warden_kerras",
+                            "rematch_battle_id":  "battle_crest_rematch_kerras",
+                            "zone_id":  "zone_scorpion_oasis_canyon",
+                            "weather":  "Ashstorm"
+                        },
+                        {
+                            "id":  "crest_selena",
+                            "name":  "ศิลาเหมันต์รัตติกาล",
+                            "warden":  "ดัชเชสเซเลน่า",
+                            "blessing":  "โอกาสพบ Soul-Glint เป็น 1 ใน 350",
+                            "bonus":  {
+                                          "shinyOdds":  350
+                                      },
+                            "quest_id":  "sq_crest_selena",
+                            "battle_id":  "battle_seal_warden_selena",
+                            "rematch_battle_id":  "battle_crest_rematch_selena",
+                            "zone_id":  "zone_glacier_crystal_shelf",
+                            "weather":  "Blizzard"
+                        },
+                        {
+                            "id":  "crest_draconis",
+                            "name":  "ศิลาราชันมังกร",
+                            "warden":  "ลอร์ดดราโกนิส",
+                            "blessing":  "สะสมครบ 8 ศิลาเพื่อรับตำแหน่งและเปิดศึกท้าซ้ำ",
+                            "bonus":  {
+
+                                      },
+                            "quest_id":  "sq_crest_draconis",
+                            "battle_id":  "battle_seal_warden_draconis",
+                            "rematch_battle_id":  "battle_crest_rematch_draconis",
+                            "zone_id":  "zone_abyssal_spire_rim",
+                            "weather":  "Thunderstorm"
+                        }
+                    ]
+}

@@ -1,0 +1,2707 @@
+[
+    {
+        "battle_id":  "battle_act1_warden_garen",
+        "name":  "Warden Garen — Silver Rank Trial",
+        "name_th":  "กาเรน ผู้เฝ้าเขตป่าสนหมอก (สอบแรงก์เงิน)",
+        "character_id":  "warden_garen",
+        "challenger_id":  null,
+        "act_id":  1,
+        "zone_id":  "zone_mistwood_depths",
+        "battle_type":  "story_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  1800,
+        "reward_items":  [
+                             "pact_iron_seal",
+                             "bane_charm_beast"
+                         ],
+        "strategy_note":  "สอนระบบ 2v2 และ Tribe Synergy ด้วยแนวหน้าถึกอย่าง Runebear คู่ตัวตี Physical",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "008",
+                         "stage":  1,
+                         "level":  9,
+                         "held_item_id":  "held_crimson_fruit",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_stone_rend",
+                                       "fire_ember_bite",
+                                       "neutral_rending_claw",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "015",
+                         "stage":  1,
+                         "level":  9,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "plant_thorn_whip",
+                                       "earth_stone_rend",
+                                       "neutral_soul_bolster",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "004",
+                         "stage":  1,
+                         "level":  10,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_tectonic_fang",
+                                       "plant_razor_bough",
+                                       "neutral_iron_resolve_buff",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act1_frenzied_boss",
+        "name":  "Frenzied Mistwood Alpha (Cursed Pin)",
+        "name_th":  "อสูรคลั่งแห่งลานหินป่าสนหมอก (หมุดเหล็กต้องสาป)",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  1,
+        "zone_id":  "zone_mistwood_depths",
+        "battle_type":  "story_boss",
+        "battle_format":  "1v1",
+        "ai_tier":  "aggressive",
+        "reward_gold":  2200,
+        "reward_items":  [
+                             "med_alchemist_tonic",
+                             "pact_resonance_ring"
+                         ],
+        "strategy_note":  "บอส 1v1 ท้ายองก์ 1 อสูรคลั่งจากหมุดเหล็กต้องสาป เน้นตีแรงและแปะ Bleed",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "008",
+                         "stage":  1,
+                         "level":  11,
+                         "held_item_id":  "cat_fire",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_ash_lash",
+                                       "earth_tectonic_fang",
+                                       "neutral_rending_claw",
+                                       "neutral_swords_oath"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act1_kairen_rival",
+        "name":  "Kairen — Borderland Skirmish",
+        "name_th":  "ไคเรน (ศึกประมือชายแดน องก์ 1)",
+        "character_id":  "kairen",
+        "challenger_id":  null,
+        "act_id":  1,
+        "zone_id":  "zone_mistwood_depths",
+        "battle_type":  "rival",
+        "battle_format":  "1v1",
+        "ai_tier":  "tactical",
+        "reward_gold":  1500,
+        "reward_items":  [
+                             "pact_dominion_chain"
+                         ],
+        "strategy_note":  "ดวล 1v1 สปีดสูง เน้น Shock และ Priority",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "012",
+                         "stage":  1,
+                         "level":  8,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "lightning_spark_rush",
+                                       "wind_gale_talon",
+                                       "neutral_quick_lunge",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "027",
+                         "stage":  1,
+                         "level":  9,
+                         "held_item_id":  "cat_lightning",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "lightning_volt_switch",
+                                       "dark_shadow_ambush",
+                                       "lightning_shock_web",
+                                       "dark_abyss_fang"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act2_champ_valen",
+        "name":  "Commander Valen — Imperial Champion",
+        "name_th":  "ผู้บัญชาการวาเลน แชมเปี้ยนแห่งจักรวรรดิ",
+        "character_id":  "champ_valen",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_iron_highlands",
+        "battle_type":  "champion",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  4800,
+        "reward_items":  [
+                             "evo_abyssal_bloodstone",
+                             "ward_relic_beast"
+                         ],
+        "strategy_note":  "ทีมเกราะเหล็ก 2v2 ใช้ Bastion Crush + Aegis Screen + Aegis-Scarab (Canon Ace)",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "040",
+                         "stage":  2,
+                         "level":  20,
+                         "held_item_id":  "held_rocky_crest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "ice_icicle_fang",
+                                       "water_riptide_jaw",
+                                       "neutral_aegis_screen",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "122",
+                         "stage":  2,
+                         "level":  21,
+                         "held_item_id":  "held_iron_vest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_quake_rift",
+                                       "lightning_wild_fang",
+                                       "earth_tectonic_fang",
+                                       "bane_wyrm_spear"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "300",
+                         "stage":  2,
+                         "level":  21,
+                         "held_item_id":  "held_crimson_fruit",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "dark_item_strip",
+                                       "earth_tectonic_fang",
+                                       "neutral_iron_resolve_buff",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "349",
+                         "stage":  2,
+                         "level":  22,
+                         "held_item_id":  "held_unbound_cocoon",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_iron_fortress",
+                                       "neutral_iron_press",
+                                       "light_sacred_blade",
+                                       "neutral_blood_taunt"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act2_champ_aurelia",
+        "name":  "Paladin Aurelia — Inquisition Champion",
+        "name_th":  "พาลาดินออเรเลีย แชมเปี้ยนแห่งศาสนจักร",
+        "character_id":  "champ_aurelia",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_solar_plains",
+        "battle_type":  "champion",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  5000,
+        "reward_items":  [
+                             "evo_sunlit_oathstone",
+                             "bane_charm_cursed"
+                         ],
+        "strategy_note":  "ทีมแสงสุริยัน 2v2 เปิด Tailwind + Radiant Chorus + Exorcist Brand ปราบสายความมืด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "044",
+                         "stage":  3,
+                         "level":  23,
+                         "held_item_id":  "held_wide_lens",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "wind_tailwind",
+                                       "light_dazzling_wave",
+                                       "wind_zephyr_blade",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "047",
+                         "stage":  3,
+                         "level":  24,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "light_aegis_wall",
+                                       "light_blessing_pulse",
+                                       "light_dazzling_wave",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "162",
+                         "stage":  3,
+                         "level":  24,
+                         "held_item_id":  "bane_charm_cursed",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "light_sacred_blade",
+                                       "bane_exorcist_brand",
+                                       "neutral_swords_oath",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "005",
+                         "stage":  3,
+                         "level":  25,
+                         "held_item_id":  "cat_light",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "light_solar_judgment",
+                                       "fire_incinerate_wave",
+                                       "fire_wisp_brand",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act2_champ_sylva",
+        "name":  "Shaman Sylva — Covenant Champion",
+        "name_th":  "ชาแมนซิลวา แชมเปี้ยนแห่งภาคีพงไพร",
+        "character_id":  "champ_sylva",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_sacred_covenant_woods",
+        "battle_type":  "champion",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  5200,
+        "reward_items":  [
+                             "evo_tyrant_crest",
+                             "held_vampiric_ring"
+                         ],
+        "strategy_note":  "ทีมพงไพร 2v2 ใช้ Lure Pollen ดึงเป้า คอมโบ Snare Roots + Blight Sporeburst + Moonlit Bloom",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "015",
+                         "stage":  3,
+                         "level":  25,
+                         "held_item_id":  "held_rocky_crest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "plant_rage_spores",
+                                       "plant_grasping_roots",
+                                       "earth_tectonic_fang",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "131",
+                         "stage":  3,
+                         "level":  26,
+                         "held_item_id":  "cat_wind",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "wind_tailwind",
+                                       "plant_razor_bough",
+                                       "wind_sky_dive",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "100",
+                         "stage":  3,
+                         "level":  26,
+                         "held_item_id":  "held_crimson_fruit",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "dark_snarl_dread",
+                                       "dark_void_pulse",
+                                       "dark_blood_curse",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "176",
+                         "stage":  3,
+                         "level":  27,
+                         "held_item_id":  "cat_plant",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "plant_spore_nova",
+                                       "light_solar_judgment",
+                                       "plant_synthesis_bloom",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act2_kairen_monolith",
+        "name":  "Kairen — Monolith III Clash",
+        "name_th":  "ไคเรน (ศึกหอคอยเสาหลักต้นที่ 3)",
+        "character_id":  "kairen",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_monolith_3_spire",
+        "battle_type":  "rival",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  5600,
+        "reward_items":  [
+                             "held_gale_anklet"
+                         ],
+        "strategy_note":  "ทีมบุกสายฟ้า-เงา 2v2 เร็วจัด ใช้ Arc Relay สลับจังหวะและ Dread Snarl กด SPA",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "012",
+                         "stage":  3,
+                         "level":  29,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "neutral_opening_feint",
+                                       "lightning_volt_switch",
+                                       "wind_gale_talon",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "346",
+                         "stage":  3,
+                         "level":  30,
+                         "held_item_id":  "cat_dark",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "dark_snarl_dread",
+                                       "wind_razor_gust",
+                                       "dark_taunt",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "028",
+                         "stage":  3,
+                         "level":  30,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_ash_lash",
+                                       "poison_plague_claw",
+                                       "neutral_wyrm_dance",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "027",
+                         "stage":  3,
+                         "level":  31,
+                         "held_item_id":  "cat_lightning",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "lightning_thunderbolt",
+                                       "dark_eclipse_rend",
+                                       "lightning_discharge",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act2_malkor_monolith",
+        "name":  "Malkor — Monolith III Awakening",
+        "name_th":  "มัลคอร์ แห่งกลุ่มผู้ไร้พันธะ (ยอดหอคอยเสาหลักที่ 3)",
+        "character_id":  "malkor",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_monolith_3_spire",
+        "battle_type":  "story_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  7500,
+        "reward_items":  [
+                             "pact_rift_seal",
+                             "med_full_draught"
+                         ],
+        "strategy_note":  "การปรากฏตัวครั้งแรกของมัลคอร์และมังกรเพลิงตำนาน #359 Ignis-Vritra เปิดแดด Scorch ถล่ม",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "100",
+                         "stage":  3,
+                         "level":  31,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "dark_parting_whisper",
+                                       "dark_void_pulse",
+                                       "dark_taunt",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "344",
+                         "stage":  3,
+                         "level":  32,
+                         "held_item_id":  "held_crimson_fruit",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "water_riptide_jaw",
+                                       "dark_item_strip",
+                                       "neutral_wyrm_dance",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "028",
+                         "stage":  4,
+                         "level":  33,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_incinerate_wave",
+                                       "poison_sludge_wave",
+                                       "fire_wisp_brand",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "359",
+                         "stage":  1,
+                         "level":  32,
+                         "held_item_id":  "cat_fire",
+                         "ability_slot":  "secondary",
+                         "moves":  [
+                                       "sig_vritra_cataclysm",
+                                       "dark_eclipse_rend",
+                                       "fire_crimson_burst",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_e4_vex",
+        "name":  "Unbound Four I: Vex the Plaguebringer",
+        "name_th":  "จตุรเทพที่ 1: เว็กซ์ ผู้แพร่พิษ",
+        "character_id":  "e4_vex",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_ancients_necropolis",
+        "battle_type":  "elite_four",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  8500,
+        "reward_items":  [
+                             "cat_poison",
+                             "bane_charm_insectoid"
+                         ],
+        "strategy_note":  "ทีม Toxic + Blight Detonate (130 Power) + Miasma Surge 2v2",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "064",
+                         "stage":  4,
+                         "level":  43,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_venom_spikes",
+                                       "poison_toxic_miasma",
+                                       "poison_plague_claw",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "354",
+                         "stage":  4,
+                         "level":  44,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_venoshock",
+                                       "dark_void_pulse",
+                                       "poison_acid_spray",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "200",
+                         "stage":  4,
+                         "level":  44,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_sludge_wave",
+                                       "dark_blood_curse",
+                                       "dark_eclipse_rend",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "234",
+                         "stage":  4,
+                         "level":  45,
+                         "held_item_id":  "held_rocky_crest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_gunk_lance",
+                                       "earth_quake_rift",
+                                       "bane_sky_clipper",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_e4_draven",
+        "name":  "Unbound Four II: Draven the Ash Knight",
+        "name_th":  "จตุรเทพที่ 2: ดราเวน อัศวินเถ้าถ่าน",
+        "character_id":  "e4_draven",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_ancients_necropolis",
+        "battle_type":  "elite_four",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  8800,
+        "reward_items":  [
+                             "cat_fire",
+                             "held_bloodlust_band"
+                         ],
+        "strategy_note":  "ทีม Scorch Sun Hyper-Offense 2v2 เผาด้วย Scorch Wave + Hellfire Flare",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "008",
+                         "stage":  3,
+                         "level":  44,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_scorch_sky",
+                                       "earth_quake_rift",
+                                       "fire_hell_flare",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "261",
+                         "stage":  4,
+                         "level":  45,
+                         "held_item_id":  "held_arcane_lens",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_incinerate_wave",
+                                       "poison_sludge_wave",
+                                       "fire_overheat_nova",
+                                       "poison_acid_spray"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "028",
+                         "stage":  4,
+                         "level":  45,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_hell_flare",
+                                       "poison_plague_claw",
+                                       "neutral_wyrm_dance",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "212",
+                         "stage":  4,
+                         "level":  46,
+                         "held_item_id":  "held_bloodlust_band",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_hell_flare",
+                                       "earth_obsidian_spear",
+                                       "earth_quake_rift",
+                                       "bane_wyrm_spear"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_e4_umbra",
+        "name":  "Unbound Four III: Lady Umbra",
+        "name_th":  "จตุรเทพที่ 3: เลดี้อัมบรา",
+        "character_id":  "e4_umbra",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_ancients_necropolis",
+        "battle_type":  "elite_four",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  9100,
+        "reward_items":  [
+                             "cat_dark",
+                             "held_clarity_incense"
+                         ],
+        "strategy_note":  "ทีม Rift Distortion (Trick Room) + Curse + Soul Harvester สุดอันตรายใน 2v2",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "158",
+                         "stage":  4,
+                         "level":  45,
+                         "held_item_id":  "held_clarity_incense",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "neutral_rift_distortion",
+                                       "light_dazzling_wave",
+                                       "dark_blood_curse",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "144",
+                         "stage":  4,
+                         "level":  46,
+                         "held_item_id":  "held_iron_vest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_quake_rift",
+                                       "dark_item_strip",
+                                       "dark_abyss_fang",
+                                       "bane_beast_render"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "339",
+                         "stage":  4,
+                         "level":  46,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "water_abyss_surge",
+                                       "dark_eclipse_rend",
+                                       "dark_snarl_dread",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "100",
+                         "stage":  4,
+                         "level":  47,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "dark_eclipse_rend",
+                                       "wind_tempest_howl",
+                                       "dark_parting_whisper",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_e4_torin",
+        "name":  "Unbound Four IV: Torin Ironfang",
+        "name_th":  "จตุรเทพที่ 4: โทริน เขี้ยวเหล็ก",
+        "character_id":  "e4_torin",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_ancients_necropolis",
+        "battle_type":  "elite_four",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  9600,
+        "reward_items":  [
+                             "evo_mythic_relic",
+                             "bane_grand_hunter"
+                         ],
+        "strategy_note":  "ทีม Physical Bruiser ขั้น 4 ล้วน พร้อม Tribe Bane และ Vengeance Sigil",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "122",
+                         "stage":  4,
+                         "level":  46,
+                         "held_item_id":  "held_vengeance_sigil",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_quake_rift",
+                                       "lightning_wild_fang",
+                                       "neutral_swords_oath",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "300",
+                         "stage":  4,
+                         "level":  47,
+                         "held_item_id":  "bane_grand_hunter",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "dark_abyss_fang",
+                                       "earth_obsidian_spear",
+                                       "neutral_rending_claw",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "344",
+                         "stage":  4,
+                         "level":  48,
+                         "held_item_id":  "held_crimson_fruit",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "water_hydro_maul",
+                                       "dark_item_strip",
+                                       "neutral_wyrm_dance",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "250",
+                         "stage":  4,
+                         "level":  49,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "lightning_wild_fang",
+                                       "earth_obsidian_spear",
+                                       "bane_wyrm_spear",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_pillar_glaciapard",
+        "name":  "Pillar Trial I: Glaciapard",
+        "name_th":  "บททดสอบเสาหลักเหมันต์: Glaciapard",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_frost_pillar_valley",
+        "battle_type":  "legendary_trial",
+        "battle_format":  "1v1",
+        "ai_tier":  "boss",
+        "reward_gold":  6000,
+        "reward_items":  [
+                             "cat_ice",
+                             "train_gale_essence"
+                         ],
+        "strategy_note":  "ผู้พิทักษ์เสาหลักเหมันต์ (#355) เปิด Blizzard + Pillar of Permafrost ต้องชนะจึงจะผูกพันธสัญญาได้",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "355",
+                         "stage":  1,
+                         "level":  46,
+                         "held_item_id":  "cat_ice",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_glaciapard_zero",
+                                       "ice_icicle_fang",
+                                       "ice_frost_shard",
+                                       "neutral_swords_oath"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_pillar_necromoth",
+        "name":  "Pillar Trial II: Necromoth",
+        "name_th":  "บททดสอบเสาหลักรัตติกาล: Necromoth",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_nocturne_mire",
+        "battle_type":  "legendary_trial",
+        "battle_format":  "1v1",
+        "ai_tier":  "boss",
+        "reward_gold":  6000,
+        "reward_items":  [
+                             "cat_poison",
+                             "train_arcane_ash"
+                         ],
+        "strategy_note":  "ผู้พิทักษ์เสาหลักรัตติกาล (#356) แปะ Toxic + Curse และดูดเลือด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "356",
+                         "stage":  1,
+                         "level":  46,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_necromoth_requiem",
+                                       "dark_eclipse_rend",
+                                       "poison_venoshock",
+                                       "neutral_arcane_focus"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_pillar_heliosecre",
+        "name":  "Pillar Trial III: Heliosecre",
+        "name_th":  "บททดสอบเสาหลักสุริยัน: Heliosecre",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_sunfire_sanctum",
+        "battle_type":  "legendary_trial",
+        "battle_format":  "1v1",
+        "ai_tier":  "boss",
+        "reward_gold":  6000,
+        "reward_items":  [
+                             "cat_light",
+                             "train_spirit_ward"
+                         ],
+        "strategy_note":  "ผู้พิทักษ์เสาหลักสุริยัน (#357) สปีดจัด ทะลุ Buff ป้องกันด้วย Pillar of Radiance",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "357",
+                         "stage":  1,
+                         "level":  46,
+                         "held_item_id":  "cat_light",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_heliosecre_verdict",
+                                       "fire_crimson_burst",
+                                       "light_dawn_flash",
+                                       "wind_roost"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act3_pillar_ourocaiman",
+        "name":  "Pillar Trial IV: Ouro-Caiman",
+        "name_th":  "บททดสอบเสาหลักบาดาล: Ouro-Caiman",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_abyssal_caverns",
+        "battle_type":  "legendary_trial",
+        "battle_format":  "1v1",
+        "ai_tier":  "boss",
+        "reward_gold":  6000,
+        "reward_items":  [
+                             "cat_earth",
+                             "train_iron_sinew"
+                         ],
+        "strategy_note":  "ผู้พิทักษ์เสาหลักบาดาล (#358) สุดยอดแทงก์ดิน-น้ำ ทลายเกราะด้วย Pillar of Ouroboros",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "358",
+                         "stage":  1,
+                         "level":  46,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_ourocaiman_tecton",
+                                       "water_hydro_maul",
+                                       "earth_iron_fortress",
+                                       "neutral_iron_press"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act4_raid_gorgon",
+        "name":  "Primordial Raid I: Gorgon-Tusk",
+        "name_th":  "มหาอสูรบรรพกาลแห่งปฐพี: Gorgon-Tusk",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  4,
+        "zone_id":  "zone_core_chasm",
+        "battle_type":  "raid_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "boss",
+        "reward_gold":  12000,
+        "reward_items":  [
+                             "bane_grand_calamity",
+                             "med_phoenix_vial"
+                         ],
+        "strategy_note":  "Raid 2v2: Gorgon-Tusk (#362) พร้อมองครักษ์ศิลา เปิด Calamity: Petrify Quake",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "362",
+                         "stage":  1,
+                         "level":  58,
+                         "held_item_id":  "held_vengeance_sigil",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_primordial_gorgon",
+                                       "earth_obsidian_spear",
+                                       "neutral_iron_resolve_buff",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "159",
+                         "stage":  5,
+                         "level":  57,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "domain_draconic_throne",
+                                       "earth_tectonic_fang",
+                                       "light_aegis_wall",
+                                       "neutral_blood_taunt"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act4_raid_abyssaloth",
+        "name":  "Primordial Raid II: Abyssaloth",
+        "name_th":  "มหาอสูรบรรพกาลแห่งสมุทร: Abyssaloth",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  4,
+        "zone_id":  "zone_core_chasm",
+        "battle_type":  "raid_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "boss",
+        "reward_gold":  12000,
+        "reward_items":  [
+                             "held_soul_orb",
+                             "med_phoenix_vial"
+                         ],
+        "strategy_note":  "Raid 2v2: Abyssaloth (#363) พร้อมผู้พิทักษ์ก้นสมุทร เปิด Calamity: Leviathan Trench",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "363",
+                         "stage":  1,
+                         "level":  58,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_primordial_abyss",
+                                       "water_hydro_cannon",
+                                       "dark_eclipse_rend",
+                                       "neutral_mending_pulse"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "235",
+                         "stage":  5,
+                         "level":  57,
+                         "held_item_id":  "held_iron_vest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "domain_abyss_maelstrom",
+                                       "water_scalding_tide",
+                                       "earth_magma_pulse",
+                                       "ice_icy_wind"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act4_raid_valkyr",
+        "name":  "Primordial Raid III: Valkyr-Condor",
+        "name_th":  "มหาอสูรบรรพกาลแห่งเวหา: Valkyr-Condor",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  4,
+        "zone_id":  "zone_core_chasm",
+        "battle_type":  "raid_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "boss",
+        "reward_gold":  12000,
+        "reward_items":  [
+                             "pact_sovereign_crown",
+                             "med_phoenix_vial"
+                         ],
+        "strategy_note":  "Raid 2v2: Valkyr-Condor (#364) ทีมความเร็วสูงสุด เปิด Tailwind + Calamity: Sky Annihilation",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "364",
+                         "stage":  1,
+                         "level":  58,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_primordial_valkyr",
+                                       "lightning_storm_strike",
+                                       "wind_sky_dive",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "346",
+                         "stage":  5,
+                         "level":  57,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "domain_tempest_crown",
+                                       "wind_tailwind",
+                                       "dark_snarl_dread",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act4_final_malkor",
+        "name":  "Malkor the Unbound — Final Showdown",
+        "name_th":  "มัลคอร์ ผู้นำกลุ่มผู้ไร้พันธะ (ศึกตัดสินใจกลางรอยแยก)",
+        "character_id":  "malkor",
+        "challenger_id":  null,
+        "act_id":  4,
+        "zone_id":  "zone_core_chasm",
+        "battle_type":  "final_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  25000,
+        "reward_items":  [
+                             "evo_mythic_relic",
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกตัดสินระดับ Champion 6 ตัวเต็ม! รวม Stage 5 Mythic 5 ตัว + #359 Ignis-Vritra บอสใหญ่",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "100",
+                         "stage":  5,
+                         "level":  63,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "domain_necropolis_veil",
+                                       "dark_parting_whisper",
+                                       "wind_tailwind",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "212",
+                         "stage":  5,
+                         "level":  64,
+                         "held_item_id":  "held_bloodlust_band",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "domain_feral_hunt",
+                                       "fire_hell_flare",
+                                       "earth_quake_rift",
+                                       "earth_obsidian_spear"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "200",
+                         "stage":  5,
+                         "level":  64,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_sludge_wave",
+                                       "dark_blood_curse",
+                                       "poison_venoshock",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "344",
+                         "stage":  5,
+                         "level":  65,
+                         "held_item_id":  "held_iron_vest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "water_hydro_maul",
+                                       "dark_item_strip",
+                                       "water_aqua_jet",
+                                       "bane_wyrm_spear"
+                                   ]
+                     },
+                     {
+                         "slot":  5,
+                         "species_id":  "028",
+                         "stage":  5,
+                         "level":  65,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "domain_draconic_throne",
+                                       "fire_incinerate_wave",
+                                       "poison_gunk_lance",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  6,
+                         "species_id":  "359",
+                         "stage":  1,
+                         "level":  63,
+                         "held_item_id":  "cat_fire",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_vritra_cataclysm",
+                                       "dark_eclipse_rend",
+                                       "fire_overheat_nova",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act5_kairen_rematch",
+        "name":  "Kairen — Post-Game Master Duel",
+        "name_th":  "ไคเรน (ศึกประลองระดับมาสเตอร์ ท่าเรือตะวันตก)",
+        "character_id":  "kairen",
+        "challenger_id":  null,
+        "act_id":  5,
+        "zone_id":  "zone_western_port",
+        "battle_type":  "postgame_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  18000,
+        "reward_items":  [
+                             "train_pact_reforger",
+                             "held_gale_anklet"
+                         ],
+        "strategy_note":  "ทีม Endgame 2v2 ความเร็วสายฟ้า นำโดย #027 Vajra-Ophiophagus + 2 Stage 5 Mythic",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "012",
+                         "stage":  3,
+                         "level":  66,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "neutral_opening_feint",
+                                       "lightning_volt_switch",
+                                       "wind_sky_dive",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "324",
+                         "stage":  5,
+                         "level":  67,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "domain_hive_dominion",
+                                       "lightning_discharge",
+                                       "wind_tailwind",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "346",
+                         "stage":  5,
+                         "level":  68,
+                         "held_item_id":  "held_arcane_lens",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "domain_tempest_crown",
+                                       "dark_snarl_dread",
+                                       "wind_tempest_howl",
+                                       "dark_eclipse_rend"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "027",
+                         "stage":  4,
+                         "level":  70,
+                         "held_item_id":  "cat_lightning",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "lightning_storm_strike",
+                                       "dark_eclipse_rend",
+                                       "lightning_thunderbolt",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act5_varran_exhibition",
+        "name":  "Guild Master Varran — Legend Exhibition",
+        "name_th":  "หัวหน้าสมาคมวาร์เรน (ศึกประลองเกียรติยศ)",
+        "character_id":  "varran",
+        "challenger_id":  null,
+        "act_id":  5,
+        "zone_id":  "zone_western_port",
+        "battle_type":  "postgame_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "master",
+        "reward_gold":  22000,
+        "reward_items":  [
+                             "train_trait_catalyst",
+                             "bane_grand_inquisitor"
+                         ],
+        "strategy_note":  "ทีมบาลานซ์ 2v2 ของหัวหน้าสมาคม รวมทุกบทบาท Tank / Sweeper / Support / Domain",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "004",
+                         "stage":  4,
+                         "level":  68,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "earth_tectonic_fang",
+                                       "plant_wood_hammer",
+                                       "neutral_blood_taunt",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "044",
+                         "stage":  5,
+                         "level":  69,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "domain_tempest_crown",
+                                       "light_solar_judgment",
+                                       "wind_tailwind",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "280",
+                         "stage":  5,
+                         "level":  70,
+                         "held_item_id":  "held_iron_vest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "domain_abyss_maelstrom",
+                                       "water_abyss_surge",
+                                       "light_dazzling_wave",
+                                       "ice_frost_beam"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "159",
+                         "stage":  5,
+                         "level":  72,
+                         "held_item_id":  "held_vengeance_sigil",
+                         "ability_slot":  "hidden",
+                         "moves":  [
+                                       "domain_draconic_throne",
+                                       "earth_obsidian_spear",
+                                       "light_sacred_blade",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_act5_aethel_owl",
+        "name":  "Secret Mythical: Aethel-Owl",
+        "name_th":  "อสูรมายาพยานแห่งการทรยศ: Aethel-Owl (เที่ยงคืนเท่านั้น)",
+        "character_id":  null,
+        "challenger_id":  null,
+        "act_id":  5,
+        "zone_id":  "zone_forgotten_moon_tower",
+        "battle_type":  "mythical_boss",
+        "battle_format":  "1v1",
+        "ai_tier":  "master",
+        "reward_gold":  30000,
+        "reward_items":  [
+                             "pact_sovereign_crown",
+                             "evo_mythic_relic"
+                         ],
+        "strategy_note":  "บอสลับ #365 Aethel-Owl (BST 700) ใช้ Genesis of Valdoria และ Aethel Omniscience แม่น 100%",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "365",
+                         "stage":  1,
+                         "level":  70,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "sig_aethel_genesis",
+                                       "dark_eclipse_rend",
+                                       "wind_roost",
+                                       "neutral_arcane_focus"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_bandit_poacher",
+        "name":  "Field Challenger: Borderland Poacher",
+        "name_th":  "กองโจรชายแดน (Field Challenger)",
+        "character_id":  null,
+        "challenger_id":  "bandit_poacher",
+        "act_id":  1,
+        "zone_id":  "zone_mistwood_outskirts",
+        "battle_type":  "field_challenger",
+        "battle_format":  "1v1",
+        "ai_tier":  "basic",
+        "reward_gold":  450,
+        "reward_items":  [
+                             "pact_basic_ring"
+                         ],
+        "strategy_note":  "อสูร Beast / Insectoid ขั้น 1–2",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "008",
+                         "stage":  1,
+                         "level":  3,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "neutral_feral_strike",
+                                       "earth_stone_rend",
+                                       "fire_ember_bite",
+                                       "neutral_rending_claw"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "064",
+                         "stage":  1,
+                         "level":  4,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "neutral_feral_strike",
+                                       "poison_venom_sting",
+                                       "neutral_pivot_strike",
+                                       "poison_toxic_miasma"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_rookie_mercenary",
+        "name":  "Field Challenger: Rookie Mercenary",
+        "name_th":  "ทหารรับจ้างร้อนวิชา (Field Challenger)",
+        "character_id":  null,
+        "challenger_id":  "rookie_mercenary",
+        "act_id":  1,
+        "zone_id":  "zone_mistwood_depths",
+        "battle_type":  "field_challenger",
+        "battle_format":  "1v1",
+        "ai_tier":  "basic",
+        "reward_gold":  750,
+        "reward_items":  [
+                             "med_herb_salve"
+                         ],
+        "strategy_note":  "ทีมผสมขั้น 2 แบบสมดุล",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "010",
+                         "stage":  1,
+                         "level":  7,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "ice_frost_shard",
+                                       "light_dawn_flash",
+                                       "ice_icy_wind",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "054",
+                         "stage":  1,
+                         "level":  8,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_flame_charge",
+                                       "earth_stone_rend",
+                                       "wind_gale_talon",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_solar_patrol",
+        "name":  "Field Challenger: Solar Patrol Knight",
+        "name_th":  "อัศวินลาดตระเวนสุริยัน (Field Challenger)",
+        "character_id":  null,
+        "challenger_id":  "solar_patrol_knight",
+        "act_id":  2,
+        "zone_id":  "zone_solar_plains",
+        "battle_type":  "field_challenger",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  1400,
+        "reward_items":  [
+                             "med_holy_water"
+                         ],
+        "strategy_note":  "ทีมธาตุ Light 2v2 เน้น Radiant Chorus + Exorcist Brand",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "051",
+                         "stage":  2,
+                         "level":  20,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "light_dawn_flash",
+                                       "wind_tailwind",
+                                       "light_dazzling_wave",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "121",
+                         "stage":  2,
+                         "level":  21,
+                         "held_item_id":  "cat_light",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "light_dazzling_wave",
+                                       "bane_exorcist_brand",
+                                       "light_aegis_wall",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_imperial_tamer",
+        "name":  "Field Challenger: Imperial Beast Tamer",
+        "name_th":  "ผู้ฝึกอสูรแห่งจักรวรรดิ (Field Challenger)",
+        "character_id":  null,
+        "challenger_id":  "imperial_beast_tamer",
+        "act_id":  2,
+        "zone_id":  "zone_iron_highlands",
+        "battle_type":  "field_challenger",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  1500,
+        "reward_items":  [
+                             "pact_dominion_chain"
+                         ],
+        "strategy_note":  "ทีม Wyrm / เกราะหนา 2v2 เน้น DEF สูงและ Bastion Crush",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "034",
+                         "stage":  2,
+                         "level":  17,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "light_dazzling_wave",
+                                       "earth_iron_fortress",
+                                       "neutral_aegis_screen",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "349",
+                         "stage":  2,
+                         "level":  18,
+                         "held_item_id":  "held_rocky_crest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_stone_rend",
+                                       "neutral_iron_press",
+                                       "light_sacred_blade",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_covenant_druid",
+        "name":  "Field Challenger: Wild Covenant Druid",
+        "name_th":  "นักเวทแห่งพงไพร (Field Challenger)",
+        "character_id":  null,
+        "challenger_id":  "wild_covenant_druid",
+        "act_id":  2,
+        "zone_id":  "zone_sacred_covenant_woods",
+        "battle_type":  "field_challenger",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  1600,
+        "reward_items":  [
+                             "med_antidote"
+                         ],
+        "strategy_note":  "ทีม Plant / Poison / Cursed แปะ Root + Toxic",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "211",
+                         "stage":  2,
+                         "level":  22,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_toxic_miasma",
+                                       "poison_acid_spray",
+                                       "poison_venoshock",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "166",
+                         "stage":  2,
+                         "level":  23,
+                         "held_item_id":  "held_crimson_fruit",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "light_dazzling_wave",
+                                       "plant_grasping_roots",
+                                       "plant_drain_vine",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_unbound_zealot",
+        "name":  "Field Challenger: Unbound Zealot",
+        "name_th":  "ผู้ศรัทธาคลั่งแห่งกลุ่มผู้ไร้พันธะ (Field Challenger)",
+        "character_id":  null,
+        "challenger_id":  "unbound_zealot",
+        "act_id":  3,
+        "zone_id":  "zone_obsidian_desert",
+        "battle_type":  "field_challenger",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  2800,
+        "reward_items":  [
+                             "pact_rift_seal"
+                         ],
+        "strategy_note":  "อสูรพิธีกรรมโลหิต ขั้น 3–4 เน้น Curse + Soul Orb",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "216",
+                         "stage":  3,
+                         "level":  35,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_plague_claw",
+                                       "poison_sludge_wave",
+                                       "dark_taunt",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "354",
+                         "stage":  4,
+                         "level":  36,
+                         "held_item_id":  "cat_poison",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_venoshock",
+                                       "poison_toxic_miasma",
+                                       "dark_blood_curse",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_elite_magnus",
+        "name":  "Road Elite: Magnus the Iron Wall",
+        "name_th":  "แมกนัส กำแพงเหล็ก (Road Elite — องก์ 2)",
+        "character_id":  null,
+        "challenger_id":  "elite_magnus",
+        "act_id":  2,
+        "zone_id":  "zone_iron_highlands",
+        "battle_type":  "road_elite",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  4200,
+        "reward_items":  [
+                             "ward_relic_wyrm",
+                             "held_iron_vest"
+                         ],
+        "strategy_note":  "Full Wyrm Tank Synergy (Earth + Ice) ลดคริติคอลและยื้อเกมยาว",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "040",
+                         "stage":  2,
+                         "level":  21,
+                         "held_item_id":  "held_vampiric_ring",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "ice_icy_wind",
+                                       "water_riptide_jaw",
+                                       "ice_blizzard_call",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "002",
+                         "stage":  2,
+                         "level":  22,
+                         "held_item_id":  "held_rocky_crest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_tectonic_fang",
+                                       "water_muddy_deluge",
+                                       "neutral_iron_press",
+                                       "neutral_aegis_screen"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "159",
+                         "stage":  2,
+                         "level":  22,
+                         "held_item_id":  "held_iron_vest",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "earth_magma_pulse",
+                                       "light_dazzling_wave",
+                                       "earth_tectonic_fang",
+                                       "bane_beast_render"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_elite_arthur",
+        "name":  "Road Elite: Arthur the Sky Assassin",
+        "name_th":  "อาร์เธอร์ มือสังหารวิหค (Road Elite — องก์ 3)",
+        "character_id":  null,
+        "challenger_id":  "elite_arthur",
+        "act_id":  3,
+        "zone_id":  "zone_sunfire_sanctum",
+        "battle_type":  "road_elite",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  5500,
+        "reward_items":  [
+                             "bane_charm_avian",
+                             "held_focus_scope"
+                         ],
+        "strategy_note":  "Full Avian Synergy 2v2: เปิด Deluge + Tailwind แล้วยิง Soaked + Skybreaker Thunder แม่น 100%",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "048",
+                         "stage":  3,
+                         "level":  44,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "water_rain_call",
+                                       "water_abyss_surge",
+                                       "light_dazzling_wave",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "050",
+                         "stage":  3,
+                         "level":  45,
+                         "held_item_id":  "cat_water",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "wind_tailwind",
+                                       "wind_tempest_howl",
+                                       "water_scalding_tide",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "044",
+                         "stage":  4,
+                         "level":  46,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "wind_sky_dive",
+                                       "light_solar_judgment",
+                                       "wind_razor_gust",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "346",
+                         "stage":  4,
+                         "level":  46,
+                         "held_item_id":  "held_focus_scope",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "wind_tempest_howl",
+                                       "dark_eclipse_rend",
+                                       "bane_abyssal_harpoon",
+                                       "neutral_iron_ward"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_fc_elite_vespera",
+        "name":  "Road Elite: Vespera the Venom Queen",
+        "name_th":  "เวสเปอรา ราชินีพิษ (Road Elite — องก์ 3)",
+        "character_id":  null,
+        "challenger_id":  "elite_vespera",
+        "act_id":  3,
+        "zone_id":  "zone_obsidian_desert",
+        "battle_type":  "road_elite",
+        "battle_format":  "2v2",
+        "ai_tier":  "expert",
+        "reward_gold":  5800,
+        "reward_items":  [
+                             "bane_charm_insectoid",
+                             "held_soul_orb"
+                         ],
+        "strategy_note":  "Insectoid Venom + Fire Explosion Combo 2v2",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "067",
+                         "stage":  4,
+                         "level":  37,
+                         "held_item_id":  "held_aegis_sash",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_toxic_miasma",
+                                       "poison_plague_claw",
+                                       "neutral_pivot_strike",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "064",
+                         "stage":  4,
+                         "level":  38,
+                         "held_item_id":  "cat_poison",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_sludge_wave",
+                                       "poison_venoshock",
+                                       "poison_acid_spray",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "261",
+                         "stage":  4,
+                         "level":  39,
+                         "held_item_id":  "held_soul_orb",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "fire_incinerate_wave",
+                                       "fire_crimson_burst",
+                                       "poison_sludge_wave",
+                                       "neutral_iron_ward"
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "350",
+                         "stage":  4,
+                         "level":  40,
+                         "held_item_id":  "held_bloodlust_band",
+                         "ability_slot":  "primary",
+                         "moves":  [
+                                       "poison_gunk_lance",
+                                       "bane_sky_clipper",
+                                       "neutral_pivot_strike",
+                                       "poison_plague_claw"
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_garen",
+        "name":  "Mythic Rematch — garen",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · กาเรน",
+        "character_id":  "warden_garen",
+        "challenger_id":  null,
+        "act_id":  1,
+        "zone_id":  "zone_mistwood_depths",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  5000,
+        "reward_items":  [
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "008",
+                         "stage":  1,
+                         "level":  65,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "015",
+                         "stage":  1,
+                         "level":  66,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "004",
+                         "stage":  1,
+                         "level":  67,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_seal_warden_nerea",
+        "name":  "Nerea of the Silver Falls",
+        "name_th":  "เนเรอา แห่งน้ำตกเงิน",
+        "character_id":  "seal_warden_nerea",
+        "challenger_id":  null,
+        "act_id":  1,
+        "zone_id":  "zone_silver_falls_basin",
+        "battle_type":  "warden",
+        "battle_format":  "1v1",
+        "ai_tier":  "standard",
+        "reward_gold":  1250,
+        "reward_items":  [
+
+                         ],
+        "strategy_note":  "บททดสอบชิงศิลาชลธารเงิน",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "083",
+                         "stage":  1,
+                         "level":  11,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "084",
+                         "stage":  1,
+                         "level":  12,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_nerea",
+        "name":  "Mythic Rematch — nerea",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · เนเรอา แห่งน้ำตกเงิน",
+        "character_id":  "seal_warden_nerea",
+        "challenger_id":  null,
+        "act_id":  1,
+        "zone_id":  "zone_silver_falls_basin",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  5250,
+        "reward_items":  [
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "083",
+                         "stage":  1,
+                         "level":  66,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "084",
+                         "stage":  1,
+                         "level":  67,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_valen",
+        "name":  "Mythic Rematch — valen",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · ผู้บัญชาการวาเลน",
+        "character_id":  "champ_valen",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_iron_highlands",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  5500,
+        "reward_items":  [
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "040",
+                         "stage":  2,
+                         "level":  67,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "122",
+                         "stage":  2,
+                         "level":  68,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "300",
+                         "stage":  2,
+                         "level":  69,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "349",
+                         "stage":  2,
+                         "level":  70,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_aurelia",
+        "name":  "Mythic Rematch — aurelia",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · พาลาดินออเรเลีย",
+        "character_id":  "champ_aurelia",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_solar_plains",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  5750,
+        "reward_items":  [
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "044",
+                         "stage":  3,
+                         "level":  68,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "047",
+                         "stage":  3,
+                         "level":  69,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "162",
+                         "stage":  3,
+                         "level":  70,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "005",
+                         "stage":  3,
+                         "level":  71,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_sylva",
+        "name":  "Mythic Rematch — sylva",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · ชาแมนซิลวา",
+        "character_id":  "champ_sylva",
+        "challenger_id":  null,
+        "act_id":  2,
+        "zone_id":  "zone_sacred_covenant_woods",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  6000,
+        "reward_items":  [
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "015",
+                         "stage":  3,
+                         "level":  69,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "131",
+                         "stage":  3,
+                         "level":  70,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "100",
+                         "stage":  3,
+                         "level":  71,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "176",
+                         "stage":  3,
+                         "level":  72,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_seal_warden_kerras",
+        "name":  "General Kerras",
+        "name_th":  "แม่ทัพเคอร์ราส",
+        "character_id":  "seal_warden_kerras",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_scorpion_oasis_canyon",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "standard",
+        "reward_gold":  3400,
+        "reward_items":  [
+
+                         ],
+        "strategy_note":  "บททดสอบชิงศิลาเถ้าออบซิเดียน",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "067",
+                         "stage":  2,
+                         "level":  34,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "070",
+                         "stage":  2,
+                         "level":  36,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "064",
+                         "stage":  2,
+                         "level":  37,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_kerras",
+        "name":  "Mythic Rematch — kerras",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · แม่ทัพเคอร์ราส",
+        "character_id":  "seal_warden_kerras",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_scorpion_oasis_canyon",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  6250,
+        "reward_items":  [
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "067",
+                         "stage":  2,
+                         "level":  70,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "070",
+                         "stage":  2,
+                         "level":  71,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "064",
+                         "stage":  2,
+                         "level":  72,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_seal_warden_selena",
+        "name":  "Duchess Selena",
+        "name_th":  "ดัชเชสเซเลน่า",
+        "character_id":  "seal_warden_selena",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_glacier_crystal_shelf",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "standard",
+        "reward_gold":  4600,
+        "reward_items":  [
+
+                         ],
+        "strategy_note":  "บททดสอบชิงศิลาเหมันต์รัตติกาล",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "010",
+                         "stage":  3,
+                         "level":  44,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "085",
+                         "stage":  2,
+                         "level":  45,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "007",
+                         "stage":  3,
+                         "level":  46,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_selena",
+        "name":  "Mythic Rematch — selena",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · ดัชเชสเซเลน่า",
+        "character_id":  "seal_warden_selena",
+        "challenger_id":  null,
+        "act_id":  3,
+        "zone_id":  "zone_glacier_crystal_shelf",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  6500,
+        "reward_items":  [
+                             "train_trait_catalyst"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "010",
+                         "stage":  3,
+                         "level":  71,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "085",
+                         "stage":  2,
+                         "level":  72,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "007",
+                         "stage":  3,
+                         "level":  73,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_seal_warden_draconis",
+        "name":  "Lord Draconis",
+        "name_th":  "ลอร์ดดราโกนิส",
+        "character_id":  "seal_warden_draconis",
+        "challenger_id":  null,
+        "act_id":  4,
+        "zone_id":  "zone_abyssal_spire_rim",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "standard",
+        "reward_gold":  6250,
+        "reward_items":  [
+
+                         ],
+        "strategy_note":  "บททดสอบชิงศิลาราชันมังกร",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "366",
+                         "stage":  2,
+                         "level":  53,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "368",
+                         "stage":  2,
+                         "level":  54,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "369",
+                         "stage":  2,
+                         "level":  55,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_crest_rematch_draconis",
+        "name":  "Mythic Rematch — draconis",
+        "name_th":  "ศึกท้าซ้ำแห่งศิลาตรา · ลอร์ดดราโกนิส",
+        "character_id":  "seal_warden_draconis",
+        "challenger_id":  null,
+        "act_id":  4,
+        "zone_id":  "zone_abyssal_spire_rim",
+        "battle_type":  "warden",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  6750,
+        "reward_items":  [
+                             "ward_relic_dragon"
+                         ],
+        "strategy_note":  "ศึกท้าซ้ำสำหรับผู้ครองศิลาทั้งแปด",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "366",
+                         "stage":  3,
+                         "level":  72,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "368",
+                         "stage":  3,
+                         "level":  73,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "369",
+                         "stage":  3,
+                         "level":  74,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_epilogue_rift_echo",
+        "name":  "Rift Echo Wardens",
+        "name_th":  "เงาผู้คุมเสียงสะท้อนแห่งรอยแยก",
+        "character_id":  "liliana",
+        "challenger_id":  null,
+        "act_id":  5,
+        "zone_id":  "zone_border_town",
+        "battle_type":  "raid_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  8500,
+        "reward_items":  [
+                             "material_foundation_stone"
+                         ],
+        "strategy_note":  "บทเสริมเถ้าถ่านแห่งรอยแยก I (2v2)",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "366",
+                         "stage":  3,
+                         "level":  72,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "367",
+                         "stage":  3,
+                         "level":  73,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "368",
+                         "stage":  3,
+                         "level":  74,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_epilogue_ancient_sentinels",
+        "name":  "Ancient Gate Sentinels",
+        "name_th":  "ผู้เฝ้าประตูบรรพกาล",
+        "character_id":  "varran",
+        "challenger_id":  null,
+        "act_id":  5,
+        "zone_id":  "zone_border_town",
+        "battle_type":  "raid_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  12000,
+        "reward_items":  [
+                             "med_valdoria_elixir"
+                         ],
+        "strategy_note":  "บทเสริมเถ้าถ่านแห่งรอยแยก II (2v2)",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "369",
+                         "stage":  3,
+                         "level":  76,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "370",
+                         "stage":  2,
+                         "level":  77,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "371",
+                         "stage":  2,
+                         "level":  77,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "100",
+                         "stage":  5,
+                         "level":  78,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "battle_id":  "battle_epilogue_rift_sovereign",
+        "name":  "Primordial Rift Sovereign",
+        "name_th":  "จักรพรรดิแห่งรอยแยกบรรพกาล (Superboss)",
+        "character_id":  "liliana",
+        "challenger_id":  null,
+        "act_id":  5,
+        "zone_id":  "zone_border_town",
+        "battle_type":  "raid_boss",
+        "battle_format":  "2v2",
+        "ai_tier":  "tactical",
+        "reward_gold":  20000,
+        "reward_items":  [
+                             "train_pact_reforger"
+                         ],
+        "strategy_note":  "บอสลับสูงสุดแห่งบทเสริมเถ้าถ่านแห่งรอยแยก III (2v2)",
+        "team":  [
+                     {
+                         "slot":  1,
+                         "species_id":  "002",
+                         "stage":  5,
+                         "level":  82,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  2,
+                         "species_id":  "028",
+                         "stage":  5,
+                         "level":  83,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  3,
+                         "species_id":  "159",
+                         "stage":  5,
+                         "level":  84,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     },
+                     {
+                         "slot":  4,
+                         "species_id":  "366",
+                         "stage":  3,
+                         "level":  86,
+                         "held_item_id":  null,
+                         "ability_slot":  "primary",
+                         "moves":  [
+
+                                   ]
+                     }
+                 ]
+    }
+]

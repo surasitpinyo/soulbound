@@ -1,0 +1,1085 @@
+{
+    "version":  "1.0.0",
+    "description":  "Zone-matched Battle Arena Backdrops \u0026 Encounter Surface Overrides for all 30 Zones of Valdoria (20 Story/Core + 10 Optional Wild Reserves).",
+    "arenas":  [
+                   {
+                       "arena_id":  "arena_border_town",
+                       "zone_id":  "zone_border_town",
+                       "name":  "Mistwood Guild Courtyard",
+                       "name_th":  "ลานหินสมาคมชายแดนป่าสนหมอก",
+                       "biome_theme":  "town_forest",
+                       "horizon_style":  "town_courtyard",
+                       "sky_day":  [
+                                       "#243b55",
+                                       "#486581",
+                                       "#829ab1"
+                                   ],
+                       "sky_night":  [
+                                         "#090f1d",
+                                         "#142038",
+                                         "#223354"
+                                     ],
+                       "ground_color":  "#334155",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#4b5563",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_border_town.png"
+                   },
+                   {
+                       "arena_id":  "arena_mistwood_outskirts",
+                       "zone_id":  "zone_mistwood_outskirts",
+                       "name":  "Mistwood Pine Clearing",
+                       "name_th":  "ทุ่งหญ้าชายป่าสนหมอก",
+                       "biome_theme":  "pine_forest",
+                       "horizon_style":  "pine_forest",
+                       "sky_day":  [
+                                       "#1e3a4c",
+                                       "#355c6b",
+                                       "#6e9094"
+                                   ],
+                       "sky_night":  [
+                                         "#07111c",
+                                         "#0f2030",
+                                         "#1b3648"
+                                     ],
+                       "ground_color":  "#1e3a2f",
+                       "ground_accent":  "#2f5d47",
+                       "platform_color":  "#284b3a",
+                       "platform_border":  "#6ee7b7",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#a7f3d0",
+                       "default_weather":  "Mist",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_mistwood_outskirts.png"
+                   },
+                   {
+                       "arena_id":  "arena_mistwood_depths",
+                       "zone_id":  "zone_mistwood_depths",
+                       "name":  "Ancient Stone Gate Glade",
+                       "name_th":  "ลานหินโบราณป่าสนหมอกชั้นใน",
+                       "biome_theme":  "deep_forest",
+                       "horizon_style":  "pine_forest",
+                       "sky_day":  [
+                                       "#12212e",
+                                       "#1e3847",
+                                       "#365661"
+                                   ],
+                       "sky_night":  [
+                                         "#050a12",
+                                         "#0c1726",
+                                         "#16293d"
+                                     ],
+                       "ground_color":  "#182924",
+                       "ground_accent":  "#284439",
+                       "platform_color":  "#2e3c38",
+                       "platform_border":  "#64748b",
+                       "ambient_particles":  "fireflies",
+                       "ambient_color":  "#fde047",
+                       "default_weather":  "Mist",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_mistwood_depths.png"
+                   },
+                   {
+                       "arena_id":  "arena_silver_river",
+                       "zone_id":  "zone_silver_river",
+                       "name":  "Silver River Marshbank",
+                       "name_th":  "ตลิ่งลุ่มน้ำซิลเวอร์และหนองหมอก",
+                       "biome_theme":  "river_marsh",
+                       "horizon_style":  "river_bank",
+                       "sky_day":  [
+                                       "#1d3b53",
+                                       "#2b5b78",
+                                       "#6aa5bf"
+                                   ],
+                       "sky_night":  [
+                                         "#06111f",
+                                         "#0d223b",
+                                         "#183c5e"
+                                     ],
+                       "ground_color":  "#163547",
+                       "ground_accent":  "#23536b",
+                       "platform_color":  "#1e4b63",
+                       "platform_border":  "#38bdf8",
+                       "ambient_particles":  "water_droplets",
+                       "ambient_color":  "#7dd3fc",
+                       "default_weather":  "Deluge",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_silver_river.png"
+                   },
+                   {
+                       "arena_id":  "arena_iron_highlands",
+                       "zone_id":  "zone_iron_highlands",
+                       "name":  "Imperial Iron Plateau",
+                       "name_th":  "ลานหินแร่เหล็กไหลแห่งจักรวรรดิ",
+                       "biome_theme":  "iron_highlands",
+                       "horizon_style":  "iron_fortress",
+                       "sky_day":  [
+                                       "#3b2621",
+                                       "#6b3f32",
+                                       "#a86b4c"
+                                   ],
+                       "sky_night":  [
+                                         "#140c0e",
+                                         "#26161a",
+                                         "#3d2224"
+                                     ],
+                       "ground_color":  "#3b2f2f",
+                       "ground_accent":  "#574440",
+                       "platform_color":  "#4a3f3d",
+                       "platform_border":  "#d97706",
+                       "ambient_particles":  "ash",
+                       "ambient_color":  "#fdba74",
+                       "default_weather":  "Ashstorm",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_iron_highlands.png"
+                   },
+                   {
+                       "arena_id":  "arena_solar_plains",
+                       "zone_id":  "zone_solar_plains",
+                       "name":  "Golden Cathedral Meadows",
+                       "name_th":  "ทุ่งหญ้าสุริยันหน้ามหาวิหารแสง",
+                       "biome_theme":  "solar_plains",
+                       "horizon_style":  "cathedral_spires",
+                       "sky_day":  [
+                                       "#1e3a6e",
+                                       "#3b6ea5",
+                                       "#e8c47a"
+                                   ],
+                       "sky_night":  [
+                                         "#0b1026",
+                                         "#1a2347",
+                                         "#363b66"
+                                     ],
+                       "ground_color":  "#4f4620",
+                       "ground_accent":  "#78692c",
+                       "platform_color":  "#6b5d2b",
+                       "platform_border":  "#fde047",
+                       "ambient_particles":  "sun_motes",
+                       "ambient_color":  "#fef08a",
+                       "default_weather":  "Scorch",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_solar_plains.png"
+                   },
+                   {
+                       "arena_id":  "arena_sacred_covenant_woods",
+                       "zone_id":  "zone_sacred_covenant_woods",
+                       "name":  "Covenant Primal Grove",
+                       "name_th":  "พงไพรศักดิ์สิทธิ์ภาคีโบราณ",
+                       "biome_theme":  "sacred_woods",
+                       "horizon_style":  "sacred_canopy",
+                       "sky_day":  [
+                                       "#0f2e24",
+                                       "#1b4d3e",
+                                       "#3f7d58"
+                                   ],
+                       "sky_night":  [
+                                         "#05120e",
+                                         "#0b241c",
+                                         "#153d30"
+                                     ],
+                       "ground_color":  "#143326",
+                       "ground_accent":  "#1f4f3b",
+                       "platform_color":  "#1c4534",
+                       "platform_border":  "#4ade80",
+                       "ambient_particles":  "petals",
+                       "ambient_color":  "#86efac",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_sacred_covenant_woods.png"
+                   },
+                   {
+                       "arena_id":  "arena_monolith_3_spire",
+                       "zone_id":  "zone_monolith_3_spire",
+                       "name":  "Monolith III Shattered Spire",
+                       "name_th":  "ลานยอดหอคอยเสาหลักมานาต้นที่ 3",
+                       "biome_theme":  "monolith_ruin",
+                       "horizon_style":  "monolith_tower",
+                       "sky_day":  [
+                                       "#1f1a38",
+                                       "#3b2d5c",
+                                       "#7a4469"
+                                   ],
+                       "sky_night":  [
+                                         "#0b0917",
+                                         "#1a132e",
+                                         "#331e45"
+                                     ],
+                       "ground_color":  "#262338",
+                       "ground_accent":  "#3b3557",
+                       "platform_color":  "#312e4a",
+                       "platform_border":  "#a855f7",
+                       "ambient_particles":  "embers",
+                       "ambient_color":  "#f97316",
+                       "default_weather":  "Ashstorm",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_monolith_3_spire.png"
+                   },
+                   {
+                       "arena_id":  "arena_obsidian_desert",
+                       "zone_id":  "zone_obsidian_desert",
+                       "name":  "Ashen Obsidian Dunes",
+                       "name_th":  "เนินทรายเถ้าออบซิเดียน",
+                       "biome_theme":  "obsidian_desert",
+                       "horizon_style":  "obsidian_dunes",
+                       "sky_day":  [
+                                       "#2b1a1d",
+                                       "#59302c",
+                                       "#9c563a"
+                                   ],
+                       "sky_night":  [
+                                         "#0e080c",
+                                         "#1f1218",
+                                         "#361e24"
+                                     ],
+                       "ground_color":  "#292226",
+                       "ground_accent":  "#45373b",
+                       "platform_color":  "#382d30",
+                       "platform_border":  "#fb923c",
+                       "ambient_particles":  "ash",
+                       "ambient_color":  "#e2e8f0",
+                       "default_weather":  "Ashstorm",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_obsidian_desert.png"
+                   },
+                   {
+                       "arena_id":  "arena_ancients_necropolis",
+                       "zone_id":  "zone_ancients_necropolis",
+                       "name":  "Citadel of the Four Bastions",
+                       "name_th":  "ลานสุสานบรรพกาลและแท่นพิธีขั้นที่ 5",
+                       "biome_theme":  "necropolis",
+                       "horizon_style":  "necropolis_tombs",
+                       "sky_day":  [
+                                       "#120d24",
+                                       "#241942",
+                                       "#442c66"
+                                   ],
+                       "sky_night":  [
+                                         "#070512",
+                                         "#140d29",
+                                         "#271847"
+                                     ],
+                       "ground_color":  "#1e1b2e",
+                       "ground_accent":  "#312c4a",
+                       "platform_color":  "#27233b",
+                       "platform_border":  "#c084fc",
+                       "ambient_particles":  "void_runes",
+                       "ambient_color":  "#d8b4fe",
+                       "default_weather":  "Eclipse",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_ancients_necropolis.png"
+                   },
+                   {
+                       "arena_id":  "arena_frost_pillar_valley",
+                       "zone_id":  "zone_frost_pillar_valley",
+                       "name":  "Glacier Sanctum of Glaciapard",
+                       "name_th":  "หุบเขาเสาหลักเหมันต์นิรันดร์",
+                       "biome_theme":  "frost_glacier",
+                       "horizon_style":  "glacier_peaks",
+                       "sky_day":  [
+                                       "#0f2942",
+                                       "#1e4e73",
+                                       "#6fb3d2"
+                                   ],
+                       "sky_night":  [
+                                         "#05101f",
+                                         "#0c223d",
+                                         "#1a4269"
+                                     ],
+                       "ground_color":  "#1e3a52",
+                       "ground_accent":  "#386485",
+                       "platform_color":  "#2c5473",
+                       "platform_border":  "#67e8f9",
+                       "ambient_particles":  "snow",
+                       "ambient_color":  "#e0f2fe",
+                       "default_weather":  "Blizzard",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_frost_pillar_valley.png"
+                   },
+                   {
+                       "arena_id":  "arena_nocturne_mire",
+                       "zone_id":  "zone_nocturne_mire",
+                       "name":  "Moonlit Venom Mire",
+                       "name_th":  "บึงพิษใต้เงาจันทร์รัตติกาล",
+                       "biome_theme":  "cursed_mire",
+                       "horizon_style":  "cursed_mire",
+                       "sky_day":  [
+                                       "#110e24",
+                                       "#231a40",
+                                       "#352957"
+                                   ],
+                       "sky_night":  [
+                                         "#060412",
+                                         "#120c26",
+                                         "#21163d"
+                                     ],
+                       "ground_color":  "#1a2421",
+                       "ground_accent":  "#2d3d35",
+                       "platform_color":  "#242138",
+                       "platform_border":  "#a855f7",
+                       "ambient_particles":  "spores",
+                       "ambient_color":  "#c084fc",
+                       "default_weather":  "Eclipse",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_nocturne_mire.png"
+                   },
+                   {
+                       "arena_id":  "arena_sunfire_sanctum",
+                       "zone_id":  "zone_sunfire_sanctum",
+                       "name":  "Sunfire Pillar Apex",
+                       "name_th":  "ยอดซากวิหารเสาหลักสุริยัน",
+                       "biome_theme":  "sunfire_ruins",
+                       "horizon_style":  "sunfire_ruins",
+                       "sky_day":  [
+                                       "#4a1c14",
+                                       "#8c3519",
+                                       "#e0842b"
+                                   ],
+                       "sky_night":  [
+                                         "#1c0a0a",
+                                         "#381512",
+                                         "#63281c"
+                                     ],
+                       "ground_color":  "#47281b",
+                       "ground_accent":  "#6e3d26",
+                       "platform_color":  "#5c3420",
+                       "platform_border":  "#fde047",
+                       "ambient_particles":  "embers",
+                       "ambient_color":  "#fde047",
+                       "default_weather":  "Scorch",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_sunfire_sanctum.png"
+                   },
+                   {
+                       "arena_id":  "arena_abyssal_caverns",
+                       "zone_id":  "zone_abyssal_caverns",
+                       "name":  "Abyssal Bioluminescent Vault",
+                       "name_th":  "ถ้ำบาดาลเรืองแสงเสาหลักสมุทร",
+                       "biome_theme":  "abyssal_cavern",
+                       "horizon_style":  "abyssal_cavern",
+                       "sky_day":  [
+                                       "#051526",
+                                       "#0b2842",
+                                       "#144263"
+                                   ],
+                       "sky_night":  [
+                                         "#030b14",
+                                         "#071a2b",
+                                         "#0e2f47"
+                                     ],
+                       "ground_color":  "#0b2236",
+                       "ground_accent":  "#153d5c",
+                       "platform_color":  "#12344d",
+                       "platform_border":  "#22d3ee",
+                       "ambient_particles":  "water_droplets",
+                       "ambient_color":  "#22d3ee",
+                       "default_weather":  "Deluge",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_abyssal_caverns.png"
+                   },
+                   {
+                       "arena_id":  "arena_abyssal_spire_rim",
+                       "zone_id":  "zone_abyssal_spire_rim",
+                       "name":  "Truce Front of the Chasm Rim",
+                       "name_th":  "แนวรบขอบรอยแยกแกนโลก",
+                       "biome_theme":  "volcanic_rim",
+                       "horizon_style":  "volcanic_chasm",
+                       "sky_day":  [
+                                       "#240c16",
+                                       "#4d1924",
+                                       "#8a2e2c"
+                                   ],
+                       "sky_night":  [
+                                         "#12050b",
+                                         "#290d16",
+                                         "#4d1820"
+                                     ],
+                       "ground_color":  "#26181c",
+                       "ground_accent":  "#402429",
+                       "platform_color":  "#331e24",
+                       "platform_border":  "#ef4444",
+                       "ambient_particles":  "embers",
+                       "ambient_color":  "#fb923c",
+                       "default_weather":  "Ashstorm",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_abyssal_spire_rim.png"
+                   },
+                   {
+                       "arena_id":  "arena_core_chasm",
+                       "zone_id":  "zone_core_chasm",
+                       "name":  "Heart of the Primordial Rift",
+                       "name_th":  "ใจกลางรอยแยกแกนโลกวัลโดเรีย",
+                       "biome_theme":  "core_chasm",
+                       "horizon_style":  "volcanic_chasm",
+                       "sky_day":  [
+                                       "#14051a",
+                                       "#360c2e",
+                                       "#78172b"
+                                   ],
+                       "sky_night":  [
+                                         "#0a020f",
+                                         "#240621",
+                                         "#540f21"
+                                     ],
+                       "ground_color":  "#1c0d17",
+                       "ground_accent":  "#361626",
+                       "platform_color":  "#291220",
+                       "platform_border":  "#f43f5e",
+                       "ambient_particles":  "void_runes",
+                       "ambient_color":  "#fb7185",
+                       "default_weather":  "Eclipse",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_core_chasm.png"
+                   },
+                   {
+                       "arena_id":  "arena_western_port",
+                       "zone_id":  "zone_western_port",
+                       "name":  "Western Harbor Colosseum",
+                       "name_th":  "ลานประลองท่าเรือตะวันตก",
+                       "biome_theme":  "coastal_port",
+                       "horizon_style":  "harbor_docks",
+                       "sky_day":  [
+                                       "#1b4965",
+                                       "#3c7da6",
+                                       "#89c2d9"
+                                   ],
+                       "sky_night":  [
+                                         "#071624",
+                                         "#112d47",
+                                         "#1e4b6e"
+                                     ],
+                       "ground_color":  "#2b3d4f",
+                       "ground_accent":  "#3e5870",
+                       "platform_color":  "#475569",
+                       "platform_border":  "#38bdf8",
+                       "ambient_particles":  "sea_spray",
+                       "ambient_color":  "#bae6fd",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_western_port.png"
+                   },
+                   {
+                       "arena_id":  "arena_uncharted_wilds",
+                       "zone_id":  "zone_uncharted_wilds",
+                       "name":  "Uncharted Primordial Basin",
+                       "name_th":  "หุบเขาป่าบรรพกาลทวีปตะวันตก",
+                       "biome_theme":  "primordial_wilds",
+                       "horizon_style":  "primordial_jungle",
+                       "sky_day":  [
+                                       "#133330",
+                                       "#225c4f",
+                                       "#59997b"
+                                   ],
+                       "sky_night":  [
+                                         "#061414",
+                                         "#0d2926",
+                                         "#19453c"
+                                     ],
+                       "ground_color":  "#19362b",
+                       "ground_accent":  "#295745",
+                       "platform_color":  "#224a3b",
+                       "platform_border":  "#34d399",
+                       "ambient_particles":  "fireflies",
+                       "ambient_color":  "#a7f3d0",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_uncharted_wilds.png"
+                   },
+                   {
+                       "arena_id":  "arena_dimensional_rift_depths",
+                       "zone_id":  "zone_dimensional_rift_depths",
+                       "name":  "Astral Fracture Abyss",
+                       "name_th":  "ห้วงรอยแยกมิติลึกไร้กาลเวลา",
+                       "biome_theme":  "dimensional_rift",
+                       "horizon_style":  "void_rift",
+                       "sky_day":  [
+                                       "#0c051c",
+                                       "#210e42",
+                                       "#431a75"
+                                   ],
+                       "sky_night":  [
+                                         "#060212",
+                                         "#14082b",
+                                         "#2d1154"
+                                     ],
+                       "ground_color":  "#160d2b",
+                       "ground_accent":  "#2b1952",
+                       "platform_color":  "#221342",
+                       "platform_border":  "#e879f9",
+                       "ambient_particles":  "void_runes",
+                       "ambient_color":  "#f0abfc",
+                       "default_weather":  "Eclipse",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_dimensional_rift_depths.png"
+                   },
+                   {
+                       "arena_id":  "arena_forgotten_moon_tower",
+                       "zone_id":  "zone_forgotten_moon_tower",
+                       "name":  "Midnight Moon Spire Sanctum",
+                       "name_th":  "ยอดหอคอยจันทราที่ถูกลืม",
+                       "biome_theme":  "moon_sanctum",
+                       "horizon_style":  "moon_tower",
+                       "sky_day":  [
+                                       "#090e21",
+                                       "#162142",
+                                       "#2e3d6b"
+                                   ],
+                       "sky_night":  [
+                                         "#040714",
+                                         "#0c142e",
+                                         "#1d2a54"
+                                     ],
+                       "ground_color":  "#161d33",
+                       "ground_accent":  "#283354",
+                       "platform_color":  "#1f2947",
+                       "platform_border":  "#fef08a",
+                       "ambient_particles":  "moon_dust",
+                       "ambient_color":  "#fef9c3",
+                       "default_weather":  "Eclipse",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_forgotten_moon_tower.png"
+                   },
+                   {
+                       "arena_id":  "arena_mistwood_meadow",
+                       "zone_id":  "zone_mistwood_meadow",
+                       "name":  "Mistwood Wildflower Meadow",
+                       "name_th":  "ทุ่งสนดอกไม้ป่าชายแดน",
+                       "biome_theme":  "pine_forest",
+                       "horizon_style":  "pine_forest",
+                       "sky_day":  [
+                                       "#2b5876",
+                                       "#4e8fa8",
+                                       "#a8d5ba"
+                                   ],
+                       "sky_night":  [
+                                         "#091624",
+                                         "#142a40",
+                                         "#23465e"
+                                     ],
+                       "ground_color":  "#255438",
+                       "ground_accent":  "#3d7a52",
+                       "platform_color":  "#356e49",
+                       "platform_border":  "#86efac",
+                       "ambient_particles":  "petals",
+                       "ambient_color":  "#fef08a",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_mistwood_meadow.png"
+                   },
+                   {
+                       "arena_id":  "arena_silver_falls_basin",
+                       "zone_id":  "zone_silver_falls_basin",
+                       "name":  "Silver Falls Cascade Basin",
+                       "name_th":  "แอ่งน้ำตกแก่งหินซิลเวอร์",
+                       "biome_theme":  "river_marsh",
+                       "horizon_style":  "river_bank",
+                       "sky_day":  [
+                                       "#1b4965",
+                                       "#357ca5",
+                                       "#89c2d9"
+                                   ],
+                       "sky_night":  [
+                                         "#061321",
+                                         "#0d2642",
+                                         "#19436b"
+                                     ],
+                       "ground_color":  "#143c52",
+                       "ground_accent":  "#225f7a",
+                       "platform_color":  "#1c506b",
+                       "platform_border":  "#7dd3fc",
+                       "ambient_particles":  "water_droplets",
+                       "ambient_color":  "#bae6fd",
+                       "default_weather":  "Deluge",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_silver_falls_basin.png"
+                   },
+                   {
+                       "arena_id":  "arena_iron_caldera",
+                       "zone_id":  "zone_iron_caldera",
+                       "name":  "Molten Iron Caldera",
+                       "name_th":  "หุบเขาเหมืองลาวาเหล็กไหล",
+                       "biome_theme":  "iron_highlands",
+                       "horizon_style":  "volcanic_peaks",
+                       "sky_day":  [
+                                       "#4a1d17",
+                                       "#8c331c",
+                                       "#d97736"
+                                   ],
+                       "sky_night":  [
+                                         "#1a090a",
+                                         "#331112",
+                                         "#521d18"
+                                     ],
+                       "ground_color":  "#3d2420",
+                       "ground_accent":  "#5c332b",
+                       "platform_color":  "#4f2d26",
+                       "platform_border":  "#fb923c",
+                       "ambient_particles":  "embers",
+                       "ambient_color":  "#fdba74",
+                       "default_weather":  "Ashstorm",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_iron_caldera.png"
+                   },
+                   {
+                       "arena_id":  "arena_zephyr_sun_cliffs",
+                       "zone_id":  "zone_zephyr_sun_cliffs",
+                       "name":  "Zephyr Sunlit Precipice",
+                       "name_th":  "ยอดผาสายลมสุริยัน",
+                       "biome_theme":  "solar_plains",
+                       "horizon_style":  "sky_cliffs",
+                       "sky_day":  [
+                                       "#1d4ed8",
+                                       "#60a5fa",
+                                       "#fef08a"
+                                   ],
+                       "sky_night":  [
+                                         "#0c1433",
+                                         "#1e2d5c",
+                                         "#3b4d82"
+                                     ],
+                       "ground_color":  "#5c4e26",
+                       "ground_accent":  "#8a7438",
+                       "platform_color":  "#786632",
+                       "platform_border":  "#fde047",
+                       "ambient_particles":  "wind_streaks",
+                       "ambient_color":  "#e0f2fe",
+                       "default_weather":  "Scorch",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_zephyr_sun_cliffs.png"
+                   },
+                   {
+                       "arena_id":  "arena_luminous_spore_glade",
+                       "zone_id":  "zone_luminous_spore_glade",
+                       "name":  "Bioluminescent Spore Hollow",
+                       "name_th":  "หุบเห็ดเรืองแสงพงไพรลึก",
+                       "biome_theme":  "sacred_woods",
+                       "horizon_style":  "sacred_canopy",
+                       "sky_day":  [
+                                       "#132a2e",
+                                       "#1f4b4a",
+                                       "#3a7a6b"
+                                   ],
+                       "sky_night":  [
+                                         "#071117",
+                                         "#10232b",
+                                         "#1b3d42"
+                                     ],
+                       "ground_color":  "#17332e",
+                       "ground_accent":  "#245247",
+                       "platform_color":  "#1f423d",
+                       "platform_border":  "#c084fc",
+                       "ambient_particles":  "fireflies",
+                       "ambient_color":  "#e879f9",
+                       "default_weather":  "Mist",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_luminous_spore_glade.png"
+                   },
+                   {
+                       "arena_id":  "arena_scorpion_oasis_canyon",
+                       "zone_id":  "zone_scorpion_oasis_canyon",
+                       "name":  "Obsidian Oasis Gorge",
+                       "name_th":  "หุบผาโอเอซิสแมงป่อง",
+                       "biome_theme":  "obsidian_desert",
+                       "horizon_style":  "desert_dunes",
+                       "sky_day":  [
+                                       "#4a2511",
+                                       "#8f4b23",
+                                       "#e0a96d"
+                                   ],
+                       "sky_night":  [
+                                         "#170b14",
+                                         "#2b1526",
+                                         "#45243b"
+                                     ],
+                       "ground_color":  "#382c2a",
+                       "ground_accent":  "#54413c",
+                       "platform_color":  "#473733",
+                       "platform_border":  "#f59e0b",
+                       "ambient_particles":  "sand",
+                       "ambient_color":  "#fcd34d",
+                       "default_weather":  "Scorch",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_scorpion_oasis_canyon.png"
+                   },
+                   {
+                       "arena_id":  "arena_eclipse_willow_fen",
+                       "zone_id":  "zone_eclipse_willow_fen",
+                       "name":  "Eclipse Willow Bog",
+                       "name_th":  "บึงหลิวต้องสาปใต้จันทร์ดับ",
+                       "biome_theme":  "necropolis",
+                       "horizon_style":  "cursed_swamp",
+                       "sky_day":  [
+                                       "#1b132b",
+                                       "#33204f",
+                                       "#56367a"
+                                   ],
+                       "sky_night":  [
+                                         "#090612",
+                                         "#150d26",
+                                         "#261742"
+                                     ],
+                       "ground_color":  "#231c30",
+                       "ground_accent":  "#382b4d",
+                       "platform_color":  "#2e2340",
+                       "platform_border":  "#a855f7",
+                       "ambient_particles":  "soul_wisps",
+                       "ambient_color":  "#d8b4fe",
+                       "default_weather":  "Eclipse",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_eclipse_willow_fen.png"
+                   },
+                   {
+                       "arena_id":  "arena_glacier_crystal_shelf",
+                       "zone_id":  "zone_glacier_crystal_shelf",
+                       "name":  "Glacier Crystal Shelf",
+                       "name_th":  "หิ้งธารน้ำแข็งผลึกนิรันดร์",
+                       "biome_theme":  "frost_valley",
+                       "horizon_style":  "frost_peaks",
+                       "sky_day":  [
+                                       "#1e3a5f",
+                                       "#4b79a1",
+                                       "#a8d8ea"
+                                   ],
+                       "sky_night":  [
+                                         "#081224",
+                                         "#112647",
+                                         "#1f4070"
+                                     ],
+                       "ground_color":  "#334f6b",
+                       "ground_accent":  "#527aa1",
+                       "platform_color":  "#648fb8",
+                       "platform_border":  "#bae6fd",
+                       "ambient_particles":  "snow",
+                       "ambient_color":  "#f0f9ff",
+                       "default_weather":  "Blizzard",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_glacier_crystal_shelf.png"
+                   },
+                   {
+                       "arena_id":  "arena_deep_coral_trench",
+                       "zone_id":  "zone_deep_coral_trench",
+                       "name":  "Bioluminescent Coral Trench",
+                       "name_th":  "ร่องปะการังน้ำลึกบาดาล",
+                       "biome_theme":  "abyssal_caverns",
+                       "horizon_style":  "cavern_stalactites",
+                       "sky_day":  [
+                                       "#0b2545",
+                                       "#134074",
+                                       "#1d6b87"
+                                   ],
+                       "sky_night":  [
+                                         "#040f21",
+                                         "#081d3b",
+                                         "#0f3257"
+                                     ],
+                       "ground_color":  "#0e2f44",
+                       "ground_accent":  "#174c6b",
+                       "platform_color":  "#16455e",
+                       "platform_border":  "#22d3ee",
+                       "ambient_particles":  "water_droplets",
+                       "ambient_color":  "#67e8f9",
+                       "default_weather":  "Deluge",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_deep_coral_trench.png"
+                   },
+                   {
+                       "arena_id":  "arena_valdoria_safari_isle",
+                       "zone_id":  "zone_valdoria_safari_isle",
+                       "name":  "Primordial Safari Sanctuary",
+                       "name_th":  "ทุ่งอสูรบรรพกาลเกาะซาฟารี",
+                       "biome_theme":  "sacred_woods",
+                       "horizon_style":  "sacred_canopy",
+                       "sky_day":  [
+                                       "#134e4a",
+                                       "#2d7a6f",
+                                       "#a7f3d0"
+                                   ],
+                       "sky_night":  [
+                                         "#061a1c",
+                                         "#0e3336",
+                                         "#1a5252"
+                                     ],
+                       "ground_color":  "#1c4536",
+                       "ground_accent":  "#2e6b53",
+                       "platform_color":  "#265945",
+                       "platform_border":  "#fde047",
+                       "ambient_particles":  "sun_motes",
+                       "ambient_color":  "#fef08a",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/zone_valdoria_safari_isle.png"
+                   },
+                   {
+                       "arena_id":  "arena_covenant_tower",
+                       "zone_id":  "zone_covenant_tower",
+                       "name":  "Covenant Tower",
+                       "name_th":  "หอคอยพันธสัญญา",
+                       "biome_theme":  "moon_sanctum",
+                       "horizon_style":  "moon_tower",
+                       "sky_day":  [
+                                       "#090e21",
+                                       "#162142",
+                                       "#2e3d6b"
+                                   ],
+                       "sky_night":  [
+                                         "#040714",
+                                         "#0c142e",
+                                         "#1d2a54"
+                                     ],
+                       "ground_color":  "#161d33",
+                       "ground_accent":  "#283354",
+                       "platform_color":  "#1f2947",
+                       "platform_border":  "#fef08a",
+                       "ambient_particles":  "moon_dust",
+                       "ambient_color":  "#fef9c3",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_abyssal_rift.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_whispering_bramble",
+                       "zone_id":  "zone_whispering_bramble",
+                       "name":  "Whispering Bramble Hollow",
+                       "name_th":  "หุบเขาหนามกระซิบ",
+                       "biome_theme":  "pine_forest",
+                       "horizon_style":  "pine_forest",
+                       "sky_day":  [
+                                       "#1e3a4c",
+                                       "#355c6b",
+                                       "#6e9094"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#1e3a2f",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Mist",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_mistwood_forest.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_clockwork_foundry",
+                       "zone_id":  "zone_clockwork_foundry",
+                       "name":  "Imperial Clockwork Foundry",
+                       "name_th":  "โรงหลอมจักรกลจักรวรรดิ",
+                       "biome_theme":  "iron_forge",
+                       "horizon_style":  "iron_forge",
+                       "sky_day":  [
+                                       "#3b1f1a",
+                                       "#6b3423",
+                                       "#a8542e"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#3b2f2f",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "ash",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Ashstorm",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_iron_highlands.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_emerald_canopy_ridge",
+                       "zone_id":  "zone_emerald_canopy_ridge",
+                       "name":  "Emerald Canopy Ridge",
+                       "name_th":  "สันเขาเรือนยอดมรกต",
+                       "biome_theme":  "sacred_woods",
+                       "horizon_style":  "sacred_woods",
+                       "sky_day":  [
+                                       "#1e4d40",
+                                       "#347a63",
+                                       "#79b89e"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#1f4d3a",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_sacred_woods.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_sunbaked_mesa",
+                       "zone_id":  "zone_sunbaked_mesa",
+                       "name":  "Sunbaked Red Mesa",
+                       "name_th":  "ที่ราบสูงผาทรายแดง",
+                       "biome_theme":  "desert_mesa",
+                       "horizon_style":  "desert_mesa",
+                       "sky_day":  [
+                                       "#7c2d12",
+                                       "#b45309",
+                                       "#f59e0b"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#5c3a21",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Scorch",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_obsidian_necropolis.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_catacomb_crypts",
+                       "zone_id":  "zone_catacomb_crypts",
+                       "name":  "Cursed Catacomb Crypts",
+                       "name_th":  "สุสานใต้ดินต้องสาป",
+                       "biome_theme":  "cursed_crypt",
+                       "horizon_style":  "cursed_crypt",
+                       "sky_day":  [
+                                       "#1e1b4b",
+                                       "#312e81",
+                                       "#4c1d95"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#1f1d2b",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Mist",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_obsidian_necropolis.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_sunken_kelp_grotto",
+                       "zone_id":  "zone_sunken_kelp_grotto",
+                       "name":  "Sunken Kelp Grotto",
+                       "name_th":  "ถ้ำสาหร่ายสมุทรลึก",
+                       "biome_theme":  "deep_ocean",
+                       "horizon_style":  "deep_ocean",
+                       "sky_day":  [
+                                       "#0c4a6e",
+                                       "#075985",
+                                       "#0284c7"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#0f2c3f",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "water_droplets",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Deluge",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_silver_river.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_astral_observatory",
+                       "zone_id":  "zone_astral_observatory",
+                       "name":  "Astral Clockwork Observatory",
+                       "name_th":  "หอดูดาวจักรกลดารา (พื้นที่พิเศษ)",
+                       "biome_theme":  "astral_spire",
+                       "horizon_style":  "astral_spire",
+                       "sky_day":  [
+                                       "#0f172a",
+                                       "#1e1b4b",
+                                       "#3b0764"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#1e293b",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_abyssal_summit.jpg"
+                   },
+                   {
+                       "arena_id":  "arena_primordial_highlands",
+                       "zone_id":  "zone_primordial_highlands",
+                       "name":  "Primordial Beast Highlands",
+                       "name_th":  "ที่ราบสูงอสูรบรรพกาล",
+                       "biome_theme":  "primordial",
+                       "horizon_style":  "primordial",
+                       "sky_day":  [
+                                       "#1e3a5f",
+                                       "#3b6e8c",
+                                       "#7ab0c4"
+                                   ],
+                       "sky_night":  [
+                                         "#070d19",
+                                         "#121d33",
+                                         "#1e293b"
+                                     ],
+                       "ground_color":  "#284b3a",
+                       "ground_accent":  "#475569",
+                       "platform_color":  "#334155",
+                       "platform_border":  "#94a3b8",
+                       "ambient_particles":  "mist",
+                       "ambient_color":  "#cbd5e1",
+                       "default_weather":  "Clear",
+                       "bg_image_path":  "assets/backgrounds/battle/bg_solar_plains.jpg"
+                   }
+               ],
+    "surface_overrides":  [
+                              {
+                                  "encounter_method":  "water_surf",
+                                  "surface_label_th":  "ผิวน้ำเชี่ยว / ทะเลสาบ",
+                                  "platform_color":  "#155e75",
+                                  "platform_border":  "#38bdf8",
+                                  "ground_tint":  "#0c4a6e",
+                                  "ambient_particles":  "water_droplets",
+                                  "ambient_color":  "#7dd3fc"
+                              },
+                              {
+                                  "encounter_method":  "fishing_old",
+                                  "surface_label_th":  "ริมตลิ่งตกปลา (เบ็ดเก่า)",
+                                  "platform_color":  "#164e63",
+                                  "platform_border":  "#7dd3fc",
+                                  "ground_tint":  "#083344",
+                                  "ambient_particles":  "water_droplets",
+                                  "ambient_color":  "#bae6fd"
+                              },
+                              {
+                                  "encounter_method":  "fishing_good",
+                                  "surface_label_th":  "วังน้ำลึกตกปลา (เบ็ดดี)",
+                                  "platform_color":  "#0e7490",
+                                  "platform_border":  "#38bdf8",
+                                  "ground_tint":  "#082f49",
+                                  "ambient_particles":  "water_droplets",
+                                  "ambient_color":  "#38bdf8"
+                              },
+                              {
+                                  "encounter_method":  "fishing_super",
+                                  "surface_label_th":  "ห้วงน้ำลึกตกปลา (เบ็ดเทพ)",
+                                  "platform_color":  "#1e3a8a",
+                                  "platform_border":  "#22d3ee",
+                                  "ground_tint":  "#0b1d45",
+                                  "ambient_particles":  "water_droplets",
+                                  "ambient_color":  "#67e8f9"
+                              },
+                              {
+                                  "encounter_method":  "cave_floor",
+                                  "surface_label_th":  "โถงถ้ำศิลาใต้ดิน",
+                                  "platform_color":  "#334155",
+                                  "platform_border":  "#94a3b8",
+                                  "ground_tint":  "#1e293b",
+                                  "ambient_particles":  "dust",
+                                  "ambient_color":  "#cbd5e1"
+                              },
+                              {
+                                  "encounter_method":  "sky_ambush",
+                                  "surface_label_th":  "ยอดผาเวหา / ลานสายลม",
+                                  "platform_color":  "#3b82f6",
+                                  "platform_border":  "#e0f2fe",
+                                  "ground_tint":  "#1e3a8a",
+                                  "ambient_particles":  "wind_streaks",
+                                  "ambient_color":  "#f0f9ff"
+                              },
+                              {
+                                  "encounter_method":  "rift_anomaly",
+                                  "surface_label_th":  "รอยแยกมิติแปรปรวน",
+                                  "platform_color":  "#581c87",
+                                  "platform_border":  "#e879f9",
+                                  "ground_tint":  "#2e1065",
+                                  "ambient_particles":  "rift_sparks",
+                                  "ambient_color":  "#f0abfc"
+                              }
+                          ]
+}

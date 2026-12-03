@@ -1,0 +1,927 @@
+[
+    {
+        "zone_id":  "zone_border_town",
+        "act_id":  1,
+        "region":  "Borderland Mistwood",
+        "name":  "Mistwood Border Town",
+        "name_th":  "เมืองชายแดนป่าสนหมอก",
+        "zone_type":  "town",
+        "min_level":  1,
+        "max_level":  4,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_mistwood_outskirts",
+                                "zone_silver_river",
+                                "zone_covenant_tower"
+                            ],
+        "key_npcs":  [
+                         "varran",
+                         "liliana",
+                         "maren",
+                         "torv",
+                         "clara",
+                         "garrick"
+                     ],
+        "description":  "ฐานที่มั่นของสมาคมผู้ผูกวิญญาณ คอกอสูรกำพร้า โรงสมุนไพรป้ามาเรน และโรงตีเครื่องราง Tribe Bane ของช่างเหล็กทอร์ฟ"
+    },
+    {
+        "zone_id":  "zone_mistwood_outskirts",
+        "act_id":  1,
+        "region":  "Borderland Mistwood",
+        "name":  "Mistwood Outskirts",
+        "name_th":  "ชายป่าสนหมอก (Route 1)",
+        "zone_type":  "route",
+        "min_level":  2,
+        "max_level":  4,
+        "weather_default":  "Mist",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_border_town",
+                                "zone_mistwood_depths",
+                                "zone_silver_river",
+                                "zone_mistwood_meadow"
+                            ],
+        "key_npcs":  [
+                         "varran",
+                         "liliana",
+                         "mira"
+                     ],
+        "description":  "ป่าสนชายแดนปกคลุมด้วยหมอกบาง จุดเริ่มต้นฝึกจับอสูร (Soul-Binding) และดักพบกองโจรชายแดน"
+    },
+    {
+        "zone_id":  "zone_mistwood_depths",
+        "act_id":  1,
+        "region":  "Borderland Mistwood",
+        "name":  "Inner Mistwood \u0026 Stone Gate",
+        "name_th":  "ป่าสนหมอกชั้นในและด่านหินโบราณ",
+        "zone_type":  "dungeon",
+        "min_level":  6,
+        "max_level":  10,
+        "weather_default":  "Mist",
+        "encounter_methods":  [
+                                  "land",
+                                  "static_boss"
+                              ],
+        "connected_zones":  [
+                                "zone_mistwood_outskirts",
+                                "zone_iron_highlands",
+                                "zone_whispering_bramble"
+                            ],
+        "key_npcs":  [
+                         "warden_garen",
+                         "kairen",
+                         "bram"
+                     ],
+        "description":  "ป่าสนทึบที่มีด่านทดสอบแรงก์เงินของกาเรน และลานหินกลางป่าซึ่งพบหมุดเหล็กต้องสาปชิ้นแรก"
+    },
+    {
+        "zone_id":  "zone_silver_river",
+        "act_id":  1,
+        "region":  "Borderland Mistwood",
+        "name":  "Silver River \u0026 Mire Marshes",
+        "name_th":  "ลุ่มน้ำซิลเวอร์และหนองบึงชายแดน",
+        "zone_type":  "route",
+        "min_level":  7,
+        "max_level":  11,
+        "weather_default":  "Deluge",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_border_town",
+                                "zone_mistwood_outskirts",
+                                "zone_sacred_covenant_woods",
+                                "zone_silver_falls_basin",
+                                "zone_abyssal_caverns"
+                            ],
+        "key_npcs":  [
+                         "dorian"
+                     ],
+        "description":  "สายน้ำเชี่ยวและหนองบึงหมอก แหล่งรวมอสูรเผ่า Aquatic, Wyrm น้ำจืด และแมลงริมน้ำ"
+    },
+    {
+        "zone_id":  "zone_iron_highlands",
+        "act_id":  2,
+        "region":  "The Iron Empire",
+        "name":  "Iron Highlands \u0026 Imperial Bastion",
+        "name_th":  "ที่ราบสูงเหล็กไหลและเมืองหลวงจักรวรรดิ",
+        "zone_type":  "route",
+        "min_level":  16,
+        "max_level":  22,
+        "weather_default":  "Ashstorm",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_mistwood_depths",
+                                "zone_solar_plains",
+                                "zone_monolith_3_spire",
+                                "zone_iron_caldera",
+                                "zone_frost_pillar_valley"
+                            ],
+        "key_npcs":  [
+                         "cassius",
+                         "champ_valen",
+                         "dorian"
+                     ],
+        "description":  "เขตภูเขาแร่เหล็กและลานฝึกเหล็กไหลของจักรวรรดิ แหล่งอสูรเกราะหนา ธาตุ Earth/Fire และ Wyrm"
+    },
+    {
+        "zone_id":  "zone_solar_plains",
+        "act_id":  2,
+        "region":  "The Solar Inquisition",
+        "name":  "Solar Plains \u0026 Grand Cathedral",
+        "name_th":  "ทุ่งสุริยันและมหาวิหารแสง",
+        "zone_type":  "route",
+        "min_level":  19,
+        "max_level":  25,
+        "weather_default":  "Scorch",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_iron_highlands",
+                                "zone_sacred_covenant_woods",
+                                "zone_monolith_3_spire",
+                                "zone_zephyr_sun_cliffs",
+                                "zone_sunfire_sanctum"
+                            ],
+        "key_npcs":  [
+                         "seraphina",
+                         "champ_aurelia",
+                         "thomas"
+                     ],
+        "description":  "ทุ่งหญ้าสีทองหน้ามหาวิหารสุริยัน มีอัศวินลาดตระเวนและอสูรธาตุ Light/Wind/Fire อาศัยชุกชุม"
+    },
+    {
+        "zone_id":  "zone_sacred_covenant_woods",
+        "act_id":  2,
+        "region":  "The Wild Covenant",
+        "name":  "Sacred Covenant Woods",
+        "name_th":  "ป่าศักดิ์สิทธิ์ภาคีพงไพร",
+        "zone_type":  "route",
+        "min_level":  21,
+        "max_level":  27,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_silver_river",
+                                "zone_solar_plains",
+                                "zone_monolith_3_spire",
+                                "zone_luminous_spore_glade",
+                                "zone_nocturne_mire"
+                            ],
+        "key_npcs":  [
+                         "orian",
+                         "champ_sylva"
+                     ],
+        "description":  "ป่าดึกดำบรรพ์ของภาคีพงไพร เต็มไปด้วยอสูรธาตุ Plant/Poison/Dark และแท่นทดสอบของชาแมนซิลวา"
+    },
+    {
+        "zone_id":  "zone_monolith_3_spire",
+        "act_id":  2,
+        "region":  "Central Valdoria",
+        "name":  "Monolith III Spire",
+        "name_th":  "หอคอยเสาหลักมานาต้นที่ 3",
+        "zone_type":  "dungeon",
+        "min_level":  26,
+        "max_level":  33,
+        "weather_default":  "Ashstorm",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_iron_highlands",
+                                "zone_solar_plains",
+                                "zone_sacred_covenant_woods",
+                                "zone_obsidian_desert",
+                                "zone_astral_observatory"
+                            ],
+        "key_npcs":  [
+                         "kairen",
+                         "malkor",
+                         "varran"
+                     ],
+        "description":  "หอคอยเสาหลักมานาจุดแตกหักขององก์ 2 สถานที่ปะทะไคเรนและเผชิญหน้ามัลคอร์กับ Ignis-Vritra ครั้งแรก"
+    },
+    {
+        "zone_id":  "zone_obsidian_desert",
+        "act_id":  3,
+        "region":  "Ashes of the Ancients",
+        "name":  "Obsidian Desert \u0026 Ancient Ruins",
+        "name_th":  "ทะเลทรายออบซิเดียนและซากวิหารโบราณ",
+        "zone_type":  "route",
+        "min_level":  33,
+        "max_level":  40,
+        "weather_default":  "Ashstorm",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_monolith_3_spire",
+                                "zone_ancients_necropolis",
+                                "zone_sunfire_sanctum",
+                                "zone_scorpion_oasis_canyon"
+                            ],
+        "key_npcs":  [
+                         "kairen",
+                         "garrick"
+                     ],
+        "description":  "ทะเลทรายเถ้าถ่านสีดำที่เต็มไปด้วยแมงป่องยักษ์ งูพิษ และซากวิหารซึ่งไคเรนขอจับมือเป็นพันธมิตร"
+    },
+    {
+        "zone_id":  "zone_ancients_necropolis",
+        "act_id":  3,
+        "region":  "Ashes of the Ancients",
+        "name":  "Necropolis of the Ancients",
+        "name_th":  "สุสานบรรพกาลและป้อมทั้งสี่ทิศ",
+        "zone_type":  "dungeon",
+        "min_level":  39,
+        "max_level":  46,
+        "weather_default":  "Eclipse",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_obsidian_desert",
+                                "zone_abyssal_spire_rim",
+                                "zone_catacomb_crypts"
+                            ],
+        "key_npcs":  [
+                         "e4_vex",
+                         "e4_draven",
+                         "e4_umbra",
+                         "e4_torin",
+                         "liliana",
+                         "orian"
+                     ],
+        "description":  "ด่านป้อมสี่ทิศของ 4 จตุรเทพผู้ไร้พันธะ และแท่นบูชาบรรพกาลสำหรับปลดล็อกวิวัฒนาการขั้นที่ 5 (Mythic Ascension)"
+    },
+    {
+        "zone_id":  "zone_frost_pillar_valley",
+        "act_id":  3,
+        "region":  "Pillar Sanctums",
+        "name":  "Frost Pillar Valley",
+        "name_th":  "หุบเขาเสาหลักเหมันต์ (Secret Dungeon I)",
+        "zone_type":  "pillar_dungeon",
+        "min_level":  43,
+        "max_level":  50,
+        "weather_default":  "Blizzard",
+        "encounter_methods":  [
+                                  "land",
+                                  "water",
+                                  "static_legendary"
+                              ],
+        "connected_zones":  [
+                                "zone_iron_highlands",
+                                "zone_glacier_crystal_shelf"
+                            ],
+        "key_npcs":  [
+                         "liliana"
+                     ],
+        "description":  "หุบเขาน้ำแข็งนิรันดร์ทางเหนือ ที่พำนักของ #355 Glaciapard ผู้พิทักษ์เสาหลักเหมันต์"
+    },
+    {
+        "zone_id":  "zone_nocturne_mire",
+        "act_id":  3,
+        "region":  "Pillar Sanctums",
+        "name":  "Nocturne Pillar Mire",
+        "name_th":  "ป่าหมอกรัตติกาล (Secret Dungeon II)",
+        "zone_type":  "pillar_dungeon",
+        "min_level":  43,
+        "max_level":  50,
+        "weather_default":  "Eclipse",
+        "encounter_methods":  [
+                                  "land",
+                                  "water",
+                                  "static_legendary"
+                              ],
+        "connected_zones":  [
+                                "zone_sacred_covenant_woods",
+                                "zone_eclipse_willow_fen"
+                            ],
+        "key_npcs":  [
+                         "orian"
+                     ],
+        "description":  "บึงพิษใต้แสงจันทร์ ที่พำนักของ #356 Necromoth ผู้พิทักษ์เสาหลักรัตติกาล"
+    },
+    {
+        "zone_id":  "zone_sunfire_sanctum",
+        "act_id":  3,
+        "region":  "Pillar Sanctums",
+        "name":  "Sunfire Pillar Sanctum",
+        "name_th":  "ซากวิหารสุริยัน (Secret Dungeon III)",
+        "zone_type":  "pillar_dungeon",
+        "min_level":  43,
+        "max_level":  50,
+        "weather_default":  "Scorch",
+        "encounter_methods":  [
+                                  "land",
+                                  "static_legendary"
+                              ],
+        "connected_zones":  [
+                                "zone_obsidian_desert",
+                                "zone_solar_plains"
+                            ],
+        "key_npcs":  [
+                         "liliana"
+                     ],
+        "description":  "ยอดวิหารหินทรายร้อนระอุ ที่พำนักของ #357 Heliosecre วิหคผู้พิทักษ์เสาหลักสุริยัน"
+    },
+    {
+        "zone_id":  "zone_abyssal_caverns",
+        "act_id":  3,
+        "region":  "Pillar Sanctums",
+        "name":  "Abyssal Pillar Caverns",
+        "name_th":  "ถ้ำบาดาลเสาหลักสมุทร (Secret Dungeon IV)",
+        "zone_type":  "pillar_dungeon",
+        "min_level":  43,
+        "max_level":  50,
+        "weather_default":  "Deluge",
+        "encounter_methods":  [
+                                  "water",
+                                  "static_legendary"
+                              ],
+        "connected_zones":  [
+                                "zone_silver_river",
+                                "zone_western_port",
+                                "zone_deep_coral_trench"
+                            ],
+        "key_npcs":  [
+                         "varran"
+                     ],
+        "description":  "ถ้ำใต้น้ำลึกที่มีรอยสลักโบราณ ที่พำนักของ #358 Ouro-Caiman ผู้พิทักษ์เสาหลักบาดาล"
+    },
+    {
+        "zone_id":  "zone_abyssal_spire_rim",
+        "act_id":  4,
+        "region":  "The Abyssal Spire",
+        "name":  "Abyssal Spire Rim",
+        "name_th":  "ขอบรอยแยกแกนโลก",
+        "zone_type":  "dungeon",
+        "min_level":  52,
+        "max_level":  59,
+        "weather_default":  "Ashstorm",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_ancients_necropolis",
+                                "zone_core_chasm"
+                            ],
+        "key_npcs":  [
+                         "varran",
+                         "cassius",
+                         "seraphina",
+                         "orian"
+                     ],
+        "description":  "แนวรบสงบศึกชั่วคราวของ 3 ขั้วอำนาจ หน้าปากเหวสู่ใจกลางรอยแยกแกนโลก"
+    },
+    {
+        "zone_id":  "zone_core_chasm",
+        "act_id":  4,
+        "region":  "The Abyssal Spire",
+        "name":  "Core Chasm of Valdoria",
+        "name_th":  "ใจกลางรอยแยกแกนโลก",
+        "zone_type":  "raid_dungeon",
+        "min_level":  58,
+        "max_level":  65,
+        "weather_default":  "Eclipse",
+        "encounter_methods":  [
+                                  "land",
+                                  "static_legendary"
+                              ],
+        "connected_zones":  [
+                                "zone_abyssal_spire_rim"
+                            ],
+        "key_npcs":  [
+                         "malkor",
+                         "kairen",
+                         "liliana"
+                     ],
+        "description":  "สมรภูมิศึก Raid มหาอสูรบรรพกาลทั้ง 3 ตน (#362–#364) และศึกตัดสินชะตาโลกกับมัลคอร์ (#359)"
+    },
+    {
+        "zone_id":  "zone_western_port",
+        "act_id":  5,
+        "region":  "Uncharted Horizon",
+        "name":  "Western Expedition Port",
+        "name_th":  "ท่าเรือตะวันตก Valdoria",
+        "zone_type":  "town",
+        "min_level":  60,
+        "max_level":  67,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_abyssal_caverns",
+                                "zone_uncharted_wilds",
+                                "zone_dimensional_rift_depths",
+                                "zone_forgotten_moon_tower",
+                                "zone_deep_coral_trench",
+                                "zone_valdoria_safari_isle"
+                            ],
+        "key_npcs":  [
+                         "liliana",
+                         "varran",
+                         "kairen",
+                         "clara"
+                     ],
+        "description":  "ท่าเรือสำรวจทวีปใหม่ ศูนย์กลาง Endgame ลานประลอง 1v1/2v2 และประตูสู่ Rift Expeditions"
+    },
+    {
+        "zone_id":  "zone_uncharted_wilds",
+        "act_id":  5,
+        "region":  "Uncharted Horizon",
+        "name":  "Uncharted Primordial Wilds",
+        "name_th":  "ป่าบรรพกาลทวีปตะวันตก",
+        "zone_type":  "route",
+        "min_level":  62,
+        "max_level":  70,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_western_port",
+                                "zone_dimensional_rift_depths",
+                                "zone_valdoria_safari_isle"
+                            ],
+        "key_npcs":  [
+                         "liliana",
+                         "bram"
+                     ],
+        "description":  "ระบบนิเวศดึกดำบรรพ์นอกแผนที่ พบอสูรขั้นสูงสายหายากรวมถึงร่างต้นของอสูรเริ่มต้นในรอยแยก"
+    },
+    {
+        "zone_id":  "zone_dimensional_rift_depths",
+        "act_id":  5,
+        "region":  "Uncharted Horizon",
+        "name":  "Dimensional Rift Depths",
+        "name_th":  "ห้วงรอยแยกมิติลึก (Rift Expeditions)",
+        "zone_type":  "raid_dungeon",
+        "min_level":  68,
+        "max_level":  76,
+        "weather_default":  "Eclipse",
+        "encounter_methods":  [
+                                  "land",
+                                  "static_legendary"
+                              ],
+        "connected_zones":  [
+                                "zone_western_port",
+                                "zone_uncharted_wilds"
+                            ],
+        "key_npcs":  [
+                         "kairen",
+                         "torv"
+                     ],
+        "description":  "ดันเจี้ยนรอยแยกมิติระดับสูงสุด ที่ซ่อนของ 2 ตำนานรอยแยก (#360 Fenrir-Dirus และ #361 Rift-Eurypterus)"
+    },
+    {
+        "zone_id":  "zone_forgotten_moon_tower",
+        "act_id":  5,
+        "region":  "Uncharted Horizon",
+        "name":  "Forgotten Moon Tower",
+        "name_th":  "หอคอยจันทราที่ถูกลืม (Midnight Only)",
+        "zone_type":  "secret_dungeon",
+        "min_level":  70,
+        "max_level":  78,
+        "weather_default":  "Eclipse",
+        "encounter_methods":  [
+                                  "land",
+                                  "static_legendary"
+                              ],
+        "connected_zones":  [
+                                "zone_western_port"
+                            ],
+        "key_npcs":  [
+                         "liliana"
+                     ],
+        "description":  "หอคอยโบราณที่เปิดเฉพาะเที่ยงคืน เควสต์ลับพยานแห่งการทรยศเพื่อพบอสูรมายา #365 Aethel-Owl"
+    },
+    {
+        "zone_id":  "zone_mistwood_meadow",
+        "act_id":  1,
+        "region":  "Borderland Mistwood",
+        "name":  "Mistwood Wildflower Meadow",
+        "name_th":  "ทุ่งสนดอกไม้ป่า (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  3,
+        "max_level":  5,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_mistwood_outskirts"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "ทุ่งดอกไม้ป่าและแนวสนโปร่งนอกเส้นทางหลัก เหมาะสำหรับมือใหม่ฝึกจับอสูรเผ่า Beast, Plant และ Insectoid รวมถึงฟาร์มเลเวลต้นเกม"
+    },
+    {
+        "zone_id":  "zone_silver_falls_basin",
+        "act_id":  1,
+        "region":  "Borderland Mistwood",
+        "name":  "Silver Falls Basin",
+        "name_th":  "แก่งหินน้ำตกซิลเวอร์ (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  9,
+        "max_level":  13,
+        "weather_default":  "Deluge",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_silver_river"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "แอ่งน้ำตกและท่าน้ำหินหลายชั้นนอกเส้นทางหลัก แหล่งชุกชุมของอสูรน้ำจืดเผ่า Aquatic และอสูรริมตลิ่ง"
+    },
+    {
+        "zone_id":  "zone_iron_caldera",
+        "act_id":  2,
+        "region":  "The Iron Empire",
+        "name":  "Iron Caldera Quarry",
+        "name_th":  "หุบเขาเหมืองลาวาเหล็ก (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  18,
+        "max_level":  24,
+        "weather_default":  "Ashstorm",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_iron_highlands",
+                                "zone_clockwork_foundry"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "หุบเขาเหมืองแร่ร้อนระอุทางตอนใต้ของจักรวรรดิเหล็ก แหล่งล่าอสูรธาตุ Fire, Earth และเผ่า Wyrm เกราะหนัก"
+    },
+    {
+        "zone_id":  "zone_zephyr_sun_cliffs",
+        "act_id":  2,
+        "region":  "The Solar Inquisition",
+        "name":  "Zephyr Sun Cliffs",
+        "name_th":  "หน้าผาสายลมสุริยัน (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  20,
+        "max_level":  26,
+        "weather_default":  "Scorch",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_solar_plains"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "แนวหน้าผาลมแรงขอบทุ่งสุริยัน แหล่งรวมอสูรเวหาเผ่า Avian และธาตุ Wind, Lightning, Light ความเร็วสูง"
+    },
+    {
+        "zone_id":  "zone_luminous_spore_glade",
+        "act_id":  2,
+        "region":  "The Wild Covenant",
+        "name":  "Luminous Spore Glade",
+        "name_th":  "หุบเห็ดเรืองแสงพงไพร (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  22,
+        "max_level":  28,
+        "weather_default":  "Mist",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_sacred_covenant_woods",
+                                "zone_emerald_canopy_ridge"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "หุบป่าลึกเรืองแสงด้วยสปอร์เห็ดโบราณ ถิ่นอาศัยของอสูรธาตุ Plant, Poison และ Insectoid สายแปะสถานะ"
+    },
+    {
+        "zone_id":  "zone_scorpion_oasis_canyon",
+        "act_id":  3,
+        "region":  "Ashes of the Ancients",
+        "name":  "Scorpion Oasis Canyon",
+        "name_th":  "โอเอซิสและหุบผาแมงป่อง (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  35,
+        "max_level":  42,
+        "weather_default":  "Scorch",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_obsidian_desert",
+                                "zone_sunbaked_mesa"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "หุบผาทรายดำที่ซ่อนโอเอซิสโบราณไว้ด้านใน แหล่งล่าอสูรทะเลทรายสาย Insectoid, Earth, Fire และ Wyrm ขั้นกลาง-สูง"
+    },
+    {
+        "zone_id":  "zone_eclipse_willow_fen",
+        "act_id":  3,
+        "region":  "Pillar Sanctums",
+        "name":  "Eclipse Willow Fen",
+        "name_th":  "บึงจันทร์ดับต้องสาป (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  45,
+        "max_level":  52,
+        "weather_default":  "Eclipse",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_nocturne_mire"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "บึงหลิวตายซากใต้เงาจันทรุปราคา ถิ่นชุกชุมของอสูรเผ่า Cursed ธาตุ Dark และ Poison ระดับสูง"
+    },
+    {
+        "zone_id":  "zone_glacier_crystal_shelf",
+        "act_id":  3,
+        "region":  "Pillar Sanctums",
+        "name":  "Glacier Crystal Shelf",
+        "name_th":  "ธารน้ำแข็งและถ้ำผลึก (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  45,
+        "max_level":  52,
+        "weather_default":  "Blizzard",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_frost_pillar_valley"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "หิ้งธารน้ำแข็งและถ้ำผลึกคริสตัลนอกเส้นทางเสาหลักเหมันต์ แหล่งตามหาอสูรธาตุ Ice และ Water หายาก"
+    },
+    {
+        "zone_id":  "zone_deep_coral_trench",
+        "act_id":  4,
+        "region":  "Pillar Sanctums",
+        "name":  "Deep Coral Trench",
+        "name_th":  "แนวปะการังน้ำลึก (Hunting Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  48,
+        "max_level":  56,
+        "weather_default":  "Deluge",
+        "encounter_methods":  [
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_abyssal_caverns",
+                                "zone_western_port",
+                                "zone_sunken_kelp_grotto"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "ร่องทะเลลึกและถ้ำปะการังเรืองแสงเชื่อมระหว่างถ้ำบาดาลกับท่าเรือตะวันตก แหล่งล่าและตกปลาอสูร Aquatic ขั้นสูง"
+    },
+    {
+        "zone_id":  "zone_valdoria_safari_isle",
+        "act_id":  5,
+        "region":  "Uncharted Horizon",
+        "name":  "Valdoria Safari Isle",
+        "name_th":  "เกาะลานประลองและทุ่งอสูรบรรพกาล (Endgame Reserve)",
+        "zone_type":  "wild_reserve",
+        "min_level":  64,
+        "max_level":  72,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_western_port",
+                                "zone_uncharted_wilds",
+                                "zone_primordial_highlands"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "เกาะสงวนอสูรบรรพกาลสำหรับ Endgame โดยเฉพาะ รวมอสูรร่างพัฒนาขั้นสูงครบทุกเผ่าและทุกธาตุ เหมาะสำหรับล่า Shiny และปั้นทีม Lv.80+"
+    },
+    {
+        "zone_id":  "zone_covenant_tower",
+        "act_id":  1,
+        "region":  "Borderland Mistwood",
+        "name":  "Covenant Tower",
+        "name_th":  "หอคอยพันธสัญญา",
+        "zone_type":  "facility",
+        "min_level":  10,
+        "max_level":  71,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+
+                              ],
+        "connected_zones":  [
+                                "zone_border_town"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "เสาเวทมนตร์เปิดบททดสอบ 20 ชั้น ใช้ทีมจริงในศึกจำลองและรับรางวัลจากการพิชิตชั้นสำคัญครั้งแรก"
+    },
+    {
+        "zone_id":  "zone_whispering_bramble",
+        "act_id":  1,
+        "region":  "Mistwood Border",
+        "name":  "Whispering Bramble Hollow",
+        "name_th":  "หุบเขาหนามกระซิบ",
+        "zone_type":  "wild_reserve",
+        "min_level":  6,
+        "max_level":  11,
+        "weather_default":  "Mist",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_mistwood_depths"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "หุบเขาป่าหนามทึบทางใต้ของป่าสนหมอกชั้นใน แหล่งอาศัยของอสูรแมลง พืช และสัตว์ป่าหายากระดับเริ่มต้น"
+    },
+    {
+        "zone_id":  "zone_clockwork_foundry",
+        "act_id":  2,
+        "region":  "Iron Empire",
+        "name":  "Imperial Clockwork Foundry",
+        "name_th":  "โรงหลอมจักรกลจักรวรรดิ",
+        "zone_type":  "wild_reserve",
+        "min_level":  17,
+        "max_level":  24,
+        "weather_default":  "Ashstorm",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_iron_caldera"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "โรงหลอมจักรกลโบราณแห่งจักรวรรดิเหล็กไหล ศูนย์รวมอสูรเผ่าจักรกลรูน (Construct) และอสูรธาตุไฟ-สายฟ้า"
+    },
+    {
+        "zone_id":  "zone_emerald_canopy_ridge",
+        "act_id":  2,
+        "region":  "Solar \u0026 Covenant Frontier",
+        "name":  "Emerald Canopy Ridge",
+        "name_th":  "สันเขาเรือนยอดมรกต",
+        "zone_type":  "wild_reserve",
+        "min_level":  20,
+        "max_level":  27,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_luminous_spore_glade"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "สันเขาป่าสูงเหนือเรือนยอดพงไพร แหล่งอาศัยของอสูรวิหค แมลง และอสูรพืช-ลมหลากหลายสายพันธุ์"
+    },
+    {
+        "zone_id":  "zone_sunbaked_mesa",
+        "act_id":  3,
+        "region":  "Obsidian Expanse",
+        "name":  "Sunbaked Red Mesa",
+        "name_th":  "ที่ราบสูงผาทรายแดง",
+        "zone_type":  "wild_reserve",
+        "min_level":  34,
+        "max_level":  42,
+        "weather_default":  "Scorch",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_scorpion_oasis_canyon"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "ที่ราบสูงผาหินทรายแดงตอนใต้ของหุบผาแมงป่อง ถิ่นของอสูรเลื้อยคลาน แมงป่อง และอสูรปฐพีระดับสูง"
+    },
+    {
+        "zone_id":  "zone_catacomb_crypts",
+        "act_id":  3,
+        "region":  "Obsidian Expanse",
+        "name":  "Cursed Catacomb Crypts",
+        "name_th":  "สุสานใต้ดินต้องสาป",
+        "zone_type":  "wild_reserve",
+        "min_level":  40,
+        "max_level":  48,
+        "weather_default":  "Mist",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_ancients_necropolis"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "โถงสุสานใต้ดินที่แผ่ไอมืดต้องสาป ศูนย์รวมอสูรเผ่า Cursed และอสูรธาตุมืด-พิษระดับสูง"
+    },
+    {
+        "zone_id":  "zone_sunken_kelp_grotto",
+        "act_id":  4,
+        "region":  "Abyssal Ocean",
+        "name":  "Sunken Kelp Grotto",
+        "name_th":  "ถ้ำสาหร่ายสมุทรลึก",
+        "zone_type":  "wild_reserve",
+        "min_level":  46,
+        "max_level":  55,
+        "weather_default":  "Deluge",
+        "encounter_methods":  [
+                                  "land",
+                                  "water"
+                              ],
+        "connected_zones":  [
+                                "zone_deep_coral_trench"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "ถ้ำสาหร่ายเรืองแสงใต้ร่องปะการังลึก แหล่งชุมนุมอสูรสมุทร สัตว์น้ำ และปูจักรกลป้อมปราการ"
+    },
+    {
+        "zone_id":  "zone_astral_observatory",
+        "act_id":  5,
+        "region":  "Celestial Spire",
+        "name":  "Astral Clockwork Observatory",
+        "name_th":  "หอดูดาวจักรกลดารา (พื้นที่พิเศษ)",
+        "zone_type":  "wild_reserve",
+        "min_level":  55,
+        "max_level":  68,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_monolith_3_spire"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "หอดูดาวรูนโบราณเหนือหอคอยเสาหลักต้นที่ 3 พื้นที่พิเศษสำหรับล่าอสูรจักรกล Ultra Rare และอสูรธาตุแสง-สายฟ้า"
+    },
+    {
+        "zone_id":  "zone_primordial_highlands",
+        "act_id":  5,
+        "region":  "Uncharted Horizon",
+        "name":  "Primordial Beast Highlands",
+        "name_th":  "ที่ราบสูงอสูรบรรพกาล",
+        "zone_type":  "wild_reserve",
+        "min_level":  60,
+        "max_level":  72,
+        "weather_default":  "Clear",
+        "encounter_methods":  [
+                                  "land"
+                              ],
+        "connected_zones":  [
+                                "zone_valdoria_safari_isle"
+                            ],
+        "key_npcs":  [
+
+                     ],
+        "description":  "ที่ราบสูงบรรพกาลตอนใต้ของเกาะซาฟารี ดินแดนของมังกร อสูรยักษ์ และอสูรระดับ Ultra Rare สำหรับนักล่าระดับ Endgame"
+    }
+]

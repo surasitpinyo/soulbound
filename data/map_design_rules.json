@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.0.0",
+  "project": "SOULBOUND: พันธสัญญาอสูรบรรพกาล",
+  "approved_by_user": true,
+  "art_style_lock": {
+    "style_id": "STYLE_A_CLEAN_V2",
+    "description": "Crisp chunky 16-bit retro pixel art (Pokémon Gen 5 / Coromon inspired), dark-fantasy clean & mystical palette, 1px dark outlines, transparent PNG sprites for overworld & battle."
+  },
+  "hybrid_asset_architecture": {
+    "principle": "Separate Map Logic (collision, doors, warps, NPCs, chests, lights, Y-sorting, encounter habitats) from Visual Sprites. Every building, prop, tree, rock, NPC, and tile can be replaced by a transparent PNG file at runtime without altering gameplay behavior.",
+    "asset_folders": {
+      "buildings": "assets/overworld/buildings/<building_id>.png",
+      "props": "assets/overworld/props/<prop_id>.png",
+      "tiles": "assets/overworld/tiles/<tile_key>.png",
+      "npcs": "assets/overworld/npcs/<npc_id>.png",
+      "monsters": "assets/sprites/monsters/<species_id>_s<stage>_front.png",
+      "battle_arenas": "assets/arenas/<zone_id>.png"
+    },
+    "fallback_mode": "Procedural 16-bit Canvas 2D pixel art whenever a PNG file is not yet provided."
+  },
+  "map_sizing_rules": {
+    "story_and_town_zones": {
+      "rule": "Keep story-focused dungeons and standard towns compact & tightly paced so narrative beats stay engaging, while packing rich micro-details.",
+      "town_default": { "width": 52, "height": 38 },
+      "town_with_large_harbor_encounters": { "width": 64, "height": 46, "min_species": 30 },
+      "story_dungeon_range": { "min_w": 48, "max_w": 56, "min_h": 36, "max_h": 42 }
+    },
+    "non_story_wild_and_hunting_zones": {
+      "applies_to_zone_types": ["route", "pillar_dungeon", "wild_reserve"],
+      "rule": "Scale map dimensions proportionally to unique wild species count and encounter method diversity so monsters spread across distinct, spacious ecological habitat pockets. Dedicated optional wild_reserve maps (non-story) relieve overcrowded 70-84 species routes into themed 15-45 species hunting grounds.",
+      "tiers": [
+        { "min_species": 75, "width": 96, "height": 68, "target_habitat_pockets": 8, "label": "Mega Hunting Region (75+ species)" },
+        { "min_species": 50, "width": 84, "height": 60, "target_habitat_pockets": 7, "label": "Large Hunting Region (50-74 species)" },
+        { "min_species": 35, "width": 76, "height": 54, "target_habitat_pockets": 6, "label": "Standard Hunting Region (35-49 species)" },
+        { "min_species": 15, "width": 68, "height": 48, "target_habitat_pockets": 5, "label": "Themed Hunting Reserve (15-34 species)" }
+      ]
+    }
+  },
+  "monster_habitat_distribution": {
+    "partition_rule": "Split each zone+method's wild species list cleanly across all habitat pockets of that method in the map (100% of species assigned to at least one pocket).",
+    "encounter_weight_split": {
+      "local_habitat_featured_weight": 0.75,
+      "roaming_zone_pool_weight": 0.25
+    },
+    "fallback_rule": "If a player encounters outside a named pocket or a pocket has no featured list, roll from the full zone+method pool so no species is ever uncatchable."
+  },
+  "micro_detail_rules": {
+    "collision_safety": "Never place solid props on roads/paths (tile 2, 3, 7, 10, 15), spawn points, door aprons, NPC tiles, chest tiles, or warp landing pads.",
+    "walkable_ground_decals": ["prop_wild_ferns", "prop_reed_cluster", "prop_pebble_patch", "prop_glowing_mushroom"],
+    "town_detail_props": ["prop_wooden_bench", "prop_crate_stack", "prop_stone_well", "prop_supply_cart", "prop_flower_box", "prop_banner_post", "prop_street_lantern"],
+    "wild_detail_props": ["prop_tree_stump", "prop_fallen_log", "prop_wild_ferns", "prop_reed_cluster", "prop_pebble_patch", "prop_torch_brazier", "prop_mossy_boulder", "prop_glowing_mushroom"],
+    "target_prop_density_per_1000_tiles": {
+      "town": 26,
+      "route": 18,
+      "pillar_dungeon": 18,
+      "dungeon": 15
+    }
+  },
+  "technical_standards": {
+    "ground_json_format": "Must always be a raw 2D integer array [[tileId,...], ...] — NEVER wrapped in PowerShell ConvertTo-Json {value, Count} objects.",
+    "keyboard_input": "Always bind movement and interact via KeyboardEvent.code (KeyW/KeyA/KeyS/KeyD, Arrow*, KeyE, Space, Shift*) so controls work regardless of Thai/English keyboard layout, plus preventDefault on Arrow/Space and optional on-screen D-Pad.",
+    "y_sorting": "Sort buildings/props/NPCs/partner/hero by ground baseline Y coordinate each frame.",
+    "day_dusk_night_lighting": "Support dynamic Day / Dusk / Night ambient tint + additive radial light pools on every prop with light_radius > 0 and building windows."
+  }
+}

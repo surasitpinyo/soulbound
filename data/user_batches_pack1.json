@@ -1,0 +1,15 @@
+{
+  "pack": "Pack 1 - Western Port (40 Sprites)",
+  "batches": {
+    "U01": ["022_s3_front.png", "029_s3_front.png", "042_s3_front.png", "079_s3_front.png"],
+    "U02": ["080_s3_front.png", "081_s3_front.png", "082_s3_front.png", "086_s3_front.png"],
+    "U03": ["087_s3_front.png", "090_s3_front.png", "093_s3_front.png", "097_s3_front.png"],
+    "U04": ["141_s3_front.png", "145_s3_front.png", "146_s3_front.png", "148_s3_front.png"],
+    "U05": ["151_s3_front.png", "169_s3_front.png", "170_s3_front.png", "172_s3_front.png"],
+    "U06": ["190_s3_front.png", "191_s3_front.png", "195_s3_front.png", "214_s3_front.png"],
+    "U07": ["215_s3_front.png", "218_s3_front.png", "239_s3_front.png", "240_s3_front.png"],
+    "U08": ["263_s3_front.png", "283_s3_front.png", "284_s3_front.png", "286_s3_front.png"],
+    "U09": ["302_s3_front.png", "327_s3_front.png", "328_s3_front.png", "330_s3_front.png"],
+    "U10": ["332_s3_front.png", "342_s3_front.png", "352_s3_front.png", "022_s2_front.png"]
+  }
+}

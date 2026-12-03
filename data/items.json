@@ -1,0 +1,1617 @@
+[
+    {
+        "item_id":  "material_mistwood_timber",
+        "name":  "Mistwood Timber",
+        "name_th":  "ไม้สนหมอก",
+        "category":  "material",
+        "sub_category":  "town_repair",
+        "rarity":  "common",
+        "price_gold":  0,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+
+                   },
+        "description":  "วัตถุดิบสำหรับส่งเควสซ่อมลานฝึกเมืองชายแดน"
+    },
+    {
+        "item_id":  "material_foundation_stone",
+        "name":  "Foundation Stone",
+        "name_th":  "หินฐาน",
+        "category":  "material",
+        "sub_category":  "town_repair",
+        "rarity":  "common",
+        "price_gold":  0,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+
+                   },
+        "description":  "วัตถุดิบสำหรับส่งเควสซ่อมลานฝึกเมืองชายแดน"
+    },
+    {
+        "item_id":  "bane_charm_beast",
+        "name":  "Beastbane Fang",
+        "name_th":  "เขี้ยวสังหารสัตว์ร้าย",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  "Beast",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribe":  1.25
+                   },
+        "description":  "เครื่องราง Tribe Bane: อสูรที่ถืออยู่จะโจมตีเผ่า Beast แรงขึ้น 25%"
+    },
+    {
+        "item_id":  "bane_charm_wyrm",
+        "name":  "Wyrmbane Lance-Charm",
+        "name_th":  "เครื่องรางหอกพิฆาตมังกร",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  "Wyrm",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribe":  1.25
+                   },
+        "description":  "เครื่องราง Tribe Bane: อสูรที่ถืออยู่จะโจมตีเผ่า Wyrm แรงขึ้น 25%"
+    },
+    {
+        "item_id":  "bane_charm_avian",
+        "name":  "Avianbane Snare-Talisman",
+        "name_th":  "ยันต์บ่วงดักวิหค",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  "Avian",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribe":  1.25
+                   },
+        "description":  "เครื่องราง Tribe Bane: อสูรที่ถืออยู่จะโจมตีเผ่า Avian แรงขึ้น 25%"
+    },
+    {
+        "item_id":  "bane_charm_insectoid",
+        "name":  "Chitinbane Acid-Vial",
+        "name_th":  "ขวดกรดละลายเปลือกแมลง",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  "Insectoid",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribe":  1.25
+                   },
+        "description":  "เครื่องราง Tribe Bane: อสูรที่ถืออยู่จะโจมตีเผ่า Insectoid แรงขึ้น 25%"
+    },
+    {
+        "item_id":  "bane_charm_aquatic",
+        "name":  "Tidebane Harpoon-Seal",
+        "name_th":  "ตราฉมวกสังหารสมุทร",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  "Aquatic",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribe":  1.25
+                   },
+        "description":  "เครื่องราง Tribe Bane: อสูรที่ถืออยู่จะโจมตีเผ่า Aquatic แรงขึ้น 25%"
+    },
+    {
+        "item_id":  "bane_charm_cursed",
+        "name":  "Cursebane Silver-Cross",
+        "name_th":  "กางเขนเงินล้างคำสาป",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  "Cursed",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribe":  1.25
+                   },
+        "description":  "เครื่องราง Tribe Bane: อสูรที่ถืออยู่จะโจมตีเผ่า Cursed แรงขึ้น 25%"
+    },
+    {
+        "item_id":  "ward_relic_beast",
+        "name":  "Beastward Pelt",
+        "name_th":  "ขนหนังกันสัตว์ร้าย",
+        "category":  "held_item",
+        "sub_category":  "tribe_ward",
+        "rarity":  "rare",
+        "price_gold":  3200,
+        "target_tribe":  "Beast",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_taken_mult_from_tribe":  0.75
+                   },
+        "description":  "เครื่องราง Tribe Ward: ลดความเสียหายที่ได้รับจากเผ่า Beast ลง 25%"
+    },
+    {
+        "item_id":  "ward_relic_wyrm",
+        "name":  "Wyrmward Scale",
+        "name_th":  "เกล็ดกันมังกรบรรพกาล",
+        "category":  "held_item",
+        "sub_category":  "tribe_ward",
+        "rarity":  "rare",
+        "price_gold":  3200,
+        "target_tribe":  "Wyrm",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_taken_mult_from_tribe":  0.75
+                   },
+        "description":  "เครื่องราง Tribe Ward: ลดความเสียหายที่ได้รับจากเผ่า Wyrm ลง 25%"
+    },
+    {
+        "item_id":  "ward_relic_avian",
+        "name":  "Galeward Feather",
+        "name_th":  "ขนนกต้านวิหค",
+        "category":  "held_item",
+        "sub_category":  "tribe_ward",
+        "rarity":  "rare",
+        "price_gold":  3200,
+        "target_tribe":  "Avian",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_taken_mult_from_tribe":  0.75
+                   },
+        "description":  "เครื่องราง Tribe Ward: ลดความเสียหายที่ได้รับจากเผ่า Avian ลง 25%"
+    },
+    {
+        "item_id":  "ward_relic_insectoid",
+        "name":  "Carapace Ward",
+        "name_th":  "โล่เปลือกกันแมลง",
+        "category":  "held_item",
+        "sub_category":  "tribe_ward",
+        "rarity":  "rare",
+        "price_gold":  3200,
+        "target_tribe":  "Insectoid",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_taken_mult_from_tribe":  0.75
+                   },
+        "description":  "เครื่องราง Tribe Ward: ลดความเสียหายที่ได้รับจากเผ่า Insectoid ลง 25%"
+    },
+    {
+        "item_id":  "ward_relic_aquatic",
+        "name":  "Tideward Coral",
+        "name_th":  "ปะการังต้านคลื่น",
+        "category":  "held_item",
+        "sub_category":  "tribe_ward",
+        "rarity":  "rare",
+        "price_gold":  3200,
+        "target_tribe":  "Aquatic",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_taken_mult_from_tribe":  0.75
+                   },
+        "description":  "เครื่องราง Tribe Ward: ลดความเสียหายที่ได้รับจากเผ่า Aquatic ลง 25%"
+    },
+    {
+        "item_id":  "ward_relic_cursed",
+        "name":  "Hallowed Rosary",
+        "name_th":  "ลูกประคำศักดิ์สิทธิ์",
+        "category":  "held_item",
+        "sub_category":  "tribe_ward",
+        "rarity":  "rare",
+        "price_gold":  3200,
+        "target_tribe":  "Cursed",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_taken_mult_from_tribe":  0.75
+                   },
+        "description":  "เครื่องราง Tribe Ward: ลดความเสียหายที่ได้รับจากเผ่า Cursed ลง 25%"
+    },
+    {
+        "item_id":  "bane_grand_inquisitor",
+        "name":  "Inquisitor\u0027s Brand",
+        "name_th":  "ตราผู้ไต่สวนศาสนจักร",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "epic",
+        "price_gold":  7500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribes":  [
+                                                     "Cursed",
+                                                     "Wyrm"
+                                                 ],
+                       "mult":  1.2,
+                       "recoil_fraction":  0.0625
+                   },
+        "description":  "เครื่องรางระดับสูงของศาสนจักรสุริยัน: ตีเผ่า Cursed และ Wyrm แรงขึ้น 20% แลกกับการเสีย HP 1/16 ต่อการโจมตี"
+    },
+    {
+        "item_id":  "bane_grand_hunter",
+        "name":  "Hunter\u0027s Trophy Collar",
+        "name_th":  "ปลอกคอถ้วยรางวัลนักล่า",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "epic",
+        "price_gold":  8000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_other_tribes":  1.15
+                   },
+        "description":  "เพิ่มความเสียหาย +15% เมื่อโจมตีอสูรที่อยู่คนละเผ่าพันธุ์กับผู้ถือ"
+    },
+    {
+        "item_id":  "bane_grand_calamity",
+        "name":  "Calamity Slayer Sigil",
+        "name_th":  "ตราพิฆาตมหาภัยพิบัติ",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "legendary",
+        "price_gold":  15000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_stage5_or_legendary":  1.3
+                   },
+        "description":  "เครื่องรางตำนานสำหรับล่าบอส: เพิ่มความเสียหาย +30% เมื่อโจมตีอสูรขั้น 5 (Mythic Ascension) และระดับตำนาน"
+    },
+    {
+        "item_id":  "held_bloodlust_band",
+        "name":  "Bloodlust Band",
+        "name_th":  "ผ้าคาดกระหายเลือด",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  6000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "atk_mult":  1.5,
+                       "lock_first_move":  true
+                   },
+        "description":  "เพิ่ม ATK 1.5x แต่บังคับใช้ได้เฉพาะสกิลแรกที่เลือกจนกว่าจะสลับตัว"
+    },
+    {
+        "item_id":  "held_arcane_lens",
+        "name":  "Arcane Lens",
+        "name_th":  "เลนส์อักขระเวท",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  6000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "spa_mult":  1.5,
+                       "lock_first_move":  true
+                   },
+        "description":  "เพิ่ม SPA 1.5x แต่บังคับใช้ได้เฉพาะสกิลแรกที่เลือกจนกว่าจะสลับตัว"
+    },
+    {
+        "item_id":  "held_gale_anklet",
+        "name":  "Gale Anklet",
+        "name_th":  "กำไลข้อเท้าสายลม",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  6000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "spe_mult":  1.5,
+                       "lock_first_move":  true
+                   },
+        "description":  "เพิ่ม SPE 1.5x แต่บังคับใช้ได้เฉพาะสกิลแรกที่เลือกจนกว่าจะสลับตัว"
+    },
+    {
+        "item_id":  "held_soul_orb",
+        "name":  "Soul Orb",
+        "name_th":  "ลูกแก้วกลืนวิญญาณ",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  6500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult":  1.3,
+                       "self_hp_cost_on_attack":  0.1
+                   },
+        "description":  "เพิ่มความแรงท่าโจมตีทั้งหมด +30% แลกกับเสีย HP 10% ทุกครั้งที่โจมตีโดน"
+    },
+    {
+        "item_id":  "held_vampiric_ring",
+        "name":  "Vampiric Ring",
+        "name_th":  "แหวนดูดโลหิต",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  6000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "end_turn_heal_fraction":  0.0625
+                   },
+        "description":  "ฟื้นฟู HP 1/16 ของ HP สูงสุดทุกสิ้นเทิร์น"
+    },
+    {
+        "item_id":  "held_aegis_sash",
+        "name":  "Aegis Sash",
+        "name_th":  "สายคาดรอดตาย",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "rare",
+        "price_gold":  4000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "survive_ohko_at_full_hp":  true
+                   },
+        "description":  "ใช้แล้วหมดไปในศึกนั้น: หากมี HP เต็ม จะรอดชีวิตจากการโจมตีทีเดียวตายเหลือ 1 HP"
+    },
+    {
+        "item_id":  "held_iron_vest",
+        "name":  "Ironclad Vest",
+        "name_th":  "เกราะอกเหล็กไหล",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  5500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "spd_mult":  1.5,
+                       "disable_status_moves":  true
+                   },
+        "description":  "เพิ่ม SPD 1.5x แต่ไม่สามารถใช้ท่าประเภท Status ได้"
+    },
+    {
+        "item_id":  "held_heavy_cloak",
+        "name":  "Riftwalker Cloak",
+        "name_th":  "ผ้าคลุมข้ามกับดัก",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "rare",
+        "price_gold":  4500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "immune_entry_hazards":  true
+                   },
+        "description":  "ป้องกันความเสียหายและผลจากกับดัก Entry Hazards ทุกชนิดเมื่อสลับตัวลงสนาม"
+    },
+    {
+        "item_id":  "held_unbound_cocoon",
+        "name":  "Unbound Cocoon",
+        "name_th":  "รังไหมไร้พันธะ",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  6500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "def_mult_if_can_evolve":  1.5,
+                       "spd_mult_if_can_evolve":  1.5
+                   },
+        "description":  "เฉพาะอสูรที่ยังสามารถวิวัฒนาการต่อได้ (Stage \u003c max_stage): เพิ่ม DEF และ SPD 1.5x!"
+    },
+    {
+        "item_id":  "held_vengeance_sigil",
+        "name":  "Vengeance Sigil",
+        "name_th":  "ตราแค้นสะท้อน",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "epic",
+        "price_gold":  5500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "on_super_effective_hit":  {
+                                                      "atk":  2,
+                                                      "spa":  2
+                                                  }
+                   },
+        "description":  "ใช้แล้วหมดไป: เมื่อโดนท่าแพ้ทาง (Super Effective) เพิ่ม ATK และ SPA +2 ขั้นทันที"
+    },
+    {
+        "item_id":  "held_rocky_crest",
+        "name":  "Thorned Pauldron",
+        "name_th":  "เกราะไหล่หนามเหล็ก",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "rare",
+        "price_gold":  4500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "contact_attacker_damage_fraction":  0.1667
+                   },
+        "description":  "ศัตรูที่ใช้ท่าสัมผัสตัว (Contact) โจมตีผู้ถือจะเสีย HP 1/6 ของ HP สูงสุด"
+    },
+    {
+        "item_id":  "held_crimson_fruit",
+        "name":  "Crimson Fruit",
+        "name_th":  "ผลทับทิมโลหิต",
+        "category":  "held_item",
+        "sub_category":  "berry",
+        "rarity":  "uncommon",
+        "price_gold":  1500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "trigger_hp_below":  0.5,
+                       "heal_fraction":  0.25
+                   },
+        "description":  "เมื่อ HP ลดต่ำกว่า 50% กินอัตโนมัติเพื่อฟื้นฟู HP 25% ทันที"
+    },
+    {
+        "item_id":  "held_clarity_incense",
+        "name":  "Clarity Incense",
+        "name_th":  "กำยานสติสัมปชัญญะ",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "uncommon",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "cure_taunt_and_mental":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ล้างสถานะ Taunt / Encore ทันที (เหมาะมากกับตัวเปิด Trick Room ใน 2v2)"
+    },
+    {
+        "item_id":  "held_warding_mask",
+        "name":  "Warding Mask",
+        "name_th":  "หน้ากากกันสปอร์และพายุ",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "immune_weather_damage":  true,
+                       "immune_powder_moves":  true
+                   },
+        "description":  "ป้องกันดาเมจจากสภาพอากาศและท่าตระกูลสปอร์/ละอองเกสร เช่น Lure Pollen"
+    },
+    {
+        "item_id":  "held_focus_scope",
+        "name":  "Hawk-Eye Monocle",
+        "name_th":  "เลนส์ตาเหยี่ยว",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "crit_stage_bonus":  1
+                   },
+        "description":  "เพิ่มระดับอัตราคริติคอลของสกิลทั้งหมดขึ้น +1 ขั้น"
+    },
+    {
+        "item_id":  "held_wide_lens",
+        "name":  "Runic Sightglass",
+        "name_th":  "แว่นรูนแม่นยำ",
+        "category":  "held_item",
+        "sub_category":  "competitive",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "accuracy_mult":  1.1
+                   },
+        "description":  "เพิ่มความแม่นยำของสกิลทั้งหมดขึ้น +10%"
+    },
+    {
+        "item_id":  "cat_fire",
+        "name":  "Cinder Core",
+        "name_th":  "แกนถ่านอัคคี",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Fire",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Fire ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_water",
+        "name":  "Abyssal Pearl",
+        "name_th":  "ไข่มุกห้วงสมุทร",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Water",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Water ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_plant",
+        "name":  "Verdant Heartwood",
+        "name_th":  "แก่นไม้มรกต",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Plant",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Plant ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_earth",
+        "name":  "Obsidian Shard",
+        "name_th":  "เศษหินออบซิเดียน",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Earth",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Earth ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_wind",
+        "name":  "Tempest Plume",
+        "name_th":  "ขนนกวายุคลั่ง",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Wind",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Wind ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_ice",
+        "name":  "Permafrost Crystal",
+        "name_th":  "ผลึกเหมันต์นิรันดร์",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Ice",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Ice ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_lightning",
+        "name":  "Vajra Coil",
+        "name_th":  "ขดลวดวัชระ",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Lightning",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Lightning ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_poison",
+        "name":  "Blight Gland",
+        "name_th":  "ต่อมพิษกาฬโรค",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Poison",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Poison ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_light",
+        "name":  "Sunfire Sigil",
+        "name_th":  "ตราสุริยันเรืองแสง",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Light",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Light ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "cat_dark",
+        "name":  "Umbral Talisman",
+        "name_th":  "เครื่องรางเงาอสูร",
+        "category":  "held_item",
+        "sub_category":  "element_catalyst",
+        "rarity":  "uncommon",
+        "price_gold":  2500,
+        "target_tribe":  null,
+        "target_element":  "Dark",
+        "consumable":  false,
+        "effect":  {
+                       "element_power_mult":  1.2
+                   },
+        "description":  "เพิ่มความแรงท่าธาตุ Dark ของผู้ถือขึ้น 20%"
+    },
+    {
+        "item_id":  "resist_fire",
+        "name":  "Flameguard Rune",
+        "name_th":  "รูนกันเพลิง",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Fire",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Fire ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_water",
+        "name":  "Tideguard Rune",
+        "name_th":  "รูนกันวารี",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Water",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Water ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_plant",
+        "name":  "Brambleguard Rune",
+        "name_th":  "รูนกันพฤกษา",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Plant",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Plant ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_earth",
+        "name":  "Quakeguard Rune",
+        "name_th":  "รูนกันปฐพี",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Earth",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Earth ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_wind",
+        "name":  "Galeguard Rune",
+        "name_th":  "รูนกันวายุ",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Wind",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Wind ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_ice",
+        "name":  "Frostguard Rune",
+        "name_th":  "รูนกันเหมันต์",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Ice",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Ice ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_lightning",
+        "name":  "Voltguard Rune",
+        "name_th":  "รูนกันอัสนี",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Lightning",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Lightning ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_poison",
+        "name":  "Venomguard Rune",
+        "name_th":  "รูนกันพิษ",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Poison",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Poison ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_light",
+        "name":  "Radiantguard Rune",
+        "name_th":  "รูนกันแสง",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Light",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Light ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "resist_dark",
+        "name":  "Umbralguard Rune",
+        "name_th":  "รูนกันเงามืด",
+        "category":  "held_item",
+        "sub_category":  "resist_rune",
+        "rarity":  "uncommon",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  "Dark",
+        "consumable":  true,
+        "effect":  {
+                       "halve_super_effective_element":  true
+                   },
+        "description":  "ใช้แล้วหมดไป: ลดดาเมจท่าธาตุ Dark ที่แพ้ทางลง 50% หนึ่งครั้ง"
+    },
+    {
+        "item_id":  "pact_basic_ring",
+        "name":  "Basic Pact Ring",
+        "name_th":  "วงแหวนพันธสัญญาพื้นฐาน",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "common",
+        "price_gold":  200,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "pact_style":  "balanced"
+                   },
+        "description":  "วงแหวนจับอสูรมาตรฐานของสมาคมผู้ผูกวิญญาณ (อัตราจับ 1.0x)"
+    },
+    {
+        "item_id":  "pact_iron_seal",
+        "name":  "Iron Pact Seal",
+        "name_th":  "ตราพันธสัญญาเหล็กกล้า",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "uncommon",
+        "price_gold":  600,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.5,
+                       "pact_style":  "balanced"
+                   },
+        "description":  "ตราจับอสูรสลักรูนเหล็ก เพิ่มโอกาสจับสำเร็จเป็น 1.5x"
+    },
+    {
+        "item_id":  "pact_runic_sigil",
+        "name":  "Runic Pact Sigil",
+        "name_th":  "ตรารูนพันธสัญญาขั้นสูง",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "rare",
+        "price_gold":  1200,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  2.0,
+                       "pact_style":  "balanced"
+                   },
+        "description":  "ตราจับอสูรระดับสูงของลิเลียน่า เพิ่มโอกาสจับสำเร็จเป็น 2.0x"
+    },
+    {
+        "item_id":  "pact_sovereign_crown",
+        "name":  "Sovereign Pact Crown",
+        "name_th":  "มงกุฎพันธสัญญาราชันย์",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "legendary",
+        "price_gold":  0,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  255.0,
+                       "guaranteed":  true,
+                       "pact_style":  "resonance"
+                   },
+        "description":  "วัตถุโบราณหายาก จับอสูรป่าได้ทุกระดับสำเร็จ 100% โดยไม่พลาด"
+    },
+    {
+        "item_id":  "pact_resonance_ring",
+        "name":  "Resonance Incense Ring",
+        "name_th":  "วงแหวนประสานวิญญาณ",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "rare",
+        "price_gold":  1000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.5,
+                       "initial_trust_bonus":  40,
+                       "pact_style":  "resonance"
+                   },
+        "description":  "สาย Resonance Pact: จับอสูรด้วยความอ่อนโยน เริ่มต้นค่าความเชื่อใจสูงมาก (+40)"
+    },
+    {
+        "item_id":  "pact_dominion_chain",
+        "name":  "Dominion Blood-Chain",
+        "name_th":  "โซ่โลหิตสยบวิญญาณ",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "rare",
+        "price_gold":  1000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  2.5,
+                       "initial_trust_penalty":  -30,
+                       "pact_style":  "dominion"
+                   },
+        "description":  "สาย Dominion Pact (ตลาดมืด): อัตราจับสูงถึง 2.5x แต่อสูรจะมีค่าความเชื่อใจเริ่มต้นต่ำ"
+    },
+    {
+        "item_id":  "pact_quick_seal",
+        "name":  "Ambush Pact Seal",
+        "name_th":  "ตราผูกวิญญาณฉับพลัน",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "rare",
+        "price_gold":  1000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "turn1_catch_mult":  4.0,
+                       "pact_style":  "balanced"
+                   },
+        "description":  "หากโยนตั้งแต่เทิร์นแรกของการต่อสู้ มีอัตราจับสูงถึง 4.0x"
+    },
+    {
+        "item_id":  "pact_rift_seal",
+        "name":  "Rift Containment Seal",
+        "name_th":  "ตราผนึกรอยแยกมิติ",
+        "category":  "capture",
+        "sub_category":  "pact_ring",
+        "rarity":  "epic",
+        "price_gold":  1800,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.5,
+                       "rift_or_night_mult":  3.5,
+                       "pact_style":  "balanced"
+                   },
+        "description":  "อัตราจับเพิ่มเป็น 3.5x ในพื้นที่รอยแยกมิติ ถ้ำ หรือเวลากลางคืน"
+    },
+    {
+        "item_id":  "pact_lure_beast",
+        "name":  "Beast Lure Seal",
+        "name_th":  "ตราล่อเผ่าสัตว์ร้าย",
+        "category":  "capture",
+        "sub_category":  "tribe_pact",
+        "rarity":  "rare",
+        "price_gold":  1100,
+        "target_tribe":  "Beast",
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "tribe_catch_mult":  3.0
+                   },
+        "description":  "ตราจับเฉพาะทาง: อัตราจับ 3.0x กับอสูรเผ่า Beast"
+    },
+    {
+        "item_id":  "pact_lure_wyrm",
+        "name":  "Wyrm Lure Seal",
+        "name_th":  "ตราล่อเผ่ามังกร",
+        "category":  "capture",
+        "sub_category":  "tribe_pact",
+        "rarity":  "rare",
+        "price_gold":  1100,
+        "target_tribe":  "Wyrm",
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "tribe_catch_mult":  3.0
+                   },
+        "description":  "ตราจับเฉพาะทาง: อัตราจับ 3.0x กับอสูรเผ่า Wyrm"
+    },
+    {
+        "item_id":  "pact_lure_avian",
+        "name":  "Avian Lure Seal",
+        "name_th":  "ตราล่อเผ่าวิหค",
+        "category":  "capture",
+        "sub_category":  "tribe_pact",
+        "rarity":  "rare",
+        "price_gold":  1100,
+        "target_tribe":  "Avian",
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "tribe_catch_mult":  3.0
+                   },
+        "description":  "ตราจับเฉพาะทาง: อัตราจับ 3.0x กับอสูรเผ่า Avian"
+    },
+    {
+        "item_id":  "pact_lure_insectoid",
+        "name":  "Insectoid Lure Seal",
+        "name_th":  "ตราล่อเผ่าแมลง",
+        "category":  "capture",
+        "sub_category":  "tribe_pact",
+        "rarity":  "rare",
+        "price_gold":  1100,
+        "target_tribe":  "Insectoid",
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "tribe_catch_mult":  3.0
+                   },
+        "description":  "ตราจับเฉพาะทาง: อัตราจับ 3.0x กับอสูรเผ่า Insectoid"
+    },
+    {
+        "item_id":  "pact_lure_aquatic",
+        "name":  "Aquatic Lure Seal",
+        "name_th":  "ตราล่อเผ่าสัตว์น้ำ",
+        "category":  "capture",
+        "sub_category":  "tribe_pact",
+        "rarity":  "rare",
+        "price_gold":  1100,
+        "target_tribe":  "Aquatic",
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "tribe_catch_mult":  3.0
+                   },
+        "description":  "ตราจับเฉพาะทาง: อัตราจับ 3.0x กับอสูรเผ่า Aquatic"
+    },
+    {
+        "item_id":  "pact_lure_cursed",
+        "name":  "Cursed Lure Seal",
+        "name_th":  "ตราล่อเผ่าต้องสาป",
+        "category":  "capture",
+        "sub_category":  "tribe_pact",
+        "rarity":  "rare",
+        "price_gold":  1100,
+        "target_tribe":  "Cursed",
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1.0,
+                       "tribe_catch_mult":  3.0
+                   },
+        "description":  "ตราจับเฉพาะทาง: อัตราจับ 3.0x กับอสูรเผ่า Cursed"
+    },
+    {
+        "item_id":  "med_herb_salve",
+        "name":  "Blood Herb Salve",
+        "name_th":  "ยาสมุนไพรสมานแผล",
+        "category":  "medicine",
+        "sub_category":  "heal",
+        "rarity":  "common",
+        "price_gold":  200,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "heal_flat":  30
+                   },
+        "description":  "ฟื้นฟู HP 30 หน่วยให้อสูร 1 ตัว"
+    },
+    {
+        "item_id":  "med_alchemist_tonic",
+        "name":  "Alchemist Tonic",
+        "name_th":  "น้ำยาแปรธาตุ",
+        "category":  "medicine",
+        "sub_category":  "heal",
+        "rarity":  "uncommon",
+        "price_gold":  600,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "heal_flat":  80
+                   },
+        "description":  "ฟื้นฟู HP 80 หน่วยให้อสูร 1 ตัว"
+    },
+    {
+        "item_id":  "med_valdoria_elixir",
+        "name":  "Elixir of Valdoria",
+        "name_th":  "โอสถแห่งวาลโดเรีย",
+        "category":  "medicine",
+        "sub_category":  "heal",
+        "rarity":  "rare",
+        "price_gold":  1500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "heal_flat":  200
+                   },
+        "description":  "ฟื้นฟู HP 200 หน่วยให้อสูร 1 ตัว"
+    },
+    {
+        "item_id":  "med_full_draught",
+        "name":  "Full Restoration Draught",
+        "name_th":  "น้ำยาฟื้นคืนสมบูรณ์",
+        "category":  "medicine",
+        "sub_category":  "heal",
+        "rarity":  "epic",
+        "price_gold":  3000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "heal_full":  true,
+                       "cure_all_status":  true
+                   },
+        "description":  "ฟื้นฟู HP เต็ม 100% และล้างสถานะผิดปกติทั้งหมด"
+    },
+    {
+        "item_id":  "med_revival_ash",
+        "name":  "Revival Ash",
+        "name_th":  "เถ้าถ่านคืนชีพ",
+        "category":  "medicine",
+        "sub_category":  "revive",
+        "rarity":  "rare",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "revive_hp_fraction":  0.5
+                   },
+        "description":  "ชุบชีวิตอสูรที่หมดสติด้วย HP 50%"
+    },
+    {
+        "item_id":  "med_phoenix_vial",
+        "name":  "Sacred Phoenix Vial",
+        "name_th":  "ขวดเพลิงฟีนิกซ์ศักดิ์สิทธิ์",
+        "category":  "medicine",
+        "sub_category":  "revive",
+        "rarity":  "epic",
+        "price_gold":  4500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "revive_hp_fraction":  1.0
+                   },
+        "description":  "ชุบชีวิตอสูรที่หมดสติด้วย HP เต็ม 100%"
+    },
+    {
+        "item_id":  "med_burn_salve",
+        "name":  "Cooling Salve",
+        "name_th":  "ขี้ผึ้งดับเพลิง",
+        "category":  "medicine",
+        "sub_category":  "status_cure",
+        "rarity":  "common",
+        "price_gold":  250,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "cure_status":  "Burn"
+                   },
+        "description":  "รักษาสถานะ Burn"
+    },
+    {
+        "item_id":  "med_thaw_balm",
+        "name":  "Thaw Balm",
+        "name_th":  "ยาหม่องละลายเหมันต์",
+        "category":  "medicine",
+        "sub_category":  "status_cure",
+        "rarity":  "common",
+        "price_gold":  250,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "cure_status":  "Frostbite"
+                   },
+        "description":  "รักษาสถานะ Frostbite"
+    },
+    {
+        "item_id":  "med_ground_oil",
+        "name":  "Grounding Oil",
+        "name_th":  "น้ำมันสลายไฟฟ้า",
+        "category":  "medicine",
+        "sub_category":  "status_cure",
+        "rarity":  "common",
+        "price_gold":  250,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "cure_status":  "Shock"
+                   },
+        "description":  "รักษาสถานะ Shock"
+    },
+    {
+        "item_id":  "med_antidote",
+        "name":  "Antidote Vial",
+        "name_th":  "ยาถอนพิษกาฬโรค",
+        "category":  "medicine",
+        "sub_category":  "status_cure",
+        "rarity":  "common",
+        "price_gold":  250,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "cure_status":  "Toxic"
+                   },
+        "description":  "รักษาสถานะ Toxic"
+    },
+    {
+        "item_id":  "med_holy_water",
+        "name":  "Purifying Holy Water",
+        "name_th":  "น้ำมนต์ล้างคำสาป",
+        "category":  "medicine",
+        "sub_category":  "status_cure",
+        "rarity":  "uncommon",
+        "price_gold":  350,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "cure_status":  "Curse"
+                   },
+        "description":  "รักษาสถานะ Curse"
+    },
+    {
+        "item_id":  "med_panacea",
+        "name":  "Panacea Draft",
+        "name_th":  "โอสถครอบจักรวาล",
+        "category":  "medicine",
+        "sub_category":  "status_cure",
+        "rarity":  "rare",
+        "price_gold":  600,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "cure_all_status":  true
+                   },
+        "description":  "ล้างสถานะผิดปกติทั้งหมดในครั้งเดียว"
+    },
+    {
+        "item_id":  "med_aether_flask",
+        "name":  "Aether Flask",
+        "name_th":  "ขวดอีเธอร์ฟื้นพลัง",
+        "category":  "medicine",
+        "sub_category":  "pp_restore",
+        "rarity":  "rare",
+        "price_gold":  1500,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "restore_all_pp":  10
+                   },
+        "description":  "ฟื้นฟู PP 10 หน่วยให้ทุกสกิลของอสูร 1 ตัว"
+    },
+    {
+        "item_id":  "evo_sunlit_oathstone",
+        "name":  "Sunlit Oathstone",
+        "name_th":  "ศิลาสัตย์ปฏิญาณสุริยัน",
+        "category":  "evolution",
+        "sub_category":  "ritual_stage4",
+        "rarity":  "epic",
+        "price_gold":  5000,
+        "target_tribe":  null,
+        "target_element":  "Light",
+        "consumable":  true,
+        "effect":  {
+                       "evolve_to_stage":  4,
+                       "ritual_path":  "Light"
+                   },
+        "description":  "วัตถุดิบพิธีกรรมวิวัฒนาการขั้น 4 สายสว่าง (Light Ritual Path) ที่แคมป์ลิเลียน่า"
+    },
+    {
+        "item_id":  "evo_abyssal_bloodstone",
+        "name":  "Abyssal Bloodstone",
+        "name_th":  "ศิลาโลหิตห้วงลึก",
+        "category":  "evolution",
+        "sub_category":  "ritual_stage4",
+        "rarity":  "epic",
+        "price_gold":  5000,
+        "target_tribe":  null,
+        "target_element":  "Dark",
+        "consumable":  true,
+        "effect":  {
+                       "evolve_to_stage":  4,
+                       "ritual_path":  "Dark"
+                   },
+        "description":  "วัตถุดิบพิธีกรรมวิวัฒนาการขั้น 4 สายมืด (Dark Ritual Path) ที่แคมป์ลิเลียน่า"
+    },
+    {
+        "item_id":  "evo_tyrant_crest",
+        "name":  "Tyrant Crest",
+        "name_th":  "ตราทรราชย์",
+        "category":  "evolution",
+        "sub_category":  "ritual_stage4",
+        "rarity":  "epic",
+        "price_gold":  5000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "evolve_to_stage":  4,
+                       "ritual_path":  "Neutral"
+                   },
+        "description":  "ตราสัญลักษณ์ปลุกพลังวิวัฒนาการขั้น 4 สำหรับสายพันธุ์ทรราชย์"
+    },
+    {
+        "item_id":  "evo_mythic_relic",
+        "name":  "Mythic Ascension Relic",
+        "name_th":  "โบราณวัตถุจุติเทพอสูร",
+        "category":  "evolution",
+        "sub_category":  "ritual_stage5",
+        "rarity":  "legendary",
+        "price_gold":  15000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "evolve_to_stage":  5,
+                       "unlock_domain":  true
+                   },
+        "description":  "โบราณวัตถุปลดล็อกวิวัฒนาการขั้น 5 (Mythic Ascension) และสกิล Domain (ปลดล็อกในองก์ 3)"
+    },
+    {
+        "item_id":  "train_vital_blood",
+        "name":  "Vital Marrow",
+        "name_th":  "ไขกระดูกพลังชีวิต",
+        "category":  "training",
+        "sub_category":  "ev_booster",
+        "rarity":  "rare",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "ev_stat":  "hp",
+                       "ev_gain":  10
+                   },
+        "description":  "เพิ่มค่า EV ของ HP +10 (สูงสุด 252)"
+    },
+    {
+        "item_id":  "train_feral_marrow",
+        "name":  "Feral Marrow",
+        "name_th":  "ไขกระดูกจอมคลั่ง",
+        "category":  "training",
+        "sub_category":  "ev_booster",
+        "rarity":  "rare",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "ev_stat":  "atk",
+                       "ev_gain":  10
+                   },
+        "description":  "เพิ่มค่า EV ของ ATK +10 (สูงสุด 252)"
+    },
+    {
+        "item_id":  "train_iron_sinew",
+        "name":  "Iron Sinew",
+        "name_th":  "เอ็นเหล็กไหล",
+        "category":  "training",
+        "sub_category":  "ev_booster",
+        "rarity":  "rare",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "ev_stat":  "def",
+                       "ev_gain":  10
+                   },
+        "description":  "เพิ่มค่า EV ของ DEF +10 (สูงสุด 252)"
+    },
+    {
+        "item_id":  "train_arcane_ash",
+        "name":  "Arcane Ash",
+        "name_th":  "เถ้าอักขระเวท",
+        "category":  "training",
+        "sub_category":  "ev_booster",
+        "rarity":  "rare",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "ev_stat":  "spa",
+                       "ev_gain":  10
+                   },
+        "description":  "เพิ่มค่า EV ของ SPA +10 (สูงสุด 252)"
+    },
+    {
+        "item_id":  "train_spirit_ward",
+        "name":  "Spirit Ward Tonic",
+        "name_th":  "น้ำยาต้านเวทวิญญาณ",
+        "category":  "training",
+        "sub_category":  "ev_booster",
+        "rarity":  "rare",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "ev_stat":  "spd",
+                       "ev_gain":  10
+                   },
+        "description":  "เพิ่มค่า EV ของ SPD +10 (สูงสุด 252)"
+    },
+    {
+        "item_id":  "train_gale_essence",
+        "name":  "Gale Essence",
+        "name_th":  "แก่นแท้สายลม",
+        "category":  "training",
+        "sub_category":  "ev_booster",
+        "rarity":  "rare",
+        "price_gold":  2000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "ev_stat":  "spe",
+                       "ev_gain":  10
+                   },
+        "description":  "เพิ่มค่า EV ของ SPE +10 (สูงสุด 252)"
+    },
+    {
+        "item_id":  "train_pact_reforger",
+        "name":  "Pact Reforger",
+        "name_th":  "ผลึกปรับนิสัยพันธะ",
+        "category":  "training",
+        "sub_category":  "nature_mint",
+        "rarity":  "epic",
+        "price_gold":  5000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "change_nature_stats":  true
+                   },
+        "description":  "เปลี่ยนค่าปรับ Nature (+10% / -10%) ของอสูรตามต้องการ"
+    },
+    {
+        "item_id":  "train_trait_catalyst",
+        "name":  "Trait Catalyst",
+        "name_th":  "สารกระตุ้นพรสวรรค์ซ่อนเร้น",
+        "category":  "training",
+        "sub_category":  "ability_patch",
+        "rarity":  "epic",
+        "price_gold":  8000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "unlock_hidden_ability":  true
+                   },
+        "description":  "สลับหรือปลดล็อก Hidden Ability ของอสูร"
+    },
+    {
+        "item_id":  "pact_lure_dragon",
+        "name":  "Dragon Lure Seal",
+        "name_th":  "ตราล่อเผ่ามังกร",
+        "category":  "capture",
+        "sub_category":  "tribe_pact",
+        "rarity":  "rare",
+        "price_gold":  1300,
+        "target_tribe":  "Dragon",
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "catch_mult":  1,
+                       "tribe_catch_mult":  3
+                   },
+        "description":  "ตราจับเฉพาะทาง: อัตราจับ 3.0x กับอสูรเผ่า Dragon"
+    },
+    {
+        "item_id":  "bane_charm_dragon",
+        "name":  "Dragonbane Claw",
+        "name_th":  "กรงเล็บสังหารมังกร",
+        "category":  "held_item",
+        "sub_category":  "tribe_bane",
+        "rarity":  "rare",
+        "price_gold":  3800,
+        "target_tribe":  "Dragon",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_mult_vs_tribe":  1.25
+                   },
+        "description":  "เครื่องราง Tribe Bane: อสูรที่ถืออยู่จะโจมตีเผ่า Dragon แรงขึ้น 25%"
+    },
+    {
+        "item_id":  "ward_relic_dragon",
+        "name":  "Dragonward Plate",
+        "name_th":  "เกราะเกล็ดต้านมังกร",
+        "category":  "held_item",
+        "sub_category":  "tribe_ward",
+        "rarity":  "rare",
+        "price_gold":  3500,
+        "target_tribe":  "Dragon",
+        "target_element":  null,
+        "consumable":  false,
+        "effect":  {
+                       "damage_taken_mult_from_tribe":  0.75
+                   },
+        "description":  "เครื่องราง Tribe Ward: ลดความเสียหายที่ได้รับจากเผ่า Dragon ลง 25%"
+    },
+    {
+        "item_id":  "repel_ward_incense",
+        "name":  "Ward Incense",
+        "name_th":  "ธูปไล่อสูร (100 ก้าว)",
+        "category":  "field",
+        "sub_category":  "repel",
+        "rarity":  "common",
+        "price_gold":  350,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "repel_steps":  100
+                   },
+        "description":  "จุดธูปกันอสูรป่าที่เลเวลต่ำกว่าตัวนำทีมเป็นระยะ 100 ก้าว (ไม่บล็อกอสูร Shiny และ Legendary)"
+    },
+    {
+        "item_id":  "repel_super_incense",
+        "name":  "Super Ward Incense",
+        "name_th":  "ธูปไล่อสูรเข้มข้น (200 ก้าว)",
+        "category":  "field",
+        "sub_category":  "repel",
+        "rarity":  "uncommon",
+        "price_gold":  650,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "repel_steps":  200
+                   },
+        "description":  "จุดธูปเข้มข้นกันอสูรป่าที่เลเวลต่ำกว่าตัวนำทีมเป็นระยะ 200 ก้าว (ไม่บล็อกอสูร Shiny และ Legendary)"
+    },
+    {
+        "item_id":  "repel_max_incense",
+        "name":  "Max Ward Incense",
+        "name_th":  "ธูปไล่อสูรมหาเวท (350 ก้าว)",
+        "category":  "field",
+        "sub_category":  "repel",
+        "rarity":  "rare",
+        "price_gold":  1000,
+        "target_tribe":  null,
+        "target_element":  null,
+        "consumable":  true,
+        "effect":  {
+                       "repel_steps":  350
+                   },
+        "description":  "จุดธูปมหาเวทกันอสูรป่าที่เลเวลต่ำกว่าตัวนำทีมเป็นระยะ 350 ก้าว (ไม่บล็อกอสูร Shiny และ Legendary)"
+    }
+]

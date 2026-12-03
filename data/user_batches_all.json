@@ -1,0 +1,1246 @@
+{
+    "pack":  "Master All User Packs (U01-U207)",
+    "total_batches":  207,
+    "batches":  {
+                    "U01":  [
+                                "022_s3_front.png",
+                                "029_s3_front.png",
+                                "042_s3_front.png",
+                                "079_s3_front.png"
+                            ],
+                    "U02":  [
+                                "080_s3_front.png",
+                                "081_s3_front.png",
+                                "082_s3_front.png",
+                                "086_s3_front.png"
+                            ],
+                    "U03":  [
+                                "087_s3_front.png",
+                                "090_s3_front.png",
+                                "093_s3_front.png",
+                                "097_s3_front.png"
+                            ],
+                    "U04":  [
+                                "141_s3_front.png",
+                                "145_s3_front.png",
+                                "146_s3_front.png",
+                                "148_s3_front.png"
+                            ],
+                    "U05":  [
+                                "151_s3_front.png",
+                                "169_s3_front.png",
+                                "170_s3_front.png",
+                                "172_s3_front.png"
+                            ],
+                    "U06":  [
+                                "190_s3_front.png",
+                                "191_s3_front.png",
+                                "195_s3_front.png",
+                                "214_s3_front.png"
+                            ],
+                    "U07":  [
+                                "215_s3_front.png",
+                                "218_s3_front.png",
+                                "239_s3_front.png",
+                                "240_s3_front.png"
+                            ],
+                    "U08":  [
+                                "263_s3_front.png",
+                                "283_s3_front.png",
+                                "284_s3_front.png",
+                                "286_s3_front.png"
+                            ],
+                    "U09":  [
+                                "302_s3_front.png",
+                                "327_s3_front.png",
+                                "328_s3_front.png",
+                                "330_s3_front.png"
+                            ],
+                    "U10":  [
+                                "332_s3_front.png",
+                                "342_s3_front.png",
+                                "352_s3_front.png",
+                                "022_s2_front.png"
+                            ],
+                    "U11":  [
+                                "011_s3_front.png",
+                                "085_s3_front.png",
+                                "092_s3_front.png",
+                                "095_s3_front.png"
+                            ],
+                    "U12":  [
+                                "128_s3_front.png",
+                                "149_s3_front.png",
+                                "237_s3_front.png",
+                                "255_s3_front.png"
+                            ],
+                    "U13":  [
+                                "325_s3_front.png",
+                                "351_s3_front.png",
+                                "029_s2_front.png",
+                                "042_s2_front.png"
+                            ],
+                    "U14":  [
+                                "079_s2_front.png",
+                                "080_s2_front.png",
+                                "081_s2_front.png",
+                                "082_s2_front.png"
+                            ],
+                    "U15":  [
+                                "086_s2_front.png",
+                                "087_s2_front.png",
+                                "090_s2_front.png",
+                                "093_s2_front.png"
+                            ],
+                    "U16":  [
+                                "097_s2_front.png",
+                                "141_s2_front.png",
+                                "145_s2_front.png",
+                                "146_s2_front.png"
+                            ],
+                    "U17":  [
+                                "148_s2_front.png",
+                                "151_s2_front.png",
+                                "169_s2_front.png",
+                                "170_s2_front.png"
+                            ],
+                    "U18":  [
+                                "172_s2_front.png",
+                                "190_s2_front.png",
+                                "191_s2_front.png",
+                                "195_s2_front.png"
+                            ],
+                    "U19":  [
+                                "214_s2_front.png",
+                                "215_s2_front.png",
+                                "218_s2_front.png",
+                                "239_s2_front.png"
+                            ],
+                    "U20":  [
+                                "240_s2_front.png",
+                                "263_s2_front.png",
+                                "283_s2_front.png",
+                                "284_s2_front.png"
+                            ],
+                    "U21":  [
+                                "286_s2_front.png",
+                                "302_s2_front.png",
+                                "327_s2_front.png",
+                                "328_s2_front.png"
+                            ],
+                    "U22":  [
+                                "330_s2_front.png",
+                                "332_s2_front.png",
+                                "342_s2_front.png",
+                                "352_s2_front.png"
+                            ],
+                    "U23":  [
+                                "030_s2_front.png",
+                                "033_s2_front.png",
+                                "038_s2_front.png",
+                                "125_s2_front.png"
+                            ],
+                    "U24":  [
+                                "127_s2_front.png",
+                                "174_s2_front.png",
+                                "213_s2_front.png",
+                                "216_s2_front.png"
+                            ],
+                    "U25":  [
+                                "259_s2_front.png",
+                                "262_s2_front.png",
+                                "303_s2_front.png",
+                                "304_s2_front.png"
+                            ],
+                    "U26":  [
+                                "307_s2_front.png",
+                                "045_s2_front.png",
+                                "057_s2_front.png",
+                                "060_s2_front.png"
+                            ],
+                    "U27":  [
+                                "131_s2_front.png",
+                                "136_s2_front.png",
+                                "181_s2_front.png",
+                                "220_s2_front.png"
+                            ],
+                    "U28":  [
+                                "223_s2_front.png",
+                                "225_s2_front.png",
+                                "312_s2_front.png",
+                                "006_s2_front.png"
+                            ],
+                    "U29":  [
+                                "009_s2_front.png",
+                                "013_s2_front.png",
+                                "014_s2_front.png",
+                                "021_s2_front.png"
+                            ],
+                    "U30":  [
+                                "025_s2_front.png",
+                                "026_s2_front.png",
+                                "063_s2_front.png",
+                                "067_s2_front.png"
+                            ],
+                    "U31":  [
+                                "069_s2_front.png",
+                                "070_s2_front.png",
+                                "071_s2_front.png",
+                                "072_s2_front.png"
+                            ],
+                    "U32":  [
+                                "073_s2_front.png",
+                                "076_s2_front.png",
+                                "078_s2_front.png",
+                                "115_s2_front.png"
+                            ],
+                    "U33":  [
+                                "116_s2_front.png",
+                                "117_s2_front.png",
+                                "120_s2_front.png",
+                                "122_s2_front.png"
+                            ],
+                    "U34":  [
+                                "138_s2_front.png",
+                                "142_s2_front.png",
+                                "143_s2_front.png",
+                                "144_s2_front.png"
+                            ],
+                    "U35":  [
+                                "161_s2_front.png",
+                                "164_s2_front.png",
+                                "165_s2_front.png",
+                                "183_s2_front.png"
+                            ],
+                    "U36":  [
+                                "186_s2_front.png",
+                                "187_s2_front.png",
+                                "188_s2_front.png",
+                                "205_s2_front.png"
+                            ],
+                    "U37":  [
+                                "206_s2_front.png",
+                                "210_s2_front.png",
+                                "212_s2_front.png",
+                                "228_s2_front.png"
+                            ],
+                    "U38":  [
+                                "229_s2_front.png",
+                                "233_s2_front.png",
+                                "234_s2_front.png",
+                                "250_s2_front.png"
+                            ],
+                    "U39":  [
+                                "251_s2_front.png",
+                                "257_s2_front.png",
+                                "273_s2_front.png",
+                                "275_s2_front.png"
+                            ],
+                    "U40":  [
+                                "276_s2_front.png",
+                                "277_s2_front.png",
+                                "278_s2_front.png",
+                                "279_s2_front.png"
+                            ],
+                    "U41":  [
+                                "296_s2_front.png",
+                                "300_s2_front.png",
+                                "318_s2_front.png",
+                                "319_s2_front.png"
+                            ],
+                    "U42":  [
+                                "320_s2_front.png",
+                                "321_s2_front.png",
+                                "322_s2_front.png",
+                                "323_s2_front.png"
+                            ],
+                    "U43":  [
+                                "340_s2_front.png",
+                                "098_s3_front.png",
+                                "099_s3_front.png",
+                                "101_s3_front.png"
+                            ],
+                    "U44":  [
+                                "104_s3_front.png",
+                                "105_s3_front.png",
+                                "107_s3_front.png",
+                                "109_s3_front.png"
+                            ],
+                    "U45":  [
+                                "110_s3_front.png",
+                                "114_s3_front.png",
+                                "157_s3_front.png",
+                                "158_s3_front.png"
+                            ],
+                    "U46":  [
+                                "199_s3_front.png",
+                                "201_s3_front.png",
+                                "244_s3_front.png",
+                                "248_s3_front.png"
+                            ],
+                    "U47":  [
+                                "249_s3_front.png",
+                                "288_s3_front.png",
+                                "290_s3_front.png",
+                                "292_s3_front.png"
+                            ],
+                    "U48":  [
+                                "294_s3_front.png",
+                                "334_s3_front.png",
+                                "336_s3_front.png",
+                                "354_s3_front.png"
+                            ],
+                    "U49":  [
+                                "102_s2_front.png",
+                                "108_s2_front.png",
+                                "152_s2_front.png",
+                                "155_s2_front.png"
+                            ],
+                    "U50":  [
+                                "198_s2_front.png",
+                                "203_s2_front.png",
+                                "243_s2_front.png",
+                                "291_s2_front.png"
+                            ],
+                    "U51":  [
+                                "333_s2_front.png",
+                                "339_s2_front.png",
+                                "005_s1_front.png",
+                                "006_s1_front.png"
+                            ],
+                    "U52":  [
+                                "007_s1_front.png",
+                                "009_s1_front.png",
+                                "010_s1_front.png",
+                                "011_s1_front.png"
+                            ],
+                    "U53":  [
+                                "013_s1_front.png",
+                                "014_s1_front.png",
+                                "016_s1_front.png",
+                                "017_s1_front.png"
+                            ],
+                    "U54":  [
+                                "018_s1_front.png",
+                                "020_s1_front.png",
+                                "021_s1_front.png",
+                                "022_s1_front.png"
+                            ],
+                    "U55":  [
+                                "024_s1_front.png",
+                                "025_s1_front.png",
+                                "026_s1_front.png",
+                                "028_s1_front.png"
+                            ],
+                    "U56":  [
+                                "029_s1_front.png",
+                                "030_s1_front.png",
+                                "033_s1_front.png",
+                                "034_s1_front.png"
+                            ],
+                    "U57":  [
+                                "036_s1_front.png",
+                                "037_s1_front.png",
+                                "038_s1_front.png",
+                                "040_s1_front.png"
+                            ],
+                    "U58":  [
+                                "042_s1_front.png",
+                                "044_s1_front.png",
+                                "045_s1_front.png",
+                                "046_s1_front.png"
+                            ],
+                    "U59":  [
+                                "047_s1_front.png",
+                                "048_s1_front.png",
+                                "049_s1_front.png",
+                                "051_s1_front.png"
+                            ],
+                    "U60":  [
+                                "052_s1_front.png",
+                                "053_s1_front.png",
+                                "055_s1_front.png",
+                                "056_s1_front.png"
+                            ],
+                    "U61":  [
+                                "057_s1_front.png",
+                                "059_s1_front.png",
+                                "060_s1_front.png",
+                                "061_s1_front.png"
+                            ],
+                    "U62":  [
+                                "062_s1_front.png",
+                                "063_s1_front.png",
+                                "065_s1_front.png",
+                                "066_s1_front.png"
+                            ],
+                    "U63":  [
+                                "067_s1_front.png",
+                                "069_s1_front.png",
+                                "070_s1_front.png",
+                                "071_s1_front.png"
+                            ],
+                    "U64":  [
+                                "072_s1_front.png",
+                                "073_s1_front.png",
+                                "074_s1_front.png",
+                                "076_s1_front.png"
+                            ],
+                    "U65":  [
+                                "078_s1_front.png",
+                                "079_s1_front.png",
+                                "080_s1_front.png",
+                                "081_s1_front.png"
+                            ],
+                    "U66":  [
+                                "082_s1_front.png",
+                                "085_s1_front.png",
+                                "086_s1_front.png",
+                                "087_s1_front.png"
+                            ],
+                    "U67":  [
+                                "090_s1_front.png",
+                                "092_s1_front.png",
+                                "093_s1_front.png",
+                                "095_s1_front.png"
+                            ],
+                    "U68":  [
+                                "097_s1_front.png",
+                                "098_s1_front.png",
+                                "099_s1_front.png",
+                                "100_s1_front.png"
+                            ],
+                    "U69":  [
+                                "101_s1_front.png",
+                                "102_s1_front.png",
+                                "104_s1_front.png",
+                                "105_s1_front.png"
+                            ],
+                    "U70":  [
+                                "107_s1_front.png",
+                                "108_s1_front.png",
+                                "109_s1_front.png",
+                                "110_s1_front.png"
+                            ],
+                    "U71":  [
+                                "111_s1_front.png",
+                                "114_s1_front.png",
+                                "115_s1_front.png",
+                                "116_s1_front.png"
+                            ],
+                    "U72":  [
+                                "117_s1_front.png",
+                                "118_s1_front.png",
+                                "119_s1_front.png",
+                                "120_s1_front.png"
+                            ],
+                    "U73":  [
+                                "121_s1_front.png",
+                                "122_s1_front.png",
+                                "123_s1_front.png",
+                                "124_s1_front.png"
+                            ],
+                    "U74":  [
+                                "125_s1_front.png",
+                                "126_s1_front.png",
+                                "127_s1_front.png",
+                                "128_s1_front.png"
+                            ],
+                    "U75":  [
+                                "130_s1_front.png",
+                                "131_s1_front.png",
+                                "132_s1_front.png",
+                                "133_s1_front.png"
+                            ],
+                    "U76":  [
+                                "134_s1_front.png",
+                                "136_s1_front.png",
+                                "137_s1_front.png",
+                                "138_s1_front.png"
+                            ],
+                    "U77":  [
+                                "139_s1_front.png",
+                                "140_s1_front.png",
+                                "141_s1_front.png",
+                                "142_s1_front.png"
+                            ],
+                    "U78":  [
+                                "143_s1_front.png",
+                                "144_s1_front.png",
+                                "145_s1_front.png",
+                                "146_s1_front.png"
+                            ],
+                    "U79":  [
+                                "148_s1_front.png",
+                                "149_s1_front.png",
+                                "150_s1_front.png",
+                                "151_s1_front.png"
+                            ],
+                    "U80":  [
+                                "152_s1_front.png",
+                                "153_s1_front.png",
+                                "155_s1_front.png",
+                                "156_s1_front.png"
+                            ],
+                    "U81":  [
+                                "157_s1_front.png",
+                                "158_s1_front.png",
+                                "159_s1_front.png",
+                                "161_s1_front.png"
+                            ],
+                    "U82":  [
+                                "162_s1_front.png",
+                                "164_s1_front.png",
+                                "165_s1_front.png",
+                                "166_s1_front.png"
+                            ],
+                    "U83":  [
+                                "168_s1_front.png",
+                                "169_s1_front.png",
+                                "170_s1_front.png",
+                                "172_s1_front.png"
+                            ],
+                    "U84":  [
+                                "174_s1_front.png",
+                                "175_s1_front.png",
+                                "176_s1_front.png",
+                                "178_s1_front.png"
+                            ],
+                    "U85":  [
+                                "179_s1_front.png",
+                                "180_s1_front.png",
+                                "181_s1_front.png",
+                                "182_s1_front.png"
+                            ],
+                    "U86":  [
+                                "183_s1_front.png",
+                                "184_s1_front.png",
+                                "186_s1_front.png",
+                                "187_s1_front.png"
+                            ],
+                    "U87":  [
+                                "188_s1_front.png",
+                                "190_s1_front.png",
+                                "191_s1_front.png",
+                                "195_s1_front.png"
+                            ],
+                    "U88":  [
+                                "198_s1_front.png",
+                                "199_s1_front.png",
+                                "200_s1_front.png",
+                                "201_s1_front.png"
+                            ],
+                    "U89":  [
+                                "202_s1_front.png",
+                                "203_s1_front.png",
+                                "205_s1_front.png",
+                                "206_s1_front.png"
+                            ],
+                    "U90":  [
+                                "207_s1_front.png",
+                                "209_s1_front.png",
+                                "210_s1_front.png",
+                                "212_s1_front.png"
+                            ],
+                    "U91":  [
+                                "213_s1_front.png",
+                                "214_s1_front.png",
+                                "215_s1_front.png",
+                                "216_s1_front.png"
+                            ],
+                    "U92":  [
+                                "218_s1_front.png",
+                                "220_s1_front.png",
+                                "221_s1_front.png",
+                                "222_s1_front.png"
+                            ],
+                    "U93":  [
+                                "223_s1_front.png",
+                                "224_s1_front.png",
+                                "225_s1_front.png",
+                                "226_s1_front.png"
+                            ],
+                    "U94":  [
+                                "227_s1_front.png",
+                                "228_s1_front.png",
+                                "229_s1_front.png",
+                                "231_s1_front.png"
+                            ],
+                    "U95":  [
+                                "232_s1_front.png",
+                                "233_s1_front.png",
+                                "234_s1_front.png",
+                                "235_s1_front.png"
+                            ],
+                    "U96":  [
+                                "237_s1_front.png",
+                                "239_s1_front.png",
+                                "240_s1_front.png",
+                                "243_s1_front.png"
+                            ],
+                    "U97":  [
+                                "244_s1_front.png",
+                                "245_s1_front.png",
+                                "246_s1_front.png",
+                                "248_s1_front.png"
+                            ],
+                    "U98":  [
+                                "249_s1_front.png",
+                                "250_s1_front.png",
+                                "251_s1_front.png",
+                                "255_s1_front.png"
+                            ],
+                    "U99":  [
+                                "256_s1_front.png",
+                                "257_s1_front.png",
+                                "259_s1_front.png",
+                                "261_s1_front.png"
+                            ],
+                    "U100":  [
+                                 "262_s1_front.png",
+                                 "263_s1_front.png",
+                                 "265_s1_front.png",
+                                 "266_s1_front.png"
+                             ],
+                    "U101":  [
+                                 "267_s1_front.png",
+                                 "268_s1_front.png",
+                                 "269_s1_front.png",
+                                 "271_s1_front.png"
+                             ],
+                    "U102":  [
+                                 "272_s1_front.png",
+                                 "273_s1_front.png",
+                                 "275_s1_front.png",
+                                 "276_s1_front.png"
+                             ],
+                    "U103":  [
+                                 "277_s1_front.png",
+                                 "278_s1_front.png",
+                                 "279_s1_front.png",
+                                 "280_s1_front.png"
+                             ],
+                    "U104":  [
+                                 "283_s1_front.png",
+                                 "284_s1_front.png",
+                                 "286_s1_front.png",
+                                 "288_s1_front.png"
+                             ],
+                    "U105":  [
+                                 "289_s1_front.png",
+                                 "290_s1_front.png",
+                                 "291_s1_front.png",
+                                 "292_s1_front.png"
+                             ],
+                    "U106":  [
+                                 "294_s1_front.png",
+                                 "296_s1_front.png",
+                                 "298_s1_front.png",
+                                 "299_s1_front.png"
+                             ],
+                    "U107":  [
+                                 "300_s1_front.png",
+                                 "301_s1_front.png",
+                                 "302_s1_front.png",
+                                 "303_s1_front.png"
+                             ],
+                    "U108":  [
+                                 "304_s1_front.png",
+                                 "305_s1_front.png",
+                                 "307_s1_front.png",
+                                 "309_s1_front.png"
+                             ],
+                    "U109":  [
+                                 "311_s1_front.png",
+                                 "312_s1_front.png",
+                                 "313_s1_front.png",
+                                 "315_s1_front.png"
+                             ],
+                    "U110":  [
+                                 "316_s1_front.png",
+                                 "318_s1_front.png",
+                                 "319_s1_front.png",
+                                 "320_s1_front.png"
+                             ],
+                    "U111":  [
+                                 "321_s1_front.png",
+                                 "322_s1_front.png",
+                                 "323_s1_front.png",
+                                 "324_s1_front.png"
+                             ],
+                    "U112":  [
+                                 "325_s1_front.png",
+                                 "327_s1_front.png",
+                                 "328_s1_front.png",
+                                 "330_s1_front.png"
+                             ],
+                    "U113":  [
+                                 "332_s1_front.png",
+                                 "333_s1_front.png",
+                                 "334_s1_front.png",
+                                 "336_s1_front.png"
+                             ],
+                    "U114":  [
+                                 "337_s1_front.png",
+                                 "338_s1_front.png",
+                                 "339_s1_front.png",
+                                 "340_s1_front.png"
+                             ],
+                    "U115":  [
+                                 "342_s1_front.png",
+                                 "344_s1_front.png",
+                                 "346_s1_front.png",
+                                 "347_s1_front.png"
+                             ],
+                    "U116":  [
+                                 "348_s1_front.png",
+                                 "349_s1_front.png",
+                                 "350_s1_front.png",
+                                 "351_s1_front.png"
+                             ],
+                    "U117":  [
+                                 "352_s1_front.png",
+                                 "353_s1_front.png",
+                                 "354_s1_front.png",
+                                 "019_s2_front.png"
+                             ],
+                    "U118":  [
+                                 "035_s2_front.png",
+                                 "039_s2_front.png",
+                                 "050_s2_front.png",
+                                 "058_s2_front.png"
+                             ],
+                    "U119":  [
+                                 "062_s2_front.png",
+                                 "074_s2_front.png",
+                                 "077_s2_front.png",
+                                 "088_s2_front.png"
+                             ],
+                    "U120":  [
+                                 "089_s2_front.png",
+                                 "091_s2_front.png",
+                                 "094_s2_front.png",
+                                 "100_s2_front.png"
+                             ],
+                    "U121":  [
+                                 "103_s2_front.png",
+                                 "106_s2_front.png",
+                                 "112_s2_front.png",
+                                 "113_s2_front.png"
+                             ],
+                    "U122":  [
+                                 "135_s2_front.png",
+                                 "154_s2_front.png",
+                                 "159_s2_front.png",
+                                 "163_s2_front.png"
+                             ],
+                    "U123":  [
+                                 "173_s2_front.png",
+                                 "177_s2_front.png",
+                                 "184_s2_front.png",
+                                 "185_s2_front.png"
+                             ],
+                    "U124":  [
+                                 "189_s2_front.png",
+                                 "194_s2_front.png",
+                                 "200_s2_front.png",
+                                 "204_s2_front.png"
+                             ],
+                    "U125":  [
+                                 "231_s2_front.png",
+                                 "232_s2_front.png",
+                                 "235_s2_front.png",
+                                 "236_s2_front.png"
+                             ],
+                    "U126":  [
+                                 "247_s2_front.png",
+                                 "252_s2_front.png",
+                                 "270_s2_front.png",
+                                 "274_s2_front.png"
+                             ],
+                    "U127":  [
+                                 "280_s2_front.png",
+                                 "287_s2_front.png",
+                                 "293_s2_front.png",
+                                 "297_s2_front.png"
+                             ],
+                    "U128":  [
+                                 "306_s2_front.png",
+                                 "309_s2_front.png",
+                                 "310_s2_front.png",
+                                 "314_s2_front.png"
+                             ],
+                    "U129":  [
+                                 "317_s2_front.png",
+                                 "324_s2_front.png",
+                                 "329_s2_front.png",
+                                 "331_s2_front.png"
+                             ],
+                    "U130":  [
+                                 "335_s2_front.png",
+                                 "341_s2_front.png",
+                                 "344_s2_front.png",
+                                 "006_s3_front.png"
+                             ],
+                    "U131":  [
+                                 "007_s3_front.png",
+                                 "009_s3_front.png",
+                                 "010_s3_front.png",
+                                 "013_s3_front.png"
+                             ],
+                    "U132":  [
+                                 "014_s3_front.png",
+                                 "016_s3_front.png",
+                                 "017_s3_front.png",
+                                 "018_s3_front.png"
+                             ],
+                    "U133":  [
+                                 "019_s3_front.png",
+                                 "020_s3_front.png",
+                                 "021_s3_front.png",
+                                 "023_s3_front.png"
+                             ],
+                    "U134":  [
+                                 "024_s3_front.png",
+                                 "025_s3_front.png",
+                                 "026_s3_front.png",
+                                 "031_s3_front.png"
+                             ],
+                    "U135":  [
+                                 "032_s3_front.png",
+                                 "035_s3_front.png",
+                                 "039_s3_front.png",
+                                 "041_s3_front.png"
+                             ],
+                    "U136":  [
+                                 "043_s3_front.png",
+                                 "052_s3_front.png",
+                                 "053_s3_front.png",
+                                 "054_s3_front.png"
+                             ],
+                    "U137":  [
+                                 "055_s3_front.png",
+                                 "056_s3_front.png",
+                                 "058_s3_front.png",
+                                 "063_s3_front.png"
+                             ],
+                    "U138":  [
+                                 "064_s3_front.png",
+                                 "065_s3_front.png",
+                                 "066_s3_front.png",
+                                 "067_s3_front.png"
+                             ],
+                    "U139":  [
+                                 "068_s3_front.png",
+                                 "069_s3_front.png",
+                                 "070_s3_front.png",
+                                 "071_s3_front.png"
+                             ],
+                    "U140":  [
+                                 "072_s3_front.png",
+                                 "073_s3_front.png",
+                                 "075_s3_front.png",
+                                 "076_s3_front.png"
+                             ],
+                    "U141":  [
+                                 "077_s3_front.png",
+                                 "078_s3_front.png",
+                                 "083_s3_front.png",
+                                 "084_s3_front.png"
+                             ],
+                    "U142":  [
+                                 "088_s3_front.png",
+                                 "089_s3_front.png",
+                                 "091_s3_front.png",
+                                 "094_s3_front.png"
+                             ],
+                    "U143":  [
+                                 "096_s3_front.png",
+                                 "103_s3_front.png",
+                                 "106_s3_front.png",
+                                 "111_s3_front.png"
+                             ],
+                    "U144":  [
+                                 "112_s3_front.png",
+                                 "113_s3_front.png",
+                                 "115_s3_front.png",
+                                 "116_s3_front.png"
+                             ],
+                    "U145":  [
+                                 "117_s3_front.png",
+                                 "118_s3_front.png",
+                                 "119_s3_front.png",
+                                 "120_s3_front.png"
+                             ],
+                    "U146":  [
+                                 "121_s3_front.png",
+                                 "129_s3_front.png",
+                                 "132_s3_front.png",
+                                 "133_s3_front.png"
+                             ],
+                    "U147":  [
+                                 "135_s3_front.png",
+                                 "138_s3_front.png",
+                                 "139_s3_front.png",
+                                 "140_s3_front.png"
+                             ],
+                    "U148":  [
+                                 "142_s3_front.png",
+                                 "143_s3_front.png",
+                                 "144_s3_front.png",
+                                 "147_s3_front.png"
+                             ],
+                    "U149":  [
+                                 "153_s3_front.png",
+                                 "154_s3_front.png",
+                                 "156_s3_front.png",
+                                 "160_s3_front.png"
+                             ],
+                    "U150":  [
+                                 "161_s3_front.png",
+                                 "163_s3_front.png",
+                                 "164_s3_front.png",
+                                 "165_s3_front.png"
+                             ],
+                    "U151":  [
+                                 "166_s3_front.png",
+                                 "167_s3_front.png",
+                                 "171_s3_front.png",
+                                 "173_s3_front.png"
+                             ],
+                    "U152":  [
+                                 "177_s3_front.png",
+                                 "179_s3_front.png",
+                                 "183_s3_front.png",
+                                 "185_s3_front.png"
+                             ],
+                    "U153":  [
+                                 "186_s3_front.png",
+                                 "187_s3_front.png",
+                                 "188_s3_front.png",
+                                 "189_s3_front.png"
+                             ],
+                    "U154":  [
+                                 "192_s3_front.png",
+                                 "193_s3_front.png",
+                                 "194_s3_front.png",
+                                 "196_s3_front.png"
+                             ],
+                    "U155":  [
+                                 "197_s3_front.png",
+                                 "202_s3_front.png",
+                                 "204_s3_front.png",
+                                 "205_s3_front.png"
+                             ],
+                    "U156":  [
+                                 "206_s3_front.png",
+                                 "207_s3_front.png",
+                                 "208_s3_front.png",
+                                 "210_s3_front.png"
+                             ],
+                    "U157":  [
+                                 "211_s3_front.png",
+                                 "212_s3_front.png",
+                                 "217_s3_front.png",
+                                 "219_s3_front.png"
+                             ],
+                    "U158":  [
+                                 "221_s3_front.png",
+                                 "222_s3_front.png",
+                                 "228_s3_front.png",
+                                 "229_s3_front.png"
+                             ],
+                    "U159":  [
+                                 "230_s3_front.png",
+                                 "233_s3_front.png",
+                                 "234_s3_front.png",
+                                 "236_s3_front.png"
+                             ],
+                    "U160":  [
+                                 "238_s3_front.png",
+                                 "241_s3_front.png",
+                                 "242_s3_front.png",
+                                 "245_s3_front.png"
+                             ],
+                    "U161":  [
+                                 "246_s3_front.png",
+                                 "247_s3_front.png",
+                                 "250_s3_front.png",
+                                 "251_s3_front.png"
+                             ],
+                    "U162":  [
+                                 "252_s3_front.png",
+                                 "253_s3_front.png",
+                                 "254_s3_front.png",
+                                 "256_s3_front.png"
+                             ],
+                    "U163":  [
+                                 "257_s3_front.png",
+                                 "258_s3_front.png",
+                                 "260_s3_front.png",
+                                 "264_s3_front.png"
+                             ],
+                    "U164":  [
+                                 "266_s3_front.png",
+                                 "269_s3_front.png",
+                                 "270_s3_front.png",
+                                 "271_s3_front.png"
+                             ],
+                    "U165":  [
+                                 "273_s3_front.png",
+                                 "274_s3_front.png",
+                                 "275_s3_front.png",
+                                 "276_s3_front.png"
+                             ],
+                    "U166":  [
+                                 "277_s3_front.png",
+                                 "278_s3_front.png",
+                                 "279_s3_front.png",
+                                 "281_s3_front.png"
+                             ],
+                    "U167":  [
+                                 "282_s3_front.png",
+                                 "285_s3_front.png",
+                                 "287_s3_front.png",
+                                 "289_s3_front.png"
+                             ],
+                    "U168":  [
+                                 "293_s3_front.png",
+                                 "295_s3_front.png",
+                                 "296_s3_front.png",
+                                 "297_s3_front.png"
+                             ],
+                    "U169":  [
+                                 "298_s3_front.png",
+                                 "299_s3_front.png",
+                                 "305_s3_front.png",
+                                 "306_s3_front.png"
+                             ],
+                    "U170":  [
+                                 "308_s3_front.png",
+                                 "310_s3_front.png",
+                                 "314_s3_front.png",
+                                 "315_s3_front.png"
+                             ],
+                    "U171":  [
+                                 "317_s3_front.png",
+                                 "318_s3_front.png",
+                                 "319_s3_front.png",
+                                 "320_s3_front.png"
+                             ],
+                    "U172":  [
+                                 "321_s3_front.png",
+                                 "322_s3_front.png",
+                                 "323_s3_front.png",
+                                 "326_s3_front.png"
+                             ],
+                    "U173":  [
+                                 "329_s3_front.png",
+                                 "331_s3_front.png",
+                                 "335_s3_front.png",
+                                 "337_s3_front.png"
+                             ],
+                    "U174":  [
+                                 "338_s3_front.png",
+                                 "340_s3_front.png",
+                                 "341_s3_front.png",
+                                 "343_s3_front.png"
+                             ],
+                    "U175":  [
+                                 "345_s3_front.png",
+                                 "347_s3_front.png",
+                                 "350_s3_front.png",
+                                 "353_s3_front.png"
+                             ],
+                    "U176":  [
+                                 "005_s4_front.png",
+                                 "006_s4_front.png",
+                                 "007_s4_front.png",
+                                 "011_s4_front.png"
+                             ],
+                    "U177":  [
+                                 "014_s4_front.png",
+                                 "017_s4_front.png",
+                                 "025_s4_front.png",
+                                 "029_s4_front.png"
+                             ],
+                    "U178":  [
+                                 "034_s4_front.png",
+                                 "040_s4_front.png",
+                                 "045_s4_front.png",
+                                 "046_s4_front.png"
+                             ],
+                    "U179":  [
+                                 "047_s4_front.png",
+                                 "049_s4_front.png",
+                                 "061_s4_front.png",
+                                 "062_s4_front.png"
+                             ],
+                    "U180":  [
+                                 "063_s4_front.png",
+                                 "074_s4_front.png",
+                                 "079_s4_front.png",
+                                 "080_s4_front.png"
+                             ],
+                    "U181":  [
+                                 "081_s4_front.png",
+                                 "085_s4_front.png",
+                                 "087_s4_front.png",
+                                 "095_s4_front.png"
+                             ],
+                    "U182":  [
+                                 "097_s4_front.png",
+                                 "098_s4_front.png",
+                                 "099_s4_front.png",
+                                 "101_s4_front.png"
+                             ],
+                    "U183":  [
+                                 "104_s4_front.png",
+                                 "105_s4_front.png",
+                                 "107_s4_front.png",
+                                 "114_s4_front.png"
+                             ],
+                    "U184":  [
+                                 "116_s4_front.png",
+                                 "118_s4_front.png",
+                                 "119_s4_front.png",
+                                 "125_s4_front.png"
+                             ],
+                    "U185":  [
+                                 "128_s4_front.png",
+                                 "130_s4_front.png",
+                                 "131_s4_front.png",
+                                 "134_s4_front.png"
+                             ],
+                    "U186":  [
+                                 "138_s4_front.png",
+                                 "146_s4_front.png",
+                                 "149_s4_front.png",
+                                 "150_s4_front.png"
+                             ],
+                    "U187":  [
+                                 "157_s4_front.png",
+                                 "159_s4_front.png",
+                                 "161_s4_front.png",
+                                 "162_s4_front.png"
+                             ],
+                    "U188":  [
+                                 "165_s4_front.png",
+                                 "167_s4_front.png",
+                                 "169_s4_front.png",
+                                 "170_s4_front.png"
+                             ],
+                    "U189":  [
+                                 "172_s4_front.png",
+                                 "175_s4_front.png",
+                                 "176_s4_front.png",
+                                 "181_s4_front.png"
+                             ],
+                    "U190":  [
+                                 "183_s4_front.png",
+                                 "186_s4_front.png",
+                                 "190_s4_front.png",
+                                 "191_s4_front.png"
+                             ],
+                    "U191":  [
+                                 "195_s4_front.png",
+                                 "198_s4_front.png",
+                                 "205_s4_front.png",
+                                 "206_s4_front.png"
+                             ],
+                    "U192":  [
+                                 "207_s4_front.png",
+                                 "209_s4_front.png",
+                                 "214_s4_front.png",
+                                 "215_s4_front.png"
+                             ],
+                    "U193":  [
+                                 "216_s4_front.png",
+                                 "223_s4_front.png",
+                                 "225_s4_front.png",
+                                 "226_s4_front.png"
+                             ],
+                    "U194":  [
+                                 "232_s4_front.png",
+                                 "235_s4_front.png",
+                                 "237_s4_front.png",
+                                 "239_s4_front.png"
+                             ],
+                    "U195":  [
+                                 "244_s4_front.png",
+                                 "249_s4_front.png",
+                                 "251_s4_front.png",
+                                 "257_s4_front.png"
+                             ],
+                    "U196":  [
+                                 "259_s4_front.png",
+                                 "262_s4_front.png",
+                                 "263_s4_front.png",
+                                 "266_s4_front.png"
+                             ],
+                    "U197":  [
+                                 "268_s4_front.png",
+                                 "272_s4_front.png",
+                                 "277_s4_front.png",
+                                 "278_s4_front.png"
+                             ],
+                    "U198":  [
+                                 "280_s4_front.png",
+                                 "283_s4_front.png",
+                                 "286_s4_front.png",
+                                 "290_s4_front.png"
+                             ],
+                    "U199":  [
+                                 "291_s4_front.png",
+                                 "294_s4_front.png",
+                                 "295_s4_front.png",
+                                 "296_s4_front.png"
+                             ],
+                    "U200":  [
+                                 "302_s4_front.png",
+                                 "303_s4_front.png",
+                                 "307_s4_front.png",
+                                 "309_s4_front.png"
+                             ],
+                    "U201":  [
+                                 "311_s4_front.png",
+                                 "312_s4_front.png",
+                                 "316_s4_front.png",
+                                 "318_s4_front.png"
+                             ],
+                    "U202":  [
+                                 "319_s4_front.png",
+                                 "324_s4_front.png",
+                                 "325_s4_front.png",
+                                 "328_s4_front.png"
+                             ],
+                    "U203":  [
+                                 "330_s4_front.png",
+                                 "332_s4_front.png",
+                                 "333_s4_front.png",
+                                 "334_s4_front.png"
+                             ],
+                    "U204":  [
+                                 "340_s4_front.png",
+                                 "342_s4_front.png",
+                                 "349_s4_front.png",
+                                 "351_s4_front.png"
+                             ],
+                    "U205":  [
+                                 "122_s5_front.png",
+                                 "131_s5_front.png",
+                                 "144_s5_front.png",
+                                 "150_s5_front.png"
+                             ],
+                    "U206":  [
+                                 "176_s5_front.png",
+                                 "234_s5_front.png",
+                                 "250_s5_front.png",
+                                 "300_s5_front.png"
+                             ],
+                    "U207":  [
+                                 "309_s5_front.png",
+                                 "339_s5_front.png"
+                             ]
+                }
+}

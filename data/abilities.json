@@ -1,0 +1,407 @@
+[
+  {
+    "ability_id": "blood_frenzy",
+    "name": "Blood Frenzy",
+    "name_th": "คลั่งกลิ่นคาวเลือด",
+    "category": "tribe",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "เพิ่มความแรงการโจมตี +25% และเพิ่มโอกาสคริติคอล +1 ขั้น เมื่อโจมตีศัตรูที่ติดสถานะ Bleed หรือมี HP ต่ำกว่า 50%",
+    "battle_effect": { "damage_mult_vs_bleed_or_low_hp": 1.25, "crit_stage_bonus": 1 }
+  },
+  {
+    "ability_id": "ancient_scales",
+    "name": "Ancient Scales",
+    "name_th": "เกล็ดบรรพกาล",
+    "category": "tribe",
+    "trigger_timing": "on_defend",
+    "effect_summary": "ลดดาเมจคริติคอลลง 35% และเมื่อมี HP เต็ม 100% ลดดาเมจที่ได้รับครั้งแรกในสนามลง 35%",
+    "battle_effect": { "crit_damage_taken_mult": 0.65, "full_hp_damage_taken_mult": 0.65 }
+  },
+  {
+    "ability_id": "gale_stride",
+    "name": "Gale Stride",
+    "name_th": "ฝีเท้าสายลม",
+    "category": "tribe",
+    "trigger_timing": "on_priority_check",
+    "effect_summary": "เพิ่ม SPE +20% ในเทิร์นแรกที่ลงสนาม และท่าธาตุ Wind ได้รับ Priority +1 เมื่อผู้ใช้มี HP เต็ม",
+    "battle_effect": { "first_turn_spe_mult": 1.2, "full_hp_wind_priority": 1 }
+  },
+  {
+    "ability_id": "chitin_piercer",
+    "name": "Chitin Piercer",
+    "name_th": "เขี้ยวทะลวงเปลือก",
+    "category": "tribe",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "การโจมตีไม่สน Stat Buff ฝั่งป้องกันของเป้าหมาย และเพิ่มโอกาสติดสถานะรองจากสกิลเป็น 2 เท่า",
+    "battle_effect": { "ignore_target_def_buffs": true, "secondary_chance_mult": 2.0 }
+  },
+  {
+    "ability_id": "tide_mender",
+    "name": "Tide Mender",
+    "name_th": "กระแสน้ำสมานแผล",
+    "category": "tribe",
+    "trigger_timing": "on_turn_end",
+    "effect_summary": "ฟื้นฟู HP 1/16 ทุกสิ้นเทิร์น (เพิ่มเป็น 1/8 เมื่อสนามเป็นฝนหรือมีเป้าหมายติด Soaked)",
+    "battle_effect": { "end_turn_heal_fraction": 0.0625, "rain_heal_fraction": 0.125 }
+  },
+  {
+    "ability_id": "soul_harvester",
+    "name": "Soul Harvester",
+    "name_th": "ผู้เก็บเกี่ยววิญญาณ",
+    "category": "tribe",
+    "trigger_timing": "on_any_faint",
+    "effect_summary": "ทุกครั้งที่มีอสูรตัวใดก็ได้ล้มลงในสนาม (1v1 หรือ 2v2) เพิ่ม ATK และ SPA +1 ขั้น พร้อมฟื้น HP 15%",
+    "battle_effect": { "on_faint_atk_stage": 1, "on_faint_spa_stage": 1, "on_faint_heal_fraction": 0.15 }
+  },
+  {
+    "ability_id": "dread_presence",
+    "name": "Dread Presence",
+    "name_th": "รังสีข่มขวัญ",
+    "category": "combat",
+    "trigger_timing": "on_switch_in",
+    "effect_summary": "เมื่อลงสนาม ลด ATK ของศัตรูทุกตัวในสนามลง -1 ขั้นทันที",
+    "battle_effect": { "on_enter_foes_atk_stage": -1 }
+  },
+  {
+    "ability_id": "abyssal_glare",
+    "name": "Abyssal Glare",
+    "name_th": "สายตาห้วงลึก",
+    "category": "combat",
+    "trigger_timing": "on_switch_in",
+    "effect_summary": "เมื่อลงสนาม ลด SPA ของศัตรูทุกตัวในสนามลง -1 ขั้นทันที (เวอร์ชันเวทของ Intimidate)",
+    "battle_effect": { "on_enter_foes_spa_stage": -1 }
+  },
+  {
+    "ability_id": "predator_precision",
+    "name": "Predator Precision",
+    "name_th": "สัญชาตญาณนักล่าแม่นยำ",
+    "category": "combat",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "เพิ่มความแรงให้สกิลที่มี Power <= 60 ขึ้นอีก 50%",
+    "battle_effect": { "low_power_threshold": 60, "low_power_mult": 1.5 }
+  },
+  {
+    "ability_id": "brutal_force",
+    "name": "Brutal Force",
+    "name_th": "พละกำลังไร้ปรานี",
+    "category": "combat",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "ตัดผลรอง (Secondary Effect) ของสกิลออกเพื่อแลกกับความแรง +30%",
+    "battle_effect": { "strip_secondary_for_mult": 1.3 }
+  },
+  {
+    "ability_id": "titan_might",
+    "name": "Titan Might",
+    "name_th": "พละกำลังยักษ์บรรพกาล",
+    "category": "combat",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "เพิ่มความแรงท่ากายภาพ (Physical) ขึ้น +35% แต่ลด Accuracy ของท่ากายภาพลง 10%",
+    "battle_effect": { "physical_power_mult": 1.35, "physical_acc_mult": 0.9 }
+  },
+  {
+    "ability_id": "primal_resonance",
+    "name": "Primal Resonance",
+    "name_th": "เสียงก้องธาตุบรรพกาล",
+    "category": "combat",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "เพิ่มโบนัส STAB จาก 1.5x เป็น 2.0x",
+    "battle_effect": { "stab_multiplier": 2.0 }
+  },
+  {
+    "ability_id": "bloodlust",
+    "name": "Bloodlust",
+    "name_th": "กระหายเลือด",
+    "category": "combat",
+    "trigger_timing": "on_ko",
+    "effect_summary": "เมื่อสังหารศัตรูได้ เพิ่มค่า ATK +1 ขั้นทันที",
+    "battle_effect": { "on_ko_atk_stage": 1 }
+  },
+  {
+    "ability_id": "arcane_surge",
+    "name": "Arcane Surge",
+    "name_th": "คลื่นเวทคลั่ง",
+    "category": "combat",
+    "trigger_timing": "on_ko",
+    "effect_summary": "เมื่อสังหารศัตรูได้ เพิ่มค่า SPA +1 ขั้นทันที",
+    "battle_effect": { "on_ko_spa_stage": 1 }
+  },
+  {
+    "ability_id": "storm_acceleration",
+    "name": "Storm Acceleration",
+    "name_th": "เร่งความเร็วพายุ",
+    "category": "combat",
+    "trigger_timing": "on_turn_end",
+    "effect_summary": "เพิ่มค่า SPE +1 ขั้นทุกสิ้นเทิร์น",
+    "battle_effect": { "end_turn_spe_stage": 1 }
+  },
+  {
+    "ability_id": "iron_resolve",
+    "name": "Iron Resolve",
+    "name_th": "จิตวิญญาณเหล็กกล้า",
+    "category": "defense",
+    "trigger_timing": "on_lethal_hit",
+    "effect_summary": "หากมี HP เต็ม 100% จะรอดชีวิตจากการโจมตีทีเดียวตายโดยเหลือ 1 HP",
+    "battle_effect": { "survive_ohko_at_full_hp": true }
+  },
+  {
+    "ability_id": "flesh_weaver",
+    "name": "Flesh Weaver",
+    "name_th": "ถักทอเนื้อหนัง",
+    "category": "defense",
+    "trigger_timing": "on_switch_out",
+    "effect_summary": "ฟื้นฟู HP 33% ของ HP สูงสุดทันทีเมื่อสลับตัวออกจากสนาม",
+    "battle_effect": { "switch_out_heal_fraction": 0.33 }
+  },
+  {
+    "ability_id": "runic_ward",
+    "name": "Runic Ward",
+    "name_th": "เกราะอักขระรูน",
+    "category": "defense",
+    "trigger_timing": "on_indirect_damage",
+    "effect_summary": "ไม่รับความเสียหายทางอ้อมทั้งหมด (Burn/Toxic/Curse/Weather/Hazard/Recoil) รับเฉพาะดาเมจจากท่าโจมตีโดยตรง",
+    "battle_effect": { "immune_indirect_damage": true }
+  },
+  {
+    "ability_id": "hollow_mind",
+    "name": "Hollow Mind",
+    "name_th": "จิตว่างเปล่า",
+    "category": "defense",
+    "trigger_timing": "on_stat_check",
+    "effect_summary": "ไม่สนใจ Stat Stage Buff ของศัตรูขณะรับดาเมจหรือขณะโจมตี",
+    "battle_effect": { "ignore_opponent_stat_stages": true }
+  },
+  {
+    "ability_id": "thorned_hide",
+    "name": "Thorned Hide",
+    "name_th": "ผิวหนามอสูร",
+    "category": "defense",
+    "trigger_timing": "on_contact_hit",
+    "effect_summary": "ศัตรูที่ใช้ท่าสัมผัสตัว (Contact) จะเสีย HP 1/8 ของ HP สูงสุด และมีโอกาส 20% ติด Bleed",
+    "battle_effect": { "contact_attacker_damage_fraction": 0.125, "contact_bleed_chance": 0.2 }
+  },
+  {
+    "ability_id": "pact_breaker",
+    "name": "Pact Breaker",
+    "name_th": "ผู้ทำลายพันธะ",
+    "category": "utility",
+    "trigger_timing": "on_attack",
+    "effect_summary": "การโจมตีทะลุผ่าน Ability ป้องกันของเป้าหมาย (เช่น Iron Resolve, Elemental Absorb, Ancient Scales)",
+    "battle_effect": { "ignore_target_abilities": true }
+  },
+  {
+    "ability_id": "rift_trickster",
+    "name": "Rift Trickster",
+    "name_th": "จอมป่วนรอยแยก",
+    "category": "utility",
+    "trigger_timing": "on_priority_check",
+    "effect_summary": "ท่าประเภท Status ทั้งหมดได้รับ Priority +1 (ไม่มีผลต่อเป้าหมายธาตุ Dark)",
+    "battle_effect": { "status_move_priority": 1, "blocked_by_element": "Dark" }
+  },
+  {
+    "ability_id": "pack_warden",
+    "name": "Pack Warden",
+    "name_th": "ผู้พิทักษ์ฝูง",
+    "category": "doubles",
+    "trigger_timing": "on_ally_defend",
+    "effect_summary": "เฉพาะ 2v2: ลดดาเมจที่คู่หูในสนามได้รับลง 25% ตลอดเวลาที่ตัวนี้ยืนอยู่",
+    "battle_effect": { "ally_damage_taken_mult": 0.75 }
+  },
+  {
+    "ability_id": "soul_link",
+    "name": "Soul Link",
+    "name_th": "วิญญาณเชื่อมโยง",
+    "category": "doubles",
+    "trigger_timing": "on_ally_attack",
+    "effect_summary": "เฉพาะ 2v2: ไม่ได้รับความเสียหายจากสกิลหมู่ (Spread Move) ที่คู่หูฝั่งเดียวกันร่าย",
+    "battle_effect": { "immune_ally_spread_moves": true }
+  },
+  {
+    "ability_id": "tactical_vanguard",
+    "name": "Tactical Vanguard",
+    "name_th": "กองหน้ายุทธวิธี",
+    "category": "doubles",
+    "trigger_timing": "on_ally_attack",
+    "effect_summary": "เฉพาะ 2v2: เพิ่มความแรงการโจมตีของคู่หูฝั่งเดียวกันขึ้น +20%",
+    "battle_effect": { "ally_damage_dealt_mult": 1.2 }
+  },
+  {
+    "ability_id": "cinder_heart",
+    "name": "Cinder Heart",
+    "name_th": "หัวใจถ่านเพลิง",
+    "category": "elemental",
+    "trigger_timing": "on_element_hit",
+    "effect_summary": "ต้านทานความเสียหายธาตุ Fire สมบูรณ์ และเพิ่มพลังท่าธาตุ Fire ของตัวเอง +50% เมื่อโดนตีด้วย Fire",
+    "battle_effect": { "immune_element": "Fire", "boost_element_on_hit": "Fire", "boost_mult": 1.5 }
+  },
+  {
+    "ability_id": "abyss_drink",
+    "name": "Abyss Drink",
+    "name_th": "ดื่มกลืนกระแสน้ำ",
+    "category": "elemental",
+    "trigger_timing": "on_element_hit",
+    "effect_summary": "ดูดซับท่าธาตุ Water เป็นการฟื้น HP 25% แทนการรับดาเมจ",
+    "battle_effect": { "absorb_element": "Water", "heal_fraction": 0.25 }
+  },
+  {
+    "ability_id": "verdant_sap",
+    "name": "Verdant Sap",
+    "name_th": "ดูดซับพงไพร",
+    "category": "elemental",
+    "trigger_timing": "on_element_hit",
+    "effect_summary": "ต้านทานท่าธาตุ Plant สมบูรณ์ และเพิ่ม ATK +1 ขั้นเมื่อโดนโจมตีด้วย Plant",
+    "battle_effect": { "immune_element": "Plant", "on_hit_atk_stage": 1 }
+  },
+  {
+    "ability_id": "sky_hover",
+    "name": "Sky Hover",
+    "name_th": "ลอยตัวเหนือปฐพี",
+    "category": "elemental",
+    "trigger_timing": "on_element_hit",
+    "effect_summary": "ต้านทานท่าธาตุ Earth และกับดักบนพื้น (Entry Hazards) สมบูรณ์",
+    "battle_effect": { "immune_element": "Earth", "immune_ground_hazards": true }
+  },
+  {
+    "ability_id": "lightning_rod_core",
+    "name": "Thunder Conduit",
+    "name_th": "สายล่อฟ้าอสูร",
+    "category": "elemental",
+    "trigger_timing": "on_element_hit",
+    "effect_summary": "ดึงท่าธาตุ Lightning เป้าหมายเดี่ยวทั้งหมดในสนาม (รวม 2v2) มาที่ตัวเองโดยไม่รับดาเมจ และเพิ่ม SPA +1 ขั้น",
+    "battle_effect": { "redirect_element": "Lightning", "immune_element": "Lightning", "on_hit_spa_stage": 1 }
+  },
+  {
+    "ability_id": "venom_metabolize",
+    "name": "Venom Metabolize",
+    "name_th": "หลอมพิษเป็นพลัง",
+    "category": "elemental",
+    "trigger_timing": "on_turn_end",
+    "effect_summary": "หากติดสถานะ Toxic จะฟื้นฟู HP 1/8 ทุกสิ้นเทิร์นแทนการเสียเลือด",
+    "battle_effect": { "toxic_heals_fraction": 0.125 }
+  },
+  {
+    "ability_id": "frost_armor",
+    "name": "Frost Armor",
+    "name_th": "เกราะน้ำแข็งนิรันดร์",
+    "category": "elemental",
+    "trigger_timing": "on_defend",
+    "effect_summary": "รับดาเมจจากธาตุ Fire และ Ice ลดลง 50% และต้านทาน Frostbite",
+    "battle_effect": { "resist_elements": ["Fire", "Ice"], "resist_mult": 0.5, "immune_status": ["Frostbite"] }
+  },
+  {
+    "ability_id": "radiant_halo",
+    "name": "Radiant Halo",
+    "name_th": "รัศมีศักดิ์สิทธิ์",
+    "category": "elemental",
+    "trigger_timing": "on_status_check",
+    "effect_summary": "ป้องกันการถูกลด Stat และป้องกันสถานะ Curse / Blind สำหรับตัวเองและคู่หูใน 2v2",
+    "battle_effect": { "prevent_stat_drops": true, "immune_status": ["Curse", "Blind"] }
+  },
+  {
+    "ability_id": "umbral_veil",
+    "name": "Umbral Veil",
+    "name_th": "ม่านเงาอสูร",
+    "category": "elemental",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "เพิ่มความแรงท่าธาตุ Dark +25% และศัตรูที่ติด Curse หรือ Blind จะไม่สามารถติดคริติคอลใส่ตัวนี้ได้",
+    "battle_effect": { "boost_element": "Dark", "boost_mult": 1.25 }
+  },
+  {
+    "ability_id": "scorch_caller",
+    "name": "Scorch Caller",
+    "name_th": "ผู้เรียกเปลวสุริยะ",
+    "category": "weather",
+    "trigger_timing": "on_switch_in",
+    "effect_summary": "เรียกสภาพอากาศ Scorch (แดดแผดเผา) 5 เทิร์นเมื่อลงสนาม: Fire แรงขึ้น 1.5x, Water เบาลง 0.5x",
+    "battle_effect": { "set_weather": "Scorch", "duration": 5 }
+  },
+  {
+    "ability_id": "deluge_caller",
+    "name": "Deluge Caller",
+    "name_th": "ผู้เรียกห่าฝนคลั่ง",
+    "category": "weather",
+    "trigger_timing": "on_switch_in",
+    "effect_summary": "เรียกสภาพอากาศ Deluge (พายุฝน) 5 เทิร์นเมื่อลงสนาม: Water แรงขึ้น 1.5x, Fire เบาลง 0.5x, Lightning แม่น 100%",
+    "battle_effect": { "set_weather": "Deluge", "duration": 5 }
+  },
+  {
+    "ability_id": "ashstorm_caller",
+    "name": "Ashstorm Caller",
+    "name_th": "ผู้เรียกพายุเถ้าศิลา",
+    "category": "weather",
+    "trigger_timing": "on_switch_in",
+    "effect_summary": "เรียกสภาพอากาศ Ashstorm 5 เทิร์น: เพิ่ม SPD ของธาตุ Earth 1.5x และสร้างความเสียหาย 1/16 ต่อเทิร์นแก่ธาตุอื่น",
+    "battle_effect": { "set_weather": "Ashstorm", "duration": 5 }
+  },
+  {
+    "ability_id": "blizzard_caller",
+    "name": "Blizzard Caller",
+    "name_th": "ผู้เรียกพายุหิมะ",
+    "category": "weather",
+    "trigger_timing": "on_switch_in",
+    "effect_summary": "เรียกสภาพอากาศ Blizzard 5 เทิร์น: เพิ่ม DEF ของธาตุ Ice 1.5x และท่าพายุหิมะแม่น 100%",
+    "battle_effect": { "set_weather": "Blizzard", "duration": 5 }
+  },
+  {
+    "ability_id": "swift_current",
+    "name": "Swift Current",
+    "name_th": "แหวกสายน้ำเชี่ยว",
+    "category": "weather",
+    "trigger_timing": "on_speed_calc",
+    "effect_summary": "เพิ่มความเร็ว SPE เป็น 2 เท่าขณะอยู่ในสภาพอากาศ Deluge",
+    "battle_effect": { "weather_required": "Deluge", "spe_mult": 2.0 }
+  },
+  {
+    "ability_id": "solar_bloom",
+    "name": "Solar Bloom",
+    "name_th": "เบ่งบานรับตะวัน",
+    "category": "weather",
+    "trigger_timing": "on_speed_calc",
+    "effect_summary": "เพิ่มความเร็ว SPE เป็น 2 เท่าขณะอยู่ในสภาพอากาศ Scorch",
+    "battle_effect": { "weather_required": "Scorch", "spe_mult": 2.0 }
+  },
+  {
+    "ability_id": "bane_hunter",
+    "name": "Bane Hunter",
+    "name_th": "นักล่าข้ามเผ่า",
+    "category": "tribe_bane",
+    "trigger_timing": "on_damage_calc",
+    "effect_summary": "เพิ่มความแรงของสกิลประเภท Tribe Bane และผลของ Tribe Bane Charm ขึ้นอีก +20%",
+    "battle_effect": { "tribe_bane_bonus_mult": 1.2 }
+  },
+  {
+    "ability_id": "pillar_bastion",
+    "name": "Pillar Bastion",
+    "name_th": "ปราการแห่งเสาหลัก",
+    "category": "legendary",
+    "trigger_timing": "on_defend",
+    "effect_summary": "เฉพาะ 4 ผู้พิทักษ์เสาหลัก (#355–#358): ลดดาเมจจากการโจมตีแพ้ทาง (Super Effective) ลง 25% และต้านทานการถูกบังคับสลับตัว",
+    "battle_effect": { "super_effective_taken_mult": 0.75, "immune_force_switch": true }
+  },
+  {
+    "ability_id": "domain_sovereign",
+    "name": "Domain Sovereign",
+    "name_th": "ราชันย์แห่งพิภพ",
+    "category": "legendary",
+    "trigger_timing": "on_domain_active",
+    "effect_summary": "เฉพาะร่างขั้น 5 Mythic Ascension และ #359–#361: ยืดอายุ Domain เป็น 7 เทิร์น และเพิ่มทุกสกิล STAB +20% ขณะ Domain ทำงาน",
+    "battle_effect": { "domain_duration_bonus": 2, "domain_stab_mult": 1.2 }
+  },
+  {
+    "ability_id": "primordial_cataclysm",
+    "name": "Primordial Cataclysm",
+    "name_th": "มหาภัยพิบัติบรรพกาล",
+    "category": "legendary",
+    "trigger_timing": "on_switch_in",
+    "effect_summary": "เฉพาะ 3 มหาอสูรบรรพกาล (#362–#364): กดดันสนามรบ ลดทั้ง DEF และ SPD ของศัตรู -1 ขั้นเมื่อลงสนาม และต้านทานสถานะผิดปกติหลักทั้งหมด",
+    "battle_effect": { "on_enter_foes_def_stage": -1, "on_enter_foes_spd_stage": -1, "immune_primary_status": true }
+  },
+  {
+    "ability_id": "aethel_omniscience",
+    "name": "Aethel Omniscience",
+    "name_th": "สัพพัญญูแห่งเอเธล",
+    "category": "legendary",
+    "trigger_timing": "on_attack",
+    "effect_summary": "เฉพาะ #365 Aethel-Owl: ท่าโจมตีทุกท่ามีความแม่นยำ 100%, แปลงความแรงตามธาตุที่ได้เปรียบที่สุดใน 2 ธาตุของตัวเอง และลดดาเมจที่รับจากทุกธาตุที่ไม่แพ้ทางลง 20%",
+    "battle_effect": { "perfect_accuracy": true, "non_se_damage_taken_mult": 0.8 }
+  }
+]

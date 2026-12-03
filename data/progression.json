@@ -1,0 +1,47 @@
+{
+  "natures": [
+    {"nature_id":"balanced","name":"Balanced","name_th":"สมดุล","boost_stat":null,"nerf_stat":null,"flavor_note":"นิสัยสงบสมดุล ไม่เพิ่มหรือลดค่าสถานะใด"},
+    {"nature_id":"feral","name":"Feral","name_th":"ดุดัน","boost_stat":"atk","nerf_stat":"spa","flavor_note":"เน้นกำลังกายภาพล้วนๆ"},
+    {"nature_id":"savage","name":"Savage","name_th":"คลุ้มคลั่ง","boost_stat":"atk","nerf_stat":"def","flavor_note":"โจมตีหนักแต่ไม่ระวังตัว"},
+    {"nature_id":"reckless","name":"Reckless","name_th":"ห้าวหาญ","boost_stat":"atk","nerf_stat":"spe","flavor_note":"เชื่องช้าแต่ตีหนักมาก เหมาะกับทีม Trick Room"},
+    {"nature_id":"ruthless","name":"Ruthless","name_th":"ไร้ปรานี","boost_stat":"atk","nerf_stat":"spd","flavor_note":"บุกกายภาพเต็มกำลังโดยไม่สนเวท"},
+
+    {"nature_id":"stalwart","name":"Stalwart","name_th":"มั่นคง","boost_stat":"def","nerf_stat":"atk","flavor_note":"แนวรับกายภาพสำหรับสายเวท/ซัพพอร์ต"},
+    {"nature_id":"stoic","name":"Stoic","name_th":"นิ่งสงบ","boost_stat":null,"nerf_stat":null,"flavor_note":"นิสัยเยือกเย็นสมดุล"},
+    {"nature_id":"resolute","name":"Resolute","name_th":"แข็งแกร่ง","boost_stat":"def","nerf_stat":"spa","flavor_note":"แทงก์กายภาพสายตีประชิด"},
+    {"nature_id":"unyielding","name":"Unyielding","name_th":"ไม่หวั่นไหว","boost_stat":"def","nerf_stat":"spe","flavor_note":"ช้าแต่เกราะหนาดั่งศิลา"},
+    {"nature_id":"stubborn","name":"Stubborn","name_th":"ดื้อรั้น","boost_stat":"def","nerf_stat":"spd","flavor_note":"รับกายภาพได้ดีมากแต่เปราะเวท"},
+
+    {"nature_id":"arcane","name":"Arcane","name_th":"เชี่ยวชาญเวท","boost_stat":"spa","nerf_stat":"atk","flavor_note":"จอมเวทเต็มตัว ยิงธาตุรุนแรง"},
+    {"nature_id":"mystic","name":"Mystic","name_th":"ลึกลับ","boost_stat":"spa","nerf_stat":"def","flavor_note":"พลังเวทสูงแต่ร่างกายเปราะ"},
+    {"nature_id":"solemn","name":"Solemn","name_th":"เคร่งขรึม","boost_stat":"spa","nerf_stat":"spe","flavor_note":"สายเวทช้าพลังทำลายสูง เหมาะกับ Rift Distortion"},
+    {"nature_id":"zealous","name":"Zealous","name_th":"คลั่งไคล้","boost_stat":"spa","nerf_stat":"spd","flavor_note":"เร่งพลังเวทโดยไม่สนการป้องกันเวท"},
+    {"nature_id":"focused","name":"Focused","name_th":"ตั้งมั่น","boost_stat":null,"nerf_stat":null,"flavor_note":"สมาธิแน่วแน่สมดุล"},
+
+    {"nature_id":"serene","name":"Serene","name_th":"เยือกเย็น","boost_stat":"spd","nerf_stat":"atk","flavor_note":"กำแพงกันเวทสำหรับสายซัพพอร์ต"},
+    {"nature_id":"pious","name":"Pious","name_th":"ศรัทธา","boost_stat":"spd","nerf_stat":"def","flavor_note":"ต้านทานเวทมนตร์และคำสาปสูง"},
+    {"nature_id":"vigilant","name":"Vigilant","name_th":"ระแวดระวัง","boost_stat":"spd","nerf_stat":"spa","flavor_note":"แทงก์กันเวทสายตีประชิด"},
+    {"nature_id":"brooding","name":"Brooding","name_th":"ครุ่นคิด","boost_stat":"spd","nerf_stat":"spe","flavor_note":"ช้าแต่ต้านทานเวทได้มหาศาล"},
+    {"nature_id":"composed","name":"Composed","name_th":"สุขุม","boost_stat":null,"nerf_stat":null,"flavor_note":"อารมณ์นิ่งสมดุล"},
+
+    {"nature_id":"cunning","name":"Cunning","name_th":"เจ้าเล่ห์","boost_stat":"spe","nerf_stat":"atk","flavor_note":"เร็วจัดสำหรับสายเวท/ซัพพอร์ต"},
+    {"nature_id":"swift","name":"Swift","name_th":"ปราดเปรียว","boost_stat":"spe","nerf_stat":"spa","flavor_note":"เร็วจัดสำหรับนักล่ากายภาพ"},
+    {"nature_id":"agile","name":"Agile","name_th":"ว่องไว","boost_stat":"spe","nerf_stat":"def","flavor_note":"ตัวตีผสมที่ต้องการสปีดสูงสุด"},
+    {"nature_id":"restless","name":"Restless","name_th":"ไม่หยุดนิ่ง","boost_stat":"spe","nerf_stat":"spd","flavor_note":"เร่งสปีดสุดขีดแลกกันเวท"},
+    {"nature_id":"earnest","name":"Earnest","name_th":"จริงจัง","boost_stat":null,"nerf_stat":null,"flavor_note":"ซื่อตรงสมดุล"}
+  ],
+  "exp_groups": {
+    "Fast":   { "formula": "floor(0.8 * level^3)",  "lv100_total": 800000,  "description": "โตไวที่สุด — มักเป็นเผ่า Insectoid และอสูรช่วงต้นเกม" },
+    "Medium": { "formula": "floor(1.0 * level^3)",  "lv100_total": 1000000, "description": "โตระดับมาตรฐาน — อสูรทั่วไปและสาย 3 ขั้นส่วนใหญ่" },
+    "Slow":   { "formula": "floor(1.25 * level^3)", "lv100_total": 1250000, "description": "โตช้าแต่พลังเลทเกมสูง — เผ่า Wyrm, Cursed และสาย 4 ขั้น" },
+    "Mythic": { "formula": "floor(1.35 * level^3)", "lv100_total": 1350000, "description": "สายเลือดบรรพกาล — อสูรขั้น 5 (Mythic Ascension) และตำนาน #355–#365" }
+  },
+  "capture_and_trust": {
+    "catch_formula": "a = ((3*maxHP - 2*curHP) / (3*maxHP)) * base_catch_rate * ring_mult * status_bonus; shake_prob = min(1, a / 255)",
+    "trust_range": [0, 255],
+    "resonance_pact_bonus": 40,
+    "dominion_pact_penalty": -30,
+    "trust_evolution_threshold": 160,
+    "mythic_ascension_trust_threshold": 200
+  }
+}

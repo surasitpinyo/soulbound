@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "project": "SOULBOUND: พันธสัญญาอสูรบรรพกาล",
+  "gold_economy": {
+    "starting_gold": 600,
+    "wild_ko_formula": "max(8, floor(foeLevel * (1.8 + foeStage * 0.6)))",
+    "trainer_first_clear_mult": 0.70,
+    "trainer_rematch_mult": 0.35,
+    "sell_price_ratio": 0.40,
+    "defeat_blackout_penalty_ratio": 0.10,
+    "defeat_penalty_cap_formula": "250 * highestPartyLevel",
+    "design_goal": "Every potion, Soul Seal, Tribe Bane Charm, and Evolution Stone feels meaningful; prevents Act 1 gold inflation and infinite rematch exploits."
+  },
+  "leveling_and_exp": {
+    "formula": "max(1, floor(((baseExp * foeLv) / 12) * trainerMult * shareMult * ((2 * foeLv + 10) / (foeLv + myLv + 10))^2.5 * actSoftCapMult))",
+    "base_divisor": 12,
+    "trainer_mult": 1.35,
+    "exp_share_bench_mult": 0.35,
+    "act_soft_level_caps": { "1": 18, "2": 38, "3": 58, "4": 74, "5": 100 },
+    "target_wild_battles_per_level": {
+      "early_lv5_to_10": "3–6 battles",
+      "mid_lv20_to_35": "7–9 battles",
+      "late_lv45_to_70": "10–13 battles"
+    }
+  },
+  "battle_dialog_pacing": {
+    "controller_module": "src/render/battleTurnDirector.js",
+    "default_preset": "normal",
+    "presets": {
+      "relaxed": { "scale": 1.25, "char_ms": 24 },
+      "normal":  { "scale": 1.00, "char_ms": 18 },
+      "brisk":   { "scale": 0.72, "char_ms": 12 }
+    },
+    "delays_ms": {
+      "between_actions": 450,
+      "move_announce": 560,
+      "vfx_impact": 520,
+      "hp_drain": 440,
+      "effectiveness_callout": 720,
+      "status_applied": 660,
+      "faint_beat": 880,
+      "exp_gain": 700,
+      "level_up_fanfare": 1150,
+      "capture_shake_each": 680,
+      "battle_end": 950
+    },
+    "interaction": "Typewriter + readable hold delay; click/Space gently nudges current line without ever skipping an entire turn instantaneously."
+  },
+  "wild_encounter_rarity": {
+    "rebalance_script": "scripts/rebalance_wild_encounters.ps1",
+    "power_score_formula": "curStageBST * 0.60 + finalStageBST * 0.40 + expGroupOffset(Mythic:+65, Slow:+28, Fast:-18) + specialOffset(Starter/Legend:+80)",
+    "weight_formula": "max(0.10, exp(-0.0155 * (powerScore - minPowerScoreInPool)))",
+    "step_grace_cooldown": 3,
+    "effective_step_rates": {
+      "tall_grass": 0.13,
+      "dark_forest": 0.144,
+      "cave_floor": 0.10,
+      "water_surf": 0.108,
+      "rift_anomaly": 0.158
+    },
+    "design_goal": "High-BST and Mythic/Slow-growth monsters are genuinely rarer (3x-8x rarer than low-BST commons), while every species stays realistically huntable and step frequency feels comfortable without encounter spam."
+  }
+}

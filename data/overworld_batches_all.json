@@ -1,0 +1,150 @@
+{
+  "version": "1.0.0",
+  "description": "2x2 sheet slice mapping for Overworld Components Pack E01-E22 (88 assets: 8 buildings, 34 props, 2 chests, 15 tiles, 4 hero dirs, 25 human NPCs).",
+  "batches": {
+    "E01": [
+      { "folder": "buildings", "file": "shop_maren_herbal.png", "transparent": true },
+      { "folder": "buildings", "file": "shop_guild_supply.png", "transparent": true },
+      { "folder": "buildings", "file": "shop_torv_forge.png", "transparent": true },
+      { "folder": "buildings", "file": "shop_imperial_armory.png", "transparent": true }
+    ],
+    "E02": [
+      { "folder": "buildings", "file": "shop_solar_reliquary.png", "transparent": true },
+      { "folder": "buildings", "file": "shop_covenant_shrine.png", "transparent": true },
+      { "folder": "buildings", "file": "shop_garrick_blackmarket.png", "transparent": true },
+      { "folder": "buildings", "file": "shop_western_endgame.png", "transparent": true }
+    ],
+    "E03": [
+      { "folder": "props", "file": "prop_pine_giant.png", "transparent": true },
+      { "folder": "props", "file": "prop_ancient_oak.png", "transparent": true },
+      { "folder": "props", "file": "prop_dead_willow.png", "transparent": true },
+      { "folder": "props", "file": "prop_frost_pine.png", "transparent": true }
+    ],
+    "E04": [
+      { "folder": "props", "file": "prop_fountain.png", "transparent": true },
+      { "folder": "props", "file": "prop_stone_well.png", "transparent": true },
+      { "folder": "props", "file": "prop_bounty_board.png", "transparent": true },
+      { "folder": "props", "file": "prop_market_stall.png", "transparent": true }
+    ],
+    "E05": [
+      { "folder": "props", "file": "prop_wooden_bench.png", "transparent": true },
+      { "folder": "props", "file": "prop_crate_stack.png", "transparent": true },
+      { "folder": "props", "file": "prop_supply_cart.png", "transparent": true },
+      { "folder": "props", "file": "prop_flower_box.png", "transparent": true }
+    ],
+    "E06": [
+      { "folder": "props", "file": "prop_street_lantern.png", "transparent": true },
+      { "folder": "props", "file": "prop_torch_brazier.png", "transparent": true },
+      { "folder": "props", "file": "prop_campfire.png", "transparent": true },
+      { "folder": "props", "file": "prop_wooden_sign.png", "transparent": true }
+    ],
+    "E07": [
+      { "folder": "props", "file": "prop_tree_stump.png", "transparent": true },
+      { "folder": "props", "file": "prop_fallen_log.png", "transparent": true },
+      { "folder": "props", "file": "prop_wild_ferns.png", "transparent": true },
+      { "folder": "props", "file": "prop_reed_cluster.png", "transparent": true }
+    ],
+    "E08": [
+      { "folder": "props", "file": "prop_mossy_boulder.png", "transparent": true },
+      { "folder": "props", "file": "prop_pebble_patch.png", "transparent": true },
+      { "folder": "props", "file": "prop_glowing_mushroom.png", "transparent": true },
+      { "folder": "props", "file": "prop_thorn_briar.png", "transparent": true }
+    ],
+    "E09": [
+      { "folder": "props", "file": "prop_broken_statue.png", "transparent": true },
+      { "folder": "props", "file": "prop_runic_pillar.png", "transparent": true },
+      { "folder": "props", "file": "prop_obsidian_monolith.png", "transparent": true },
+      { "folder": "props", "file": "prop_ritual_altar.png", "transparent": true }
+    ],
+    "E10": [
+      { "folder": "props", "file": "prop_crystal_cluster.png", "transparent": true },
+      { "folder": "props", "file": "prop_ice_crystal.png", "transparent": true },
+      { "folder": "props", "file": "prop_desert_ribs.png", "transparent": true },
+      { "folder": "props", "file": "prop_cursed_iron_pin.png", "transparent": true }
+    ],
+    "E11": [
+      { "folder": "props", "file": "prop_dock_boat.png", "transparent": true },
+      { "folder": "props", "file": "prop_banner_post.png", "transparent": true },
+      { "folder": "props", "file": "chest_closed.png", "transparent": true },
+      { "folder": "props", "file": "chest_opened.png", "transparent": true }
+    ],
+    "E12": [
+      { "folder": "tiles", "file": "tile_pine_tree.png", "transparent": true },
+      { "folder": "tiles", "file": "tile_dead_cursed_tree.png", "transparent": true },
+      { "folder": "tiles", "file": "tile_ice_pillar.png", "transparent": true },
+      { "folder": "tiles", "file": "tile_obsidian_spire.png", "transparent": true }
+    ],
+    "E13": [
+      { "folder": "tiles", "file": "tile_tall_grass.png", "transparent": true },
+      { "folder": "tiles", "file": "tile_dark_forest_brush.png", "transparent": true },
+      { "folder": "tiles", "file": "tile_flower_patch.png", "transparent": true },
+      { "folder": "tiles", "file": "tile_iron_fence.png", "transparent": true }
+    ],
+    "E14": [
+      { "folder": "tiles", "file": "tile_grass_base.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_cobble_plaza.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_dirt_path.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_wood_bridge_pier.png", "transparent": false, "cropContent": true }
+    ],
+    "E15": [
+      { "folder": "npcs", "file": "hero_down.png", "transparent": true },
+      { "folder": "npcs", "file": "hero_up.png", "transparent": true },
+      { "folder": "npcs", "file": "hero_left.png", "transparent": true },
+      { "folder": "npcs", "file": "hero_right.png", "transparent": true }
+    ],
+    "E16": [
+      { "folder": "npcs", "file": "npc_maren.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_clara.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_torv.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_liliana.png", "transparent": true }
+    ],
+    "E17": [
+      { "folder": "npcs", "file": "npc_varran.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_kairen.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_malkor.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_garrick.png", "transparent": true }
+    ],
+    "E18": [
+      { "folder": "npcs", "file": "npc_warden_garen.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_champ_valen.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_champ_aurelia.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_champ_sylva.png", "transparent": true }
+    ],
+    "E19": [
+      { "folder": "npcs", "file": "npc_e4_vex.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_e4_draven.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_e4_umbra.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_e4_torin.png", "transparent": true }
+    ],
+    "E20": [
+      { "folder": "npcs", "file": "npc_elite_magnus.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_elite_vespera.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_elite_arthur.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_bandit_poacher.png", "transparent": true }
+    ],
+    "E21": [
+      { "folder": "npcs", "file": "npc_rookie_mercenary.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_imperial_beast_tamer.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_solar_patrol_knight.png", "transparent": true },
+      { "folder": "npcs", "file": "npc_wild_covenant_druid.png", "transparent": true }
+    ],
+    "E22": [
+      { "folder": "npcs", "file": "npc_unbound_zealot.png", "transparent": true },
+      { "folder": "tiles", "file": "tile_snow_ground.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_obsidian_sand.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_ancient_ruins_floor.png", "transparent": false, "cropContent": true }
+    ],
+    "E23": [
+      { "folder": "tiles", "file": "tile_deep_water.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_shallow_water.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_cliff_rock_wall.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_swamp_mud.png", "transparent": false, "cropContent": true }
+    ],
+    "E24": [
+      { "folder": "tiles", "file": "tile_sky_overlook.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_rift_crystal_floor.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_ledge_down.png", "transparent": false, "cropContent": true },
+      { "folder": "tiles", "file": "tile_warp_sigil.png", "transparent": false, "cropContent": true }
+    ]
+  }
+}

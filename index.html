@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050812" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon-512.png" type="image/png" />
+  <title>SOULBOUND: พันธสัญญาอสูรบรรพกาล — 16-Bit Dark-Fantasy Monster RPG</title>
+  <link rel="stylesheet" href="src/styles/game.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="game-frame">
+      <div id="toast" class="toast"></div>
+
+      <!-- ================= 1. TITLE SCREEN ================= -->
+      <section id="titleScreen" class="screen active">
+        <div class="title-stars"></div>
+        <h1 class="title-logo">SOULBOUND</h1>
+        <div class="title-sub">พันธสัญญาอสูรบรรพกาล</div>
+
+        <div class="title-showcase">
+          <canvas id="titleMon1" width="128" height="128"></canvas>
+          <canvas id="titleMon2" width="128" height="128"></canvas>
+          <canvas id="titleMon3" width="128" height="128"></canvas>
+        </div>
+
+        <div id="titleSavePreview" class="title-save-preview"></div>
+
+        <div class="title-menu">
+          <button id="btnContinue" class="title-btn" disabled>
+            <span>▶ เล่นต่อ (CONTINUE)</span>
+            <span id="continueTag" style="font-size:11px;opacity:0.85;">ไม่มีเซฟ</span>
+          </button>
+          <button id="btnNewGame" class="title-btn">
+            <span>✨ เริ่มเกมใหม่ (NEW GAME)</span>
+            <span style="font-size:11px;opacity:0.8;">Act 1</span>
+          </button>
+          <button id="btnLoadSlot" class="title-btn">
+            <span>📂 เลือกช่องเซฟ (LOAD SLOT)</span>
+            <span style="font-size:11px;opacity:0.8;">3 ช่อง</span>
+          </button>
+          <button id="btnPatchUpdate" class="title-btn" style="border-color:#38bdf8;">
+            <span>🔄 อัพเดทแพทช์ (PATCH)</span>
+            <span id="patchBtnTag" style="font-size:11px;opacity:0.9;">v1.9.0</span>
+          </button>
+        </div>
+
+        <div id="titleStatus" class="title-footer">กำลังโหลดข้อมูลโลก Valdoria…</div>
+      </section>
+
+      <!-- ================= 2. OVERWORLD SCREEN ================= -->
+      <section id="overworldScreen" class="screen">
+        <canvas id="owCanvas" width="1040" height="650"></canvas>
+
+        <div class="ow-hud">
+          <div class="ow-hud-top">
+            <div class="ow-pill">
+              <span id="hudZoneBtn" title="คลิกเพื่อเปิดแผนที่โลก (Tab)">📍 <b id="hudZone">เมืองชายแดนป่าสนหมอก</b></span>
+              <span id="hudClock">☀️ 09:00</span>
+              <span>💰 <b id="hudGold">600</b> G</span>
+              <span>📖 <b id="hudDex">0</b>/409</span>
+              <span id="hudGroundBadge" class="hud-ground-badge" title="พื้นที่ที่ยืนอยู่ตอนนี้ (คลิกดูอสูรในแผนที่)">🛡️ ทางเดิน</span>
+              <span id="hudChainBadge" class="hud-chain-badge" style="display:none;" title="Hunt Chain ล่าอสูรต่อเนื่องในโซนนี้ (คลิกดูโบนัส)">🔥 ×<b id="hudChainCount">0</b></span>
+              <span id="hudRiftBadge" class="hud-rift-badge" style="display:none;" title="รอยแยกสุ่มบนแผนที่โลก (คลิกดูรายละเอียด)">🌀 รอยแยก</span>
+              <span id="hudRepelBadge" class="hud-repel-badge" style="display:none;" title="เครื่องหอมกันอสูรอ่อนแอกำลังทำงาน">🛡️ <b id="hudRepelSteps">0</b></span>
+            </div>
+            <div class="ow-actions">
+              <button id="btnQuickHealOw" class="hud-btn" style="background:#14532d;border-color:#4ade80;" title="ฮีลทั้งทีมอัตโนมัติด้วยยาในกระเป๋า">❤️‍🩹 <span class="hud-lbl">ฮีลด่วน</span></button>
+              <button id="btnOpenPvp" class="hud-btn" style="background:#581c87;border-color:#c084fc;" title="ลานประลอง PvP และแลกเปลี่ยนมอนสเตอร์กับเพื่อน">⚔️ <span class="hud-lbl">PvP / แลก</span></button>
+              <button id="btnToggleMinimap" class="hud-btn mobile-only-btn" title="ซ่อน/แสดงแผนที่ย่อ">🧭</button>
+              <button id="btnOpenWorldMap" class="hud-btn">🗺️ <span class="hud-lbl">แผนที่โลก (Tab)</span></button>
+              <button id="btnOpenMenu" class="hud-btn">☰ <span class="hud-lbl">เมนู (M)</span></button>
+              <button id="btnTowerGuide" class="hud-btn" hidden title="นำทางไปหอคอยพันธสัญญา">🏰 <span class="hud-lbl">หอคอย</span></button>
+              <button id="btnReturnTown" class="hud-btn" hidden title="วาร์ปกลับเมืองชายแดนป่าสนหมอกทันที">🏠 <span class="hud-lbl">กลับเมือง</span></button>
+              <button id="btnLeaveTower" class="hud-btn" hidden title="บันทึกและออกจากหอคอยไปเมืองชายแดน">🚪 <span class="hud-lbl">ออกหอคอย</span></button>
+              <button id="btnQuickSave" class="hud-btn">💾 <span class="hud-lbl">เซฟด่วน</span></button>
+              <button id="btnToggleMute" class="hud-btn">🔊 <span class="hud-lbl">เสียง</span></button>
+            </div>
+          </div>
+
+          <div class="ow-hud-secondary">
+            <div id="owQuestGuide" class="ow-quest-guide">
+              <div class="ow-quest-copy">
+                <div id="owQuestGuideTitle">🧭 นำทางภารกิจ</div>
+                <div id="owQuestGuideStep"></div>
+              </div>
+              <div class="ow-quest-actions">
+                <button id="btnGuideMap" class="mini-tab" title="ดูเส้นทางบนแผนที่โลก">🗺️ เส้นทาง</button>
+                <button id="btnGuideStop" class="mini-tab" title="ปิดการนำทาง">✕</button>
+              </div>
+            </div>
+
+            <div id="owMinimapBox" class="ow-minimap">
+              <div class="ow-minimap-hdr">
+                <div style="display:flex;gap:3px;">
+                  <button id="btnMiniLocal" class="mini-tab active" title="แผนที่โซนปัจจุบัน">📍 แมพนี้</button>
+                  <button id="btnMiniWorld" class="mini-tab" title="ภาพรวมแผนที่โลกทั้ง 30 โซน">🗺️ โลก</button>
+                </div>
+                <button id="btnMiniExpand" class="mini-tab" title="ขยายแผนที่โลกเต็มจอ (Tab)">⤢ ขยาย</button>
+              </div>
+              <canvas id="owMinimapCanvas" width="194" height="122" title="คลิกเพื่อเปิดแผนที่โลก (Tab)"></canvas>
+              <div id="owMinimapFoot" class="ow-minimap-foot">🟡 คุณ · 🟨 วาร์ป · 🟧 หีบ</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="owPartyStrip" class="ow-party-strip"></div>
+
+        <div id="owDpad" class="ow-dpad" aria-label="On-screen movement pad">
+          <div></div><button data-pad="up" aria-label="Up">▲</button><div></div>
+          <button data-pad="left" aria-label="Left">◀</button>
+          <button id="btnPadInteract" title="โต้ตอบ">💬</button>
+          <button data-pad="right" aria-label="Right">▶</button>
+          <div></div><button data-pad="down" aria-label="Down">▼</button><div></div>
+        </div>
+
+        <div class="ow-action-pad" aria-label="Mobile action buttons">
+          <button id="btnMobileRun" class="mob-btn-b" title="สลับโหมดวิ่ง">⚡ วิ่ง</button>
+          <button id="btnMobileA" class="mob-btn-a" title="โต้ตอบ / ตกปลา / สำรวจ">A<span>โต้ตอบ</span></button>
+        </div>
+
+        <div id="owDialog" class="ow-dialog">
+          <div id="owDialogSpk" class="ow-dialog-spk"></div>
+          <div id="owDialogTxt" class="ow-dialog-txt"></div>
+          <div id="owDialogChoices" class="ow-dialog-choices"></div>
+        </div>
+      </section>
+
+      <!-- ================= 3. TURN-BASED BATTLE SCREEN ================= -->
+      <section id="battleScreen" class="screen">
+        <div class="battle-stage">
+          <canvas id="battleCanvas" width="1040" height="464"></canvas>
+          <div class="battle-top-controls">
+            <button id="btnLeaveTowerBattle" class="battle-speed-btn" hidden title="ยุติศึกและกลับเมืองโดยเก็บชั้นที่ชนะแล้ว">🚪 ออกหอคอย</button>
+            <button id="btnBattleTypeChart" class="battle-speed-btn" title="ดูตารางแพ้-ชนะ 10 ธาตุ">📊 ธาตุ</button>
+            <button id="btnBattleSpeed" class="battle-speed-btn" title="สลับความเร็วการต่อสู้ (1× / 2× / 3×)">⚡ 1×</button>
+            <div id="battleZonePill" class="battle-zone-pill">⚔️ สนามต่อสู้</div>
+          </div>
+          <div id="battleRareBanner" class="battle-rare-banner" style="display:none;"></div>
+          <div id="battleHudEnemy" class="battle-hud-enemy"></div>
+          <div id="battleHudPlayer" class="battle-hud-player"></div>
+          <div id="battleInspectorPopover" class="battle-inspector-popover" style="display:none;"></div>
+        </div>
+        <div class="battle-bottom">
+          <div id="battleDialogBox" class="battle-dialog-box" title="คลิกหรือกด Space เพื่อเร่งข้อความ">
+            <div id="battleDialogText" class="battle-dialog-text">เตรียมพร้อมเข้าสู่การต่อสู้...</div>
+            <div class="battle-dialog-hint">
+              <span id="battleTurnMeta">Turn 1</span>
+              <span>คลิก / Space เร่งข้อความ</span>
+            </div>
+          </div>
+          <div id="battleCmdPanel" class="battle-cmd-panel"></div>
+        </div>
+      </section>
+
+      <!-- ================= MODALS ================= -->
+      <!-- Starter Selection Modal -->
+      <div id="starterModal" class="modal-backdrop">
+        <div class="modal-card">
+          <h2 style="color:#fde047;font-size:19px;">✦ ทำพันธสัญญาอสูรคู่หูตนแรก (Act 1)</h2>
+          <p style="font-size:13px;color:#cbd5e1;margin-top:4px;">ตั้งชื่อผู้ผูกวิญญาณและเลือกอสูรเริ่มต้น 1 ใน 3 สายพันธุ์บรรพกาล (การันตี 3 ค่า IV เต็ม 31!)</p>
+          <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+            <label for="playerNameInput" style="font-size:13px;font-weight:700;">ชื่อผู้เล่น:</label>
+            <input id="playerNameInput" value="Soul-Binder" maxlength="20"
+              style="padding:7px 10px;border-radius:8px;background:#0f172a;border:1.5px solid #475569;color:#fff;font-size:13px;width:220px;" />
+          </div>
+          <div id="starterGrid" class="starter-grid"></div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button id="btnCancelStarter" class="hud-btn">← กลับหน้าไตเติ้ล</button>
+            <button id="btnConfirmStarter" class="hud-btn" style="background:#166534;border-color:#4ade80;">✨ เริ่มผจญภัยในเมืองชายแดน!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Load Slot Modal (from Title Screen) -->
+      <div id="loadSlotModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:600px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <h2 style="color:#fde047;font-size:17px;">📂 เลือกช่องเซฟเพื่อเล่นต่อ</h2>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input id="titleImportSaveInput" type="file" accept=".json" style="display:none;" />
+              <button id="btnTitleImportSave" class="hud-btn" style="background:#1e3a8a;border-color:#60a5fa;">⬆️ นำเข้าไฟล์เซฟ (.json)</button>
+              <button id="btnCloseLoadSlot" class="hud-btn">✕ ปิด</button>
+            </div>
+          </div>
+          <div id="loadSlotList" style="display:flex;flex-direction:column;gap:9px;"></div>
+        </div>
+      </div>
+
+      <!-- Town Workshop Modal (Soul Forge & Apothecary Crafting) -->
+      <div id="townWorkshopModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:760px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid #1e293b;padding-bottom:8px;">
+            <h2 id="workshopTitle" style="color:#fde047;font-size:17px;">🔮 แท่นหลอมพันธสัญญา</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span id="workshopResources" style="font-size:12px;color:#cbd5e1;"></span>
+              <button id="btnCloseWorkshop" class="hud-btn" style="background:#7f1d1d;border-color:#ef4444;">✕ ปิด</button>
+            </div>
+          </div>
+          <div id="workshopBody" style="max-height:430px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Shop Modal -->
+      <div id="shopModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:740px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h2 id="shopTitle" style="color:#fde047;font-size:17px;">🛒 ร้านค้า</h2>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:13px;">💰 <b id="shopGold" style="color:#fde047;">0</b> G</span>
+              <button id="btnShopBuyTab" class="hud-btn">ซื้อไอเทม</button>
+              <button id="btnShopSellTab" class="hud-btn">ขายของ (40%)</button>
+              <button id="btnCloseShop" class="hud-btn" style="background:#7f1d1d;border-color:#ef4444;">✕ ออก</button>
+            </div>
+          </div>
+          <div id="shopList" style="display:flex;flex-direction:column;gap:7px;max-height:410px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Interactive 30-Zone World Map Modal (Tab) -->
+      <div id="worldMapModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:940px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h2 style="color:#fde047;font-size:17px;">🗺️ แผนที่โลก Valdoria (30 โซน · คลิกที่จุดเพื่อดูรายละเอียด)</h2>
+            <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:#cbd5e1;">
+              <span>🟡 อยู่ตรงนี้</span>
+              <span>🟢 ปลดล็อกแล้ว</span>
+              <span>🔵 เข้าได้</span>
+              <span>🔒 อันตราย/ล็อก</span>
+              <button id="btnCloseWorldMap" class="hud-btn" style="background:#7f1d1d;border-color:#ef4444;padding:5px 10px;">✕ ปิด (Tab / Esc)</button>
+            </div>
+          </div>
+          <canvas id="worldMapCanvas" width="896" height="415" style="width:100%;height:auto;border:1.5px solid #334155;border-radius:10px;display:block;cursor:pointer;background:#060c1a;"></canvas>
+          <div id="worldMapDetail" style="margin-top:9px;background:#070c18;border:1px solid #334155;border-radius:10px;padding:10px 12px;"></div>
+        </div>
+      </div>
+
+      <!-- Post-Battle Victory EXP Summary Modal -->
+      <div id="victoryExpModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:640px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #1e293b;padding-bottom:8px;">
+            <h2 style="color:#fde047;font-size:18px;">🏆 ชัยชนะ! สรุปค่าประสบการณ์ (EXP)</h2>
+            <span id="victoryGoldBadge" style="background:#78350f;border:1px solid #f59e0b;color:#fef08a;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:800;">💰 +0 G</span>
+          </div>
+          <div id="victoryExpList" style="display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+            <button id="btnCloseVictoryExp" class="hud-btn" style="background:#1d4ed8;border-color:#60a5fa;padding:8px 18px;font-size:13px;">▶ ดำเนินการต่อ (Space / Enter)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Move Replacement Modal (when learning a 5th+ skill on Level-Up or Evolution!) -->
+      <div id="moveLearnModal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:680px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;border-bottom:1px solid #1e293b;padding-bottom:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <canvas id="mlMonCanvas" width="52" height="52" style="width:46px;height:46px;background:#070c18;border:1px solid #334155;border-radius:8px;"></canvas>
+              <div>
+                <h2 id="mlTitle" style="color:#fde047;font-size:16px;">✨ เรียนรู้ท่าต่อสู้ใหม่!</h2>
+                <div id="mlSubtitle" style="font-size:11.5px;color:#cbd5e1;">มีสกิลครบ 4 ท่าแล้ว — เลือกท่าเดิมที่ต้องการแทนที่ หรือกดข้าม</div>
+              </div>
+            </div>
+          </div>
+          <div id="mlNewMoveBox" style="margin-bottom:10px;"></div>
+          <div style="font-size:11.5px;color:#93c5fd;font-weight:800;margin-bottom:6px;">เลือก 1 ใน 4 ท่าเดิมที่จะแทนที่ด้วยท่าใหม่:</div>
+          <div id="mlCurrentGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:7px;"></div>
+          <div style="display:flex;justify-content:flex-end;margin-top:11px;">
+            <button id="btnSkipMoveLearn" class="hud-btn" style="background:#334155;border-color:#64748b;">✕ ไม่เรียนท่านี้ (เก็บ 4 ท่าเดิม)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-Tab Pause Menu Overlay -->
+      <div id="menuOverlay" class="modal-backdrop">
+        <div id="menuMount"></div>
+      </div>
+
+      <!-- PvP Arena Modal (Real-time P2P + Offline Team Code) -->
+      <div id="pvpModal" class="modal-backdrop">
+        <div class="modal-card" style="width:min(680px,95vw);max-height:90vh;overflow-y:auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="font-size:16px;font-weight:900;color:#e9d5ff;">⚔️ ลานประลอง PvP กับเพื่อน</div>
+            <button id="btnClosePvp" class="hud-btn" style="padding:4px 10px;">✕ ปิด</button>
+          </div>
+          <div id="pvpBody"></div>
+        </div>
+      </div>
+
+      <!-- OTA Patch Update Modal (GitHub Pages / Android Overlay) -->
+      <div id="patchModal" class="modal-backdrop">
+        <div class="modal-card" style="width:min(560px,94vw);max-height:88vh;overflow-y:auto;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="font-size:16px;font-weight:900;color:#7dd3fc;">🔄 ระบบอัพเดทแพทช์ (OTA Patch)</div>
+            <button id="btnClosePatch" class="hud-btn" style="padding:4px 10px;">✕ ปิด</button>
+          </div>
+          <div id="patchBody"></div>
+        </div>
+      </div>
+
+      <!-- Full-Screen 60 FPS Dark-Fantasy Evolution Cutscene Modal -->
+      <div id="evolutionModal" class="modal-backdrop" style="padding:0;background:#030612;">
+        <div style="position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <canvas id="evoCanvas" width="1040" height="650" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+          <div style="position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:min(760px,92%);background:rgba(7,12,26,0.92);border:2px solid #eab308;border-radius:14px;padding:14px 18px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,0.85);">
+            <div id="evoTitle" style="font-size:17px;font-weight:900;color:#fef08a;">✨ กำลังวิวัฒนาการ...</div>
+            <div id="evoStatsBar" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;"></div>
+            <div style="margin-top:10px;">
+              <button id="btnCloseEvo" class="hud-btn" style="background:#1d4ed8;border-color:#60a5fa;padding:8px 22px;font-size:13px;">▶ ยอดเยี่ยม! ดำเนินการต่อ (Space / Enter)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Frame 16-Bit Battle Intro Cutscene Overlay -->
+      <canvas id="cutsceneCanvas" width="1040" height="650"></canvas>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  {"name":"ทดสอบผู้ท้าชิง","format":"1v1","party_limit":2,"team":[["005",1,10]]},
+  {"name":"กรงเล็บคู่","format":"1v1","party_limit":2,"team":[["012",1,12],["083",1,13]]},
+  {"name":"ละอองเหมันต์","format":"1v1","party_limit":2,"weather":"Blizzard","team":[["010",1,16],["052",1,17]]},
+  {"name":"แรงกดดันใต้เปลวไฟ","format":"1v1","party_limit":2,"weather":"Scorch","team":[["016",1,19],["001",2,20]]},
+  {"name":"ผู้เฝ้าประตูชั้นใน","format":"1v1","party_limit":3,"team":[["029",2,22],["044",2,23],["028",2,24]]},
+  {"name":"ศึกคู่ริมตลิ่ง","format":"2v2","party_limit":3,"team":[["083",2,26],["039",2,26]]},
+  {"name":"ฝนแตกกระจาย","format":"2v2","party_limit":3,"weather":"Deluge","team":[["002",2,29],["083",2,29],["029",2,30]]},
+  {"name":"ปีกพายุไฟฟ้า","format":"2v2","party_limit":3,"weather":"Thunderstorm","team":[["033",2,32],["044",2,32],["014",2,33]]},
+  {"name":"สนามกลับจังหวะ","format":"2v2","party_limit":3,"trick_room_turns":4,"team":[["002",3,35],["014",3,35],["125",2,36]]},
+  {"name":"ผู้คุมสุริยัน","format":"2v2","party_limit":4,"weather":"Scorch","team":[["001",3,38],["028",3,39],["044",3,39]]},
+  {"name":"ทางแคบแห่งเถ้าถ่าน","format":"2v2","party_limit":4,"weather":"Ashstorm","player_hazards":["obsidian_spikes"],"team":[["159",3,42],["212",3,42],["122",3,43]]},
+  {"name":"สายลมนำหน้า","format":"2v2","party_limit":4,"enemy_tailwind_turns":3,"team":[["045",3,45],["346",3,45],["131",3,46]]},
+  {"name":"ร่องรอยพิษ","format":"2v2","party_limit":4,"player_hazards":["venom_caltrops"],"team":[["200",3,48],["234",3,48],["144",3,49]]},
+  {"name":"กำแพงน้ำแข็ง","format":"2v2","party_limit":4,"weather":"Blizzard","team":[["367",2,51],["150",3,51],["010",3,52]]},
+  {"name":"ผู้คุมวังวน","format":"2v2","party_limit":4,"weather":"Deluge","team":[["358",1,55],["235",3,54],["344",3,55],["371",1,56]]},
+  {"name":"ท้องฟ้าอัสนี","format":"2v2","party_limit":4,"weather":"Thunderstorm","enemy_tailwind_turns":3,"team":[["368",2,58],["324",3,58],["014",3,59],["346",3,59]]},
+  {"name":"เถ้าถ่านทับรอยแผล","format":"2v2","party_limit":4,"weather":"Ashstorm","player_hazards":["obsidian_spikes"],"team":[["366",3,61],["159",3,61],["212",4,62],["122",4,62]]},
+  {"name":"รอยแยกกลับตาลปัตร","format":"2v2","party_limit":4,"trick_room_turns":5,"player_hazards":["venom_caltrops"],"team":[["125",4,64],["234",4,64],["362",1,65],["300",4,65]]},
+  {"name":"พายุเหนือยอดหอ","format":"2v2","party_limit":4,"weather":"Thunderstorm","enemy_tailwind_turns":4,"team":[["364",1,67],["368",3,66],["044",4,67],["346",4,68]]},
+  {"name":"เสาผู้คุมพันธสัญญา","format":"2v2","party_limit":4,"weather":"Scorch","player_hazards":["obsidian_spikes"],"team":[["359",1,70],["366",3,69],["200",4,70],["212",4,71]],"alternate_team":[["357",1,70],["044",5,69],["369",3,70],["159",4,71]]}
+]
