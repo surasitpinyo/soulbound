@@ -1,9 +1,9 @@
 {
-  "version": "1.9.2",
-  "buildTime": "2026-12-03T16:13:21Z",
-  "notes": "เพิ่มระบบ Bestiary Tracker: กรองมอนสเตอร์ที่ยังไม่เคยจับ ดูแมพเกิด+อัตราเจอ พร้อมปุ่มนำทางไปจับ / วาร์ปไปเลย (ไม่เพิ่มอัตราเกิด)",
+  "version": "1.9.3",
+  "buildTime": "2026-12-03T17:32:21Z",
+  "notes": "PvP: เพิ่มการกดยืนยัน 2 ครั้งก่อนยอมแพ้ (ป้องกันกดพลาด) + จับเวลา 30 วินาทีต่อเทิร์น (หมดเวลาออกท่า/ส่งตัวสำรองอัตโนมัติ)",
   "fileCount": 1648,
-  "totalBytes": 128512908,
+  "totalBytes": 128517734,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": { "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb", "size": 751626 },
     "assets/backgrounds/battle/bg_frost_glacier.jpg": { "sha256": "63a4137018e55ef03d6b817886203cdd3fbbf9b10b1e69176c18487c8b6b9bb0", "size": 945327 },
@@ -1621,7 +1621,7 @@
     "data/world_zones.json": { "sha256": "f90709c4d7e25084b55696b4df8c34a79753652e2d08331549f87f742e962a61", "size": 42936 },
     "index.html": { "sha256": "ce74cc44c79b7930596662d13313b54daceda8528c3d3ed72a7935273c888b11", "size": 23006 },
     "manifest.json": { "sha256": "41f316daae626b209b9151c30b18555c4d2701663852ce76dd3872f66272943c", "size": 506 },
-    "src/app.js": { "sha256": "d9de2083c7b7de88c0a9bf4e14eef3024c9563a482421cb785b32e9809485d70", "size": 314548 },
+    "src/app.js": { "sha256": "2de2e0d7a1fd91ac34375eefe789204c2a100839d615e089c65e8e37be7e0fa2", "size": 319374 },
     "src/audio/soundEngine.js": { "sha256": "9ddea4baa8f103faefda3731d9d39f4c38f1cfcaad5217f8dead51ced03f2a06", "size": 16311 },
     "src/engine/achievements.js": { "sha256": "1a8213982d55673adc08c07d8d42c6fc4c9978699496867fd169149700bc451e", "size": 6354 },
     "src/engine/battleEngine.js": { "sha256": "0de8a9b7319655eecc2cb8db7faa00d046367d7ef05ecaf2cd6537ebe1ebdab4", "size": 70359 },

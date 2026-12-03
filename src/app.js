@@ -2808,6 +2808,7 @@ function startPracticeBattle({ title, species, level, rescueQuestId }) {
 // ============================================================================
 
 function cleanupLivePvpSession() {
+  stopPvpTurnTimer();
   app.pvp.active = false;
   app.pvp.role = null;
   app.pvp.waitingPeer = false;
@@ -2819,6 +2820,8 @@ function cleanupLivePvpSession() {
 function forfeitLivePvp() {
   const bs = app.battleState;
   if (!bs || !bs.battleMeta?.isPvp) return;
+  stopPvpTurnTimer();
+  app.pvpForfeitConfirmUntil = 0;
   if (bs.battleMeta.isLivePvp) {
     app.pvp.client.send({ type: 'pvp_forfeit' });
   }
@@ -2827,6 +2830,130 @@ function forfeitLivePvp() {
   app.pvp.waitingPeer = false;
   app.battleBusy = false;
   finishBattle(bs);
+}
+
+const PVP_TURN_LIMIT_SEC = 30;
+
+function stopPvpTurnTimer() {
+  if (app.pvpTimerInterval) {
+    clearInterval(app.pvpTimerInterval);
+    app.pvpTimerInterval = null;
+  }
+  app.pvpTimerKey = null;
+  app.pvpTimerDeadline = 0;
+  updateBattleTurnMetaText();
+}
+
+function updateBattleTurnMetaText() {
+  const el = $('battleTurnMeta');
+  const bs = app.battleState;
+  if (!el || !bs) return;
+  const floorLabel = bs.battleMeta?.towerFloor ? `ชั้น ${bs.battleMeta.towerFloor} · ` : '';
+  const baseText = `${floorLabel}Turn ${bs.turn + 1} · ${bs.field.weather || 'Clear'}${bs.field.trickRoomTurns > 0 ? ' · Trick Room' : ''}`;
+  if (bs.battleMeta?.isPvp && app.pvpTimerDeadline > 0 && !app.battleBusy && !app.pvp.waitingPeer && !bs.finished) {
+    const remSec = Math.max(0, Math.ceil((app.pvpTimerDeadline - Date.now()) / 1000));
+    const col = remSec <= 5 ? '#f87171' : (remSec <= 10 ? '#fde047' : '#7dd3fc');
+    el.innerHTML = `${escapeHtml(baseText)} · <span style="color:${col};font-weight:900;">⏱ ${remSec}s</span>`;
+  } else {
+    el.textContent = baseText;
+  }
+}
+
+async function autoSubmitPvpTurnOnTimeout(bs) {
+  if (!bs || app.battleState !== bs || bs.finished || app.battleBusy || app.pvp.waitingPeer) return;
+  const replacement = app.core.battle.getPlayerReplacementOptions(bs);
+  if (replacement && replacement.benchIndices && replacement.benchIndices.length > 0) {
+    const pickIdx = replacement.benchIndices[0];
+    app.battleSubMenu = 'root';
+    showToast('⏱️ หมดเวลา 30 วิ — ส่งอสูรสำรองลงสนามอัตโนมัติ!');
+    playBattleStep(bs, () => app.core.battle.replaceFaintedPlayer(bs, pickIdx));
+    return;
+  }
+  const alivePlayerSlots = getAliveActiveSlots(bs, 'player');
+  const aliveEnemySlots = getAliveActiveSlots(bs, 'enemy');
+  const firstEnemySlot = aliveEnemySlots[0] ? aliveEnemySlots[0].slot : 0;
+  if (alivePlayerSlots.length === 0) return;
+
+  showToast('⏱️ หมดเวลา 30 วิ — ออกท่าอัตโนมัติ!');
+  while (app.battlePendingActions.length < alivePlayerSlots.length) {
+    const entry = alivePlayerSlots[app.battlePendingActions.length];
+    if (!entry) break;
+    const actor = entry.mon;
+    const moves = actor.moves || [];
+    const chosen = moves.find((m) => (m.pp ?? 1) > 0) || moves[0];
+    const skillId = chosen ? (chosen.skill_id || chosen.id) : null;
+    await queuePlayerAction({
+      side: 'player',
+      actorSlot: entry.slot,
+      actorUid: actor.uid,
+      type: 'skill',
+      skillId,
+      targetSide: 'enemy',
+      targetSlot: firstEnemySlot,
+    });
+    if (app.battleBusy || app.pvp.waitingPeer || bs.finished) break;
+  }
+}
+
+function syncPvpTurnTimer(bs, phaseKey) {
+  if (!bs || !bs.battleMeta?.isPvp || bs.finished || app.battleBusy || app.pvp.waitingPeer) {
+    stopPvpTurnTimer();
+    return;
+  }
+  if (app.pvpTimerKey === phaseKey && app.pvpTimerInterval) {
+    updateBattleTurnMetaText();
+    return;
+  }
+  if (app.pvpTimerInterval) {
+    clearInterval(app.pvpTimerInterval);
+    app.pvpTimerInterval = null;
+  }
+  app.pvpTimerKey = phaseKey;
+  app.pvpTimerDeadline = Date.now() + PVP_TURN_LIMIT_SEC * 1000;
+  updateBattleTurnMetaText();
+  app.pvpTimerInterval = setInterval(() => {
+    if (!app.battleState || app.battleState !== bs || bs.finished || app.battleBusy || app.pvp.waitingPeer) {
+      stopPvpTurnTimer();
+      return;
+    }
+    updateBattleTurnMetaText();
+    if (Date.now() >= app.pvpTimerDeadline) {
+      stopPvpTurnTimer();
+      autoSubmitPvpTurnOnTimeout(bs);
+    }
+  }, 250);
+}
+
+function bindPvpForfeitConfirm(btn, defaultLabel) {
+  if (!btn) return;
+  const isArmed = () => (app.pvpForfeitConfirmUntil || 0) > Date.now();
+  const applyVisual = () => {
+    if (isArmed()) {
+      btn.style.background = '#b91c1c';
+      btn.style.borderColor = '#fde047';
+      btn.style.color = '#fef08a';
+      btn.textContent = '⚠️ กดอีกครั้งเพื่อยืนยันยอมแพ้';
+    } else {
+      btn.style.background = '#7f1d1d';
+      btn.style.borderColor = '#f87171';
+      btn.style.color = '';
+      btn.textContent = defaultLabel;
+    }
+  };
+  applyVisual();
+  btn.onclick = () => {
+    if (!isArmed()) {
+      app.sound.playSfx('sfx_ui_select');
+      app.pvpForfeitConfirmUntil = Date.now() + 5000;
+      applyVisual();
+      showToast('⚠️ กดปุ่มยอมแพ้อีกครั้งภายใน 5 วินาที เพื่อยืนยันการยอมแพ้ PvP');
+      setTimeout(() => {
+        if (!isArmed() && btn.isConnected) applyVisual();
+      }, 5100);
+      return;
+    }
+    forfeitLivePvp();
+  };
 }
 
 async function resolveHostPvpTurn() {
@@ -3946,19 +4073,20 @@ function renderBattleHudPlates() {
   document.querySelectorAll('.sb-hud-plate[data-inspect-uid]').forEach((el) => {
     el.onclick = () => openBattleInspectorForCombatant(el.dataset.inspectUid, el.dataset.inspectSide);
   });
-  const floorLabel = bs.battleMeta?.towerFloor ? `ชั้น ${bs.battleMeta.towerFloor} · ` : '';
-  $('battleTurnMeta').textContent = `${floorLabel}Turn ${bs.turn + 1} · ${bs.field.weather || 'Clear'}${bs.field.trickRoomTurns > 0 ? ' · Trick Room' : ''}`;
+  updateBattleTurnMetaText();
 }
 
 function renderBattleCommands() {
   const panel = $('battleCmdPanel');
   const bs = app.battleState;
   if (!bs || app.battleBusy) {
+    stopPvpTurnTimer();
     app.battleHoverTargetSlot = null;
     panel.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-size:13px;">⏳ กำลังดำเนินเทิร์นการต่อสู้...</div>';
     return;
   }
   if (bs.battleMeta?.isLivePvp && app.pvp.waitingPeer) {
+    stopPvpTurnTimer();
     app.battleHoverTargetSlot = null;
     panel.innerHTML = `
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;text-align:center;">
@@ -3966,12 +4094,13 @@ function renderBattleCommands() {
         <button data-pvp-forfeit="1" class="hud-btn" style="background:#7f1d1d;border-color:#f87171;padding:4px 12px;font-size:11.5px;">🏳️ ยอมแพ้ (Forfeit)</button>
       </div>`;
     const fb = panel.querySelector('[data-pvp-forfeit]');
-    if (fb) fb.onclick = () => forfeitLivePvp();
+    if (fb) bindPvpForfeitConfirm(fb, '🏳️ ยอมแพ้ (Forfeit)');
     return;
   }
 
   const replacement = app.core.battle.getPlayerReplacementOptions(bs);
   if (replacement) {
+    syncPvpTurnTimer(bs, `${bs.turn}:rep_${replacement.slot}`);
     app.battleSubMenu = 'forced-switch';
     const { slot, benchIndices } = replacement;
     const fainted = bs.teams.player[bs.active.player[slot]];
@@ -3991,6 +4120,7 @@ function renderBattleCommands() {
     for (const button of panel.querySelectorAll('[data-forced-switch]')) {
       button.onclick = () => {
         if (app.battleBusy || app.battleState !== bs) return;
+        stopPvpTurnTimer();
         app.battleSubMenu = 'root';
         playBattleStep(bs, () => app.core.battle.replaceFaintedPlayer(bs, Number(button.dataset.forcedSwitch)));
       };
@@ -3998,6 +4128,8 @@ function renderBattleCommands() {
     panel.querySelector('[data-forced-switch]').focus({ preventScroll: true });
     return;
   }
+
+  syncPvpTurnTimer(bs, `${bs.turn}:cmd`);
 
   const alivePlayerSlots = getAliveActiveSlots(bs, 'player');
   const aliveEnemySlots = getAliveActiveSlots(bs, 'enemy');
@@ -4270,7 +4402,7 @@ function renderBattleCommands() {
       b.onclick = () => queuePlayerAction({ side: 'player', actorSlot: slotIdx, actorUid: actor.uid, type: 'switch', switchToIndex: Number(b.dataset.sw) });
     });
     const pvpForfeitBtn = panel.querySelector('[data-pvp-forfeit]');
-    if (pvpForfeitBtn) pvpForfeitBtn.onclick = () => forfeitLivePvp();
+    if (pvpForfeitBtn) bindPvpForfeitConfirm(pvpForfeitBtn, '🏳️ ยอมแพ้ / ออก PvP');
     const runBtn = panel.querySelector('[data-run]');
     if (runBtn) {
       if (bs.rareTier && app.battleRunConfirm) {
@@ -4308,6 +4440,7 @@ async function queuePlayerAction(act) {
 
   const actions = app.battlePendingActions;
   app.battlePendingActions = [];
+  stopPvpTurnTimer();
 
   if (bs.battleMeta?.isLivePvp) {
     const turnNum = bs.turn + 1;
