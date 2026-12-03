@@ -145,6 +145,13 @@ export function renderBattleHudPlate(combatant, isPlayer = false) {
   const starBadge = stars > 0
     ? `<span style="color:#fde047;font-size:10px;letter-spacing:-0.5px;margin-left:3px;text-shadow:0 0 6px rgba(250,204,21,0.75);">${'★'.repeat(Math.min(5, stars))}</span>`
     : '';
+  const caughtBadge = !isPlayer
+    ? (combatant.alreadyCaught
+      ? `<span title="เคยจับอสูรในสายวิวัฒนาการนี้แล้ว" style="font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:#14532d;border:1px solid #4ade80;color:#86efac;white-space:nowrap;">💍 จับแล้ว</span>`
+      : (combatant.isWildEncounter
+        ? `<span title="ยังไม่เคยจับสายวิวัฒนาการนี้" style="font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;background:#451a03;border:1px solid #f59e0b;color:#fde68a;white-space:nowrap;">🆕 ยังไม่เคยจับ</span>`
+        : ''))
+    : '';
   return `
     <div class="sb-hud-plate" data-inspect-uid="${escapeHtml(combatant.uid || '')}" data-inspect-side="${isPlayer ? 'player' : 'enemy'}" title="แตะเพื่อดูข้อมูลธาตุ จุดอ่อน ความสามารถ และค่าบัฟ" style="background:#111827ee;border:1px solid ${combatant.is_shiny ? '#f59e0b' : (stars >= 4 ? '#eab308' : '#334155')};border-radius:10px;padding:8px 10px;min-width:238px;color:#e2e8f0;font-family:system-ui,sans-serif;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
@@ -154,6 +161,7 @@ export function renderBattleHudPlate(combatant, isPlayer = false) {
         <div style="font-family:ui-monospace,monospace;font-size:12px;color:#fde047;font-weight:800;white-space:nowrap;">Lv.${combatant.level} <span style="font-size:10px;opacity:0.78;">🔍</span></div>
       </div>
       <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:5px;">
+        ${caughtBadge}
         ${combatant.rarity ? renderRarityBadge(combatant.rarity, true) : ''}
         ${renderTribeBadge(combatant.tribe)}
         ${renderTypeBadges(combatant.elements)}

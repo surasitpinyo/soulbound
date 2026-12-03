@@ -1,9 +1,9 @@
 {
-  "version": "1.9.0",
-  "buildTime": "2026-12-03T15:17:50Z",
-  "notes": "เพิ่มระบบอัพเดทแพทช์อัตโนมัติ (OTA Patch + GitHub Pages) และตรวจสอบครบทุก 39 แมพ",
+  "version": "1.9.1",
+  "buildTime": "2026-12-03T15:56:12Z",
+  "notes": "แสดงสถานะ 💍 จับแล้ว / 🆕 ยังไม่เคยจับ บนป้ายมอนสเตอร์ตอนต่อสู้ (นับรวมทุกขั้นในสายวิวัฒนาการเดียวกัน)",
   "fileCount": 1648,
-  "totalBytes": 128501339,
+  "totalBytes": 128502726,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": { "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb", "size": 751626 },
     "assets/backgrounds/battle/bg_frost_glacier.jpg": { "sha256": "63a4137018e55ef03d6b817886203cdd3fbbf9b10b1e69176c18487c8b6b9bb0", "size": 945327 },
@@ -1621,7 +1621,7 @@
     "data/world_zones.json": { "sha256": "f90709c4d7e25084b55696b4df8c34a79753652e2d08331549f87f742e962a61", "size": 42936 },
     "index.html": { "sha256": "ce74cc44c79b7930596662d13313b54daceda8528c3d3ed72a7935273c888b11", "size": 23006 },
     "manifest.json": { "sha256": "41f316daae626b209b9151c30b18555c4d2701663852ce76dd3872f66272943c", "size": 506 },
-    "src/app.js": { "sha256": "084c9e06cbc4f3ed35b77462db44002006ee57ae02bd957b642ed40b1a6d0767", "size": 312360 },
+    "src/app.js": { "sha256": "da0ff128b443bad1a8ab04e7ec1de77b2f0bddd6d05af764911feef979527140", "size": 312980 },
     "src/audio/soundEngine.js": { "sha256": "9ddea4baa8f103faefda3731d9d39f4c38f1cfcaad5217f8dead51ced03f2a06", "size": 16311 },
     "src/engine/achievements.js": { "sha256": "1a8213982d55673adc08c07d8d42c6fc4c9978699496867fd169149700bc451e", "size": 6354 },
     "src/engine/battleEngine.js": { "sha256": "0de8a9b7319655eecc2cb8db7faa00d046367d7ef05ecaf2cd6537ebe1ebdab4", "size": 70359 },
@@ -1651,7 +1651,7 @@
     "src/render/pixelSpriteEngine.js": { "sha256": "f7db753c44f50ad13aa82bc1b1dd5666f7e4fc6fe555f580fc51d3052706e702", "size": 39471 },
     "src/styles/game.css": { "sha256": "f7c57c28bb0cc969fc662b013a736a639f5dc50def6c27477820adf521da4522", "size": 29948 },
     "src/ui/pokemonMenuSystem.js": { "sha256": "dd838638afec93c05db255a5ea0d2f7044db4ade666802103d927de77e93f2cf", "size": 127325 },
-    "src/ui/uiComponents.js": { "sha256": "0f0f6c6a19b294ff13021bfa562b905beb13a0df7cafb454b1d0c2df33d990a3", "size": 19131 },
+    "src/ui/uiComponents.js": { "sha256": "eaa93a219e946b50e618b796d7614e815b49857d0d60302654550fa267ad2847", "size": 19898 },
     "src/ui/worldMapWidget.js": { "sha256": "c4060d9a659fcba954913caf90a3371bd6b1476f380e7269689029254f231b2e", "size": 44607 }
   }
 }

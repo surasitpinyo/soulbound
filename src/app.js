@@ -3900,9 +3900,25 @@ function renderBattleHudPlates() {
       expForLevel: v.expForLevel,
     };
   };
+  const caughtSpeciesSet = new Set((app.save?.bestiary?.caught_species || []).map(Number));
+  for (const m of (app.save?.party || [])) {
+    if (m && m.species_id != null) caughtSpeciesSet.add(Number(m.species_id));
+  }
+  for (const m of (app.save?.storage || [])) {
+    if (m && m.species_id != null) caughtSpeciesSet.add(Number(m.species_id));
+  }
+  const isWildBattle = !!bs.isWild;
   const eList = bv ? bv.active.enemy : bs.active.enemy;
   const pList = bv ? bv.active.player : bs.active.player;
-  $('battleHudEnemy').innerHTML = eList.map((i) => renderBattleHudPlate(toVis(bs.teams.enemy[i]), false)).join('');
+  $('battleHudEnemy').innerHTML = eList.map((i) => {
+    const mon = toVis(bs.teams.enemy[i]);
+    const sid = Number(mon.species_id ?? mon.instance?.species_id);
+    return renderBattleHudPlate({
+      ...mon,
+      alreadyCaught: Number.isFinite(sid) && caughtSpeciesSet.has(sid),
+      isWildEncounter: isWildBattle,
+    }, false);
+  }).join('');
   $('battleHudPlayer').innerHTML = pList.map((i) => renderBattleHudPlate(toVis(bs.teams.player[i]), true)).join('');
   document.querySelectorAll('.sb-hud-plate[data-inspect-uid]').forEach((el) => {
     el.onclick = () => openBattleInspectorForCombatant(el.dataset.inspectUid, el.dataset.inspectSide);
