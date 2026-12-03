@@ -7,11 +7,103 @@
 import { ensurePeerJsLoaded, generateRoomCode } from './pvpSystem.js';
 
 const TRADE_PEER_PREFIX = 'soulbound-trade-v1-';
+const TRADE_LEDGER_KEY = 'soulbound_trade_ledger_v1';
+
+/** Ensure every monster has a permanent origin_uid (DNA) that survives trades */
+export function ensureOriginUid(mon) {
+  if (!mon) return '';
+  if (!mon.origin_uid) {
+    mon.origin_uid = mon.uid || `dna_${mon.species_id}_${Date.now().toString(36)}_${Math.floor(Math.random() * 1e6).toString(36)}`;
+  }
+  return String(mon.origin_uid);
+}
+
+function readTradeLedger() {
+  try {
+    const raw = localStorage.getItem(TRADE_LEDGER_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && Array.isArray(parsed.sent)) return parsed;
+  } catch { /* ignore storage errors */ }
+  return { sent: [] };
+}
+
+function writeTradeLedger(ledger) {
+  try {
+    const trimmed = { sent: Array.from(new Set(ledger.sent || [])).slice(-500) };
+    localStorage.setItem(TRADE_LEDGER_KEY, JSON.stringify(trimmed));
+  } catch { /* ignore storage errors */ }
+}
+
+export function hasSentOriginUid(originUid) {
+  if (!originUid) return false;
+  const ledger = readTradeLedger();
+  return ledger.sent.includes(String(originUid));
+}
+
+export function recordSentOriginUid(originUid) {
+  if (!originUid) return;
+  const ledger = readTradeLedger();
+  if (!ledger.sent.includes(String(originUid))) {
+    ledger.sent.push(String(originUid));
+    writeTradeLedger(ledger);
+  }
+}
+
+export function unrecordSentOriginUid(originUid) {
+  if (!originUid) return;
+  const ledger = readTradeLedger();
+  const next = ledger.sent.filter((id) => id !== String(originUid));
+  if (next.length !== ledger.sent.length) writeTradeLedger({ sent: next });
+}
+
+export function hasOriginUidInSave(saveState, originUid) {
+  if (!saveState || !originUid) return false;
+  const target = String(originUid);
+  const all = [...(saveState.party || []), ...(saveState.storage_box || [])].filter(Boolean);
+  return all.some((m) => String(m.origin_uid || m.uid || '') === target);
+}
+
+/** Validate whether a local monster in PC Box is eligible to be offered for trade */
+export function validateTradeOffer(mon) {
+  if (!mon) return { ok: false, message: 'ไม่พบอสูรที่เลือก' };
+  const originUid = ensureOriginUid(mon);
+  if (mon.is_traded || Number(mon.trade_count || 0) >= 1) {
+    return { ok: false, message: '🤝 อสูรตัวนี้ได้รับจากการแลกเปลี่ยนแล้ว ไม่สามารถส่งแลกต่อได้ (ป้องกันการปั้ม)' };
+  }
+  if (hasSentOriginUid(originUid)) {
+    return { ok: false, message: '🚫 อสูรตัวนี้เคยถูกส่งแลกออกจากเครื่องนี้ไปแล้ว ไม่สามารถแลกซ้ำได้ (ป้องกันการปั้ม)' };
+  }
+  return { ok: true, originUid, message: '' };
+}
+
+/** Validate an incoming monster offer from a peer against anti-duplication rules */
+export function validateIncomingTrade(peerOffer, saveState, myOffer = null) {
+  if (!peerOffer || !peerOffer.species_id) {
+    return { ok: false, message: 'ข้อมูลอสูรจากเพื่อนไม่ถูกต้อง' };
+  }
+  const peerOrigin = String(peerOffer.origin_uid || '').trim();
+  if (!peerOrigin) {
+    return { ok: false, message: '⚠️ อสูรจากเพื่อนไม่มีรหัส DNA (กรุณาให้เพื่อนอัพเดทแพทช์ล่าสุดก่อนแลก)' };
+  }
+  if (myOffer && String(myOffer.origin_uid || '') === peerOrigin) {
+    return { ok: false, message: '🚫 ตรวจพบอสูรโคลน (DNA ตรงกับตัวที่คุณกำลังเสนอ) — ยกเลิกการแลก!' };
+  }
+  if (hasOriginUidInSave(saveState, peerOrigin)) {
+    return { ok: false, message: '🚫 ตรวจพบอสูรโคลน (คุณมีอสูร DNA นี้อยู่ในเครื่องแล้ว) — ยกเลิกการแลก!' };
+  }
+  if (hasSentOriginUid(peerOrigin)) {
+    return { ok: false, message: '🚫 อสูรตัวนี้เคยถูกส่งออกจากเครื่องนี้ไปแล้ว (ป้องกันการปั้มกลับ) — ยกเลิกการแลก!' };
+  }
+  return { ok: true, message: '' };
+}
 
 /** Pack a single monster safely for P2P trade transfer */
 export function packMonsterForTrade(mon) {
   if (!mon) return null;
+  const originUid = ensureOriginUid(mon);
   return {
+    origin_uid: originUid,
+    trade_count: Number(mon.trade_count || 0),
     species_id: String(mon.species_id),
     stage: Number(mon.stage || 1),
     level: Math.max(1, Math.min(100, Number(mon.level || 1))),
@@ -35,6 +127,9 @@ export function packMonsterForTrade(mon) {
 export function unpackTradedMonster(data, progression, registry) {
   if (!data || !registry.monstersById.get(String(data.species_id))) return null;
   const inst = progression.createMonsterInstance(String(data.species_id), {
+    origin_uid: data.origin_uid ? String(data.origin_uid) : undefined,
+    is_traded: true,
+    trade_count: Number(data.trade_count || 0) + 1,
     stage: Number(data.stage || 1),
     level: Number(data.level || 1),
     is_shiny: Boolean(data.is_shiny),

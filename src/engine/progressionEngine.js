@@ -144,6 +144,9 @@ export class ProgressionEngine {
     const uid = options.uid || `mon_${speciesId}_${Date.now().toString(36)}_${Math.floor(this.rng() * 1e6).toString(36)}`;
     const inst = {
       uid,
+      origin_uid: options.origin_uid || uid,
+      is_traded: Boolean(options.is_traded),
+      trade_count: Number(options.trade_count || 0),
       species_id: speciesId,
       stage,
       is_shiny: isShiny,

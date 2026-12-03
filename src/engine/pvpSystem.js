@@ -40,9 +40,21 @@ export function validatePvpParty(party = [], registry) {
     return { ok: false, legendaries: 0, message: 'ต้องมีอสูรอย่างน้อย 1 ตัวในทีมหลักก่อนเข้า PvP' };
   }
   let legCount = 0;
+  const seenOriginUids = new Set();
   for (const m of list) {
     const sp = registry?.monstersById?.get(String(m.species_id));
     if (sp?.rarity === 'Legendary' || m.rarity === 'Legendary') legCount += 1;
+    const dna = String(m.origin_uid || m.uid || '');
+    if (dna) {
+      if (seenOriginUids.has(dna)) {
+        return {
+          ok: false,
+          legendaries: legCount,
+          message: '🚫 ตรวจพบอสูรโคลน (DNA ซ้ำกันในทีมหลัก) กรุณาถอดตัวซ้ำออกก่อนลง PvP',
+        };
+      }
+      seenOriginUids.add(dna);
+    }
   }
   if (legCount > MAX_PVP_LEGENDARIES) {
     return {
@@ -57,6 +69,7 @@ export function validatePvpParty(party = [], registry) {
 /** Serialize up to 6 party monsters into a compact JSON-friendly array */
 export function serializePartyForPvp(party = []) {
   return (party || []).slice(0, 6).filter(Boolean).map((m) => ({
+    ou: m.origin_uid || m.uid || null,
     s: String(m.species_id),
     st: Number(m.stage || 1),
     lv: Math.max(1, Math.min(100, Number(m.level || 5))),
@@ -82,6 +95,7 @@ export function deserializePartyForPvp(slots = [], progression, registry, levelR
     const maxSt = sp.stages ? sp.stages.length : 1;
     const lv = levelRule === 'flat50' ? 50 : Math.max(1, Math.min(100, Number(d.lv || 50)));
     const inst = progression.createMonsterInstance(String(d.s), {
+      origin_uid: d.ou ? String(d.ou) : undefined,
       stage: Math.max(1, Math.min(maxSt, Number(d.st || 1))),
       level: lv,
       isShiny: Boolean(d.sh),

@@ -43,7 +43,10 @@ import {
 import {
   STAR_AURA_META, getAwakenStars, getRareTrait, renderAwakenStarAura, renderStarString,
 } from './engine/soulAwakening.js';
-import { TradeRoomClient, packMonsterForTrade, unpackTradedMonster } from './engine/tradeSystem.js';
+import {
+  TradeRoomClient, packMonsterForTrade, unpackTradedMonster,
+  ensureOriginUid, validateTradeOffer, validateIncomingTrade, recordSentOriginUid, unrecordSentOriginUid,
+} from './engine/tradeSystem.js';
 import { SoundEngine } from './audio/soundEngine.js';
 import { OverworldRenderer, getTransparentMonsterCanvas, getPropFootprint } from './render/overworldRenderer.js';
 import { renderBattleArena, preloadBattleArenaBg } from './render/battleArenaRenderer.js';
@@ -3093,37 +3096,107 @@ function closePvpModal(cancelRoom = true) {
   }
 }
 
-function executeAtomicP2pTrade() {
-  const tr = app.trade;
-  if (!tr.connected || !tr.myOffer || !tr.peerOffer || tr.myBoxIdx === null) return;
-  const box = app.save.storage_box || [];
-  if (!box[tr.myBoxIdx]) {
-    showToast('⚠️ ไม่พบอสูรที่เลือกไว้ใน PC Box');
-    return;
-  }
-  const received = unpackTradedMonster(tr.peerOffer, app.core.progression, app.core.registry);
-  if (!received) {
-    showToast('⚠️ ข้อมูลอสูรจากเพื่อนไม่ถูกต้อง');
-    return;
-  }
-  box.splice(tr.myBoxIdx, 1, received);
-  if (app.save.bestiary) {
-    if (!app.save.bestiary.seen_species.includes(received.species_id)) app.save.bestiary.seen_species.push(received.species_id);
-    if (!app.save.bestiary.caught_species.includes(received.species_id)) app.save.bestiary.caught_species.push(received.species_id);
-  }
-  persistSaveChange(app.save);
-  const stg = app.core.registry.getStageInfo(received.species_id, received.stage);
-  const rName = received.nickname || stg?.name || `#${received.species_id}`;
-  app.sound.playSfx('sfx_level_up');
-  showToast(`🤝 แลกเปลี่ยนสำเร็จ! ได้รับ ${received.is_shiny ? '✨ ' : ''}${rName} (Lv.${received.level}) เข้า PC Box แล้ว!`);
+function resetTradeRoundState(tr) {
   tr.myBoxIdx = null;
   tr.myOffer = null;
   tr.peerOffer = null;
   tr.myConfirmed = false;
   tr.peerConfirmed = false;
+  tr.committing = false;
+  tr.localCommitted = false;
+  tr.peerCommitted = false;
+  tr.pendingReceived = null;
+  tr.pendingTradeId = null;
+  tr.peerTradeId = null;
+  tr.escrowMon = null;
+}
+
+function finalizeTwoPhaseP2pTrade() {
+  const tr = app.trade;
+  if (!tr.localCommitted || !tr.peerCommitted || !tr.pendingReceived) return;
+  if (!tr.pendingTradeId || tr.pendingTradeId !== tr.peerTradeId) return;
+
+  const received = tr.pendingReceived;
+  if (!Array.isArray(app.save.storage_box)) app.save.storage_box = [];
+  app.save.storage_box.push(received);
+  if (app.save.bestiary) {
+    if (!app.save.bestiary.seen_species.includes(received.species_id)) app.save.bestiary.seen_species.push(received.species_id);
+    if (!app.save.bestiary.caught_species.includes(received.species_id)) app.save.bestiary.caught_species.push(received.species_id);
+  }
+  persistSaveChange(app.save);
+
+  const stg = app.core.registry.getStageInfo(received.species_id, received.stage);
+  const rName = received.nickname || stg?.name || `#${received.species_id}`;
+  app.sound.playSfx('sfx_level_up');
+  showToast(`🤝 แลกเปลี่ยนสำเร็จ! ได้รับ ${received.is_shiny ? '✨ ' : ''}${rName} (Lv.${received.level}) เข้า PC Box แล้ว!`);
+  resetTradeRoundState(tr);
   tr.status = `แลกเปลี่ยนสำเร็จ! ได้รับ ${rName} เข้าสมุดพันธสัญญาแล้ว (เลือกตัวใหม่เพื่อแลกต่อได้)`;
   refreshOverworldHud();
   if (app.pvpModalOpen) renderPvpModal();
+}
+
+function beginTwoPhaseP2pTrade() {
+  const tr = app.trade;
+  if (!tr.connected || !tr.myOffer || !tr.peerOffer || tr.myBoxIdx === null || tr.localCommitted) return;
+
+  const box = app.save.storage_box || [];
+  const localMon = box[tr.myBoxIdx];
+  if (!localMon || ensureOriginUid(localMon) !== String(tr.myOffer.origin_uid || '')) {
+    const reason = 'ไม่พบอสูรที่เลือกไว้ใน PC Box (ข้อมูลไม่ตรงกัน)';
+    tr.client.send({ type: 'trade_abort', reason });
+    tr.myConfirmed = false; tr.peerConfirmed = false;
+    showToast('⚠️ ' + reason);
+    if (app.pvpModalOpen) renderPvpModal();
+    return;
+  }
+
+  const offerCheck = validateTradeOffer(localMon);
+  if (!offerCheck.ok) {
+    tr.client.send({ type: 'trade_abort', reason: offerCheck.message });
+    tr.myConfirmed = false; tr.peerConfirmed = false;
+    showToast(offerCheck.message);
+    if (app.pvpModalOpen) renderPvpModal();
+    return;
+  }
+
+  const incomingCheck = validateIncomingTrade(tr.peerOffer, app.save, tr.myOffer);
+  if (!incomingCheck.ok) {
+    tr.client.send({ type: 'trade_abort', reason: incomingCheck.message });
+    tr.myConfirmed = false; tr.peerConfirmed = false;
+    showToast(incomingCheck.message);
+    if (app.pvpModalOpen) renderPvpModal();
+    return;
+  }
+
+  const received = unpackTradedMonster(tr.peerOffer, app.core.progression, app.core.registry);
+  if (!received) {
+    const reason = 'ข้อมูลอสูรจากเพื่อนไม่ถูกต้อง';
+    tr.client.send({ type: 'trade_abort', reason });
+    tr.myConfirmed = false; tr.peerConfirmed = false;
+    showToast('⚠️ ' + reason);
+    if (app.pvpModalOpen) renderPvpModal();
+    return;
+  }
+
+  // Phase 1 Commit: remove local monster, record its DNA in device trade ledger, and persist save BEFORE acknowledging peer
+  const tradeId = [String(tr.myOffer.origin_uid), String(tr.peerOffer.origin_uid)].sort().join('|');
+  const [escrowMon] = box.splice(tr.myBoxIdx, 1);
+  recordSentOriginUid(tr.myOffer.origin_uid);
+  persistSaveChange(app.save);
+
+  tr.committing = true;
+  tr.localCommitted = true;
+  tr.escrowMon = escrowMon || null;
+  tr.pendingReceived = received;
+  tr.pendingTradeId = tradeId;
+  tr.status = '🔒 ล็อกและบันทึกฝั่งคุณแล้ว — กำลังรอฝั่งเพื่อนยืนยันการบันทึก...';
+  tr.client.send({ type: 'trade_committed', tradeId });
+
+  if (tr.peerCommitted && tr.peerTradeId === tradeId) {
+    finalizeTwoPhaseP2pTrade();
+  } else if (app.pvpModalOpen) {
+    renderPvpModal();
+  }
 }
 
 function renderPvpModal() {
@@ -3262,16 +3335,18 @@ function renderPvpModal() {
         ${renderTradeCard(tr.peerOffer, `📥 ข้อเสนอของ ${escapeHtml(tr.peerName || 'เพื่อน')}`)}
       </div>
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
-        <select id="selTradeMon" style="${selStyle}flex:1;">
+        <select id="selTradeMon" style="${selStyle}flex:1;" ${tr.committing ? 'disabled' : ''}>
           <option value="">-- เลือกอสูรจาก PC Box (${boxList.length} ตัว) เพื่อเสนอแลก --</option>
           ${boxList.map((m, idx) => {
             const st = app.core.registry.getStageInfo(m.species_id, m.stage);
             const nm = m.nickname || st?.name || m.species_id;
-            return `<option value="${idx}" ${tr.myBoxIdx === idx ? 'selected' : ''}>#${m.species_id} ${m.is_shiny ? '✨' : ''}${escapeHtml(nm)} (Lv.${m.level}${getAwakenStars(m) ? ` ★${getAwakenStars(m)}` : ''}${getRareTrait(m) ? ' 🌟' : ''})</option>`;
+            const check = validateTradeOffer(m);
+            const lockTag = !check.ok ? (m.is_traded ? ' [🤝 แลกแล้ว]' : ' [🚫 ห้ามแลกซ้ำ]') : '';
+            return `<option value="${idx}" ${tr.myBoxIdx === idx ? 'selected' : ''} ${!check.ok ? 'disabled' : ''}>#${m.species_id} ${m.is_shiny ? '✨' : ''}${escapeHtml(nm)} (Lv.${m.level}${getAwakenStars(m) ? ` ★${getAwakenStars(m)}` : ''}${getRareTrait(m) ? ' 🌟' : ''})${lockTag}</option>`;
           }).join('')}
         </select>
-        <button id="btnConfirmTrade" class="hud-btn" ${(!tr.myOffer || !tr.peerOffer || tr.myConfirmed) ? 'disabled' : ''} style="background:${tr.myConfirmed ? '#14532d' : '#16a34a'};border-color:#4ade80;padding:6px 14px;">
-          ${tr.myConfirmed ? '✅ ยืนยันแล้ว (รอเพื่อน...)' : '✅ ยืนยันแลกเปลี่ยน'}
+        <button id="btnConfirmTrade" class="hud-btn" ${(!tr.myOffer || !tr.peerOffer || tr.myConfirmed || tr.committing) ? 'disabled' : ''} style="background:${tr.myConfirmed ? '#14532d' : '#16a34a'};border-color:#4ade80;padding:6px 14px;">
+          ${tr.committing ? '🔒 กำลังบันทึกการแลก...' : (tr.myConfirmed ? '✅ ยืนยันแล้ว (รอเพื่อน...)' : '✅ ยืนยันแลกเปลี่ยน')}
         </button>
       </div>
       <div style="font-size:11px;color:#94a3b8;">สถานะยืนยัน: คุณ ${tr.myConfirmed ? '✅' : '⏳'} · เพื่อน ${tr.peerConfirmed ? '✅' : '⏳'} (หากเปลี่ยนตัวเสนอ ระบบจะรีเซ็ตการยืนยันทั้ง 2 ฝ่ายเพื่อความปลอดภัย)</div>
@@ -3439,7 +3514,7 @@ function renderPvpModal() {
       },
       onDisconnect: () => {
         tr.connected = false;
-        tr.myOffer = null; tr.peerOffer = null; tr.myConfirmed = false; tr.peerConfirmed = false;
+        resetTradeRoundState(tr);
         tr.status = 'เพื่อนออกจากห้องแลกเปลี่ยนแล้ว';
         if (app.pvpModalOpen) renderPvpModal();
       },
@@ -3449,17 +3524,39 @@ function renderPvpModal() {
           tr.peerName = msg.trainerName || 'เพื่อนนักพันธสัญญา';
           if (app.pvpModalOpen) renderPvpModal();
         } else if (msg.type === 'trade_offer') {
+          if (tr.committing || tr.localCommitted) return;
           tr.peerOffer = msg.offer || null;
           tr.myConfirmed = false;
           tr.peerConfirmed = false;
           if (app.pvpModalOpen) renderPvpModal();
         } else if (msg.type === 'trade_confirm') {
+          if (tr.committing || tr.localCommitted) return;
           tr.peerConfirmed = true;
           if (tr.myConfirmed && tr.peerConfirmed) {
-            executeAtomicP2pTrade();
+            beginTwoPhaseP2pTrade();
           } else if (app.pvpModalOpen) {
             renderPvpModal();
           }
+        } else if (msg.type === 'trade_committed') {
+          tr.peerCommitted = true;
+          tr.peerTradeId = msg.tradeId || null;
+          if (tr.localCommitted && tr.pendingTradeId === tr.peerTradeId) {
+            finalizeTwoPhaseP2pTrade();
+          } else if (tr.myConfirmed && tr.peerConfirmed && !tr.localCommitted) {
+            beginTwoPhaseP2pTrade();
+          }
+        } else if (msg.type === 'trade_abort') {
+          if (tr.localCommitted && !tr.peerCommitted && tr.escrowMon) {
+            if (!Array.isArray(app.save.storage_box)) app.save.storage_box = [];
+            app.save.storage_box.push(tr.escrowMon);
+            unrecordSentOriginUid(tr.escrowMon.origin_uid || tr.escrowMon.uid);
+            persistSaveChange(app.save);
+          }
+          resetTradeRoundState(tr);
+          const reason = msg.reason || 'การแลกเปลี่ยนไม่ผ่านการตรวจสอบความปลอดภัย';
+          tr.status = '⚠️ ' + reason;
+          showToast('⚠️ ' + reason);
+          if (app.pvpModalOpen) renderPvpModal();
         }
       },
     });
@@ -3498,12 +3595,12 @@ function renderPvpModal() {
     }
     if ($('btnLeaveTrade')) {
       $('btnLeaveTrade').onclick = () => {
-        tr.client.close(); tr.connected = false; tr.myBoxIdx = null; tr.myOffer = null; tr.peerOffer = null;
-        tr.myConfirmed = false; tr.peerConfirmed = false; tr.status = 'ออกจากห้องแลกแล้ว'; renderPvpModal();
+        tr.client.close(); tr.connected = false; resetTradeRoundState(tr); tr.status = 'ออกจากห้องแลกแล้ว'; renderPvpModal();
       };
     }
     if ($('selTradeMon')) {
       $('selTradeMon').onchange = (e) => {
+        if (tr.committing || tr.localCommitted) return;
         const val = e.target.value;
         tr.myConfirmed = false;
         tr.peerConfirmed = false;
@@ -3511,8 +3608,15 @@ function renderPvpModal() {
           tr.myBoxIdx = null;
           tr.myOffer = null;
         } else {
-          tr.myBoxIdx = Number(val);
-          tr.myOffer = packMonsterForTrade(boxList[tr.myBoxIdx]);
+          const pickedIdx = Number(val);
+          const check = validateTradeOffer(boxList[pickedIdx]);
+          if (!check.ok) {
+            showToast(check.message);
+            renderPvpModal();
+            return;
+          }
+          tr.myBoxIdx = pickedIdx;
+          tr.myOffer = packMonsterForTrade(boxList[pickedIdx]);
         }
         tr.client.send({ type: 'trade_offer', offer: tr.myOffer });
         renderPvpModal();
@@ -3520,10 +3624,17 @@ function renderPvpModal() {
     }
     if ($('btnConfirmTrade')) {
       $('btnConfirmTrade').onclick = () => {
-        if (!tr.myOffer || !tr.peerOffer || tr.myConfirmed) return;
+        if (!tr.myOffer || !tr.peerOffer || tr.myConfirmed || tr.committing) return;
+        const incomingCheck = validateIncomingTrade(tr.peerOffer, app.save, tr.myOffer);
+        if (!incomingCheck.ok) {
+          showToast(incomingCheck.message);
+          tr.status = incomingCheck.message;
+          renderPvpModal();
+          return;
+        }
         tr.myConfirmed = true;
         tr.client.send({ type: 'trade_confirm' });
-        if (tr.myConfirmed && tr.peerConfirmed) executeAtomicP2pTrade();
+        if (tr.myConfirmed && tr.peerConfirmed) beginTwoPhaseP2pTrade();
         else renderPvpModal();
       };
     }
