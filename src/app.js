@@ -278,6 +278,7 @@ async function boot() {
       getQuestRoute: (q) => app.minimap?.computeQuestGuide(q.quest_id, app.core.world.currentMap, app.core.world.player, app.save)?.routeNames || [],
       onTrackQuest: (questId, openMapAfter = false) => {
         app.trackedQuestId = questId || null;
+        if (questId) app.trackedHunt = null;
         if (questId) {
           const q = app.core.registry.questsById.get(questId);
           closeMenu();
@@ -287,6 +288,24 @@ async function boot() {
         } else {
           refreshQuestGuideHud();
           showToast('ปิดการนำทางภารกิจแล้ว');
+        }
+      },
+      onTrackHunt: async (target, warpNow = false) => {
+        if (!target || !target.zoneId) return;
+        app.trackedQuestId = null;
+        app.trackedHunt = target;
+        const z = app.core.registry.zonesById.get(target.zoneId);
+        const zName = z ? z.name_th : target.zoneId;
+        closeMenu();
+        if (warpNow) {
+          await transitionToZone(target.zoneId);
+          refreshQuestGuideHud();
+          showToast(`✈️ วาร์ปมาตามหา ${target.speciesName} ที่ ${zName} แล้ว!`);
+        } else {
+          refreshQuestGuideHud();
+          showToast(`🎯 เริ่มนำทางไปจับ ${target.speciesName} ที่ ${zName}`);
+          openWorldMapModal();
+          refreshWorldMapDetail(target.zoneId);
         }
       },
       onRequestEvolve: async (monster, rule, consumedItemId = null) => {
@@ -2135,8 +2154,12 @@ function renderShopModal() {
 }
 
 function getActiveQuestGuide() {
-  if (!app.trackedQuestId || !app.minimap || !app.save || !app.core.world.currentMap) return null;
+  if (!app.minimap || !app.save || !app.core.world.currentMap) return null;
   const { currentMap, player } = app.core.world;
+  if (app.trackedHunt) {
+    return app.minimap.computeHuntGuide(app.trackedHunt, currentMap, player, app.save);
+  }
+  if (!app.trackedQuestId) return null;
   if (app.trackedQuestId === TOWER_ZONE_ID && currentMap.zone_id === 'zone_border_town') {
     const warp = currentMap.warps.find(entry => entry.to_zone_id === TOWER_ZONE_ID);
     const title = 'หอคอยพันธสัญญา';
@@ -3904,7 +3927,7 @@ function renderBattleHudPlates() {
   for (const m of (app.save?.party || [])) {
     if (m && m.species_id != null) caughtSpeciesSet.add(Number(m.species_id));
   }
-  for (const m of (app.save?.storage || [])) {
+  for (const m of (app.save?.storage_box || app.save?.storage || [])) {
     if (m && m.species_id != null) caughtSpeciesSet.add(Number(m.species_id));
   }
   const isWildBattle = !!bs.isWild;
@@ -4627,6 +4650,12 @@ async function finishBattle(bs) {
     const dest = app.core.progression.addMonsterToRoster(app.save, bs.capturedMonster);
     showToast(dest.destination === 'party' ? '🐾 เข้าร่วมทีมหลักแล้ว!' : '📚 ทีมเต็ม — เก็บเข้าสมุดพันธสัญญาแล้ว!');
     app.core.story.recordCapture(app.save, bs.capturedMonster, bs.zoneId, bs.encounterMethod);
+    if (app.trackedHunt && String(app.trackedHunt.speciesId) === String(bs.capturedMonster.species_id)) {
+      const doneName = app.trackedHunt.speciesName || `#${bs.capturedMonster.species_id}`;
+      app.trackedHunt = null;
+      refreshQuestGuideHud();
+      showToast(`🎉 จับ ${doneName} ตามเป้าหมายสำเร็จแล้ว!`);
+    }
     tryCompleteQuest('mq_a1_03_binding');
     const readyB = recordBountyEvent(app.save, 'capture', { zoneId: bs.zoneId }, app.core.registry);
     if (readyB.length) showToast(`📜 สัญญาล่าค่าหัวสำเร็จแล้ว! แวะรับรางวัลที่กระดานคลาร่า`);
@@ -5310,7 +5339,13 @@ function bindGlobalEvents() {
     app.trackedQuestId = TOWER_ZONE_ID;
     refreshQuestGuideHud();
   };
-  $('btnGuideStop').onclick = () => { app.trackedQuestId = null; refreshQuestGuideHud(); showToast('ปิดการนำทางภารกิจแล้ว'); };
+  $('btnGuideStop').onclick = () => {
+    const wasHunt = !!app.trackedHunt;
+    app.trackedQuestId = null;
+    app.trackedHunt = null;
+    refreshQuestGuideHud();
+    showToast(wasHunt ? 'ปิดการนำทางตามหามอนสเตอร์แล้ว' : 'ปิดการนำทางภารกิจแล้ว');
+  };
   $('btnCloseWorldMap').onclick = () => closeWorldMapModal();
   $('worldMapCanvas').onclick = (e) => {
     if (!app.minimap) return;

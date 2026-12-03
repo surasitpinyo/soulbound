@@ -72,6 +72,7 @@ export class PokemonMenuController {
     this.onFastTravel = deps.onFastTravel || (() => {});
     this.onSettingsChanged = deps.onSettingsChanged || (() => {});
     this.onTrackQuest = deps.onTrackQuest || (() => {});
+    this.onTrackHunt = deps.onTrackHunt || (() => {});
     this.onRequestEvolve = deps.onRequestEvolve || null;
     this.getTrackedQuestId = deps.getTrackedQuestId || (() => null);
     this.getQuestRoute = deps.getQuestRoute || (() => []);
@@ -196,6 +197,7 @@ export class PokemonMenuController {
       const isSeen = isCaught || seenSet.has(sp.species_id);
       const isShiny = shinySet.has(sp.species_id);
       if (this.dexFilter === 'caught' && !isCaught) return false;
+      if (this.dexFilter === 'uncaught' && isCaught) return false;
       if (this.dexFilter === 'seen' && !isSeen) return false;
       if (this.dexFilter === 'shiny' && !isShiny) return false;
       if (q) {
@@ -207,11 +209,13 @@ export class PokemonMenuController {
     });
 
     const seenUnionCount = new Set([...seenSet, ...caughtSet]).size;
+    const uncaughtCount = Math.max(0, all.length - caughtSet.size);
     const filterBtns = [
-      ['seen',   `เคยพบ (${seenUnionCount})`],
-      ['caught', `จับแล้ว (${caughtSet.size})`],
-      ['shiny',  `✨ Shiny (${shinySet.size})`],
-      ['all',    `ทั้งหมด (${all.length})`],
+      ['uncaught', `🆕 ยังไม่จับ (${uncaughtCount})`],
+      ['seen',     `เคยพบ (${seenUnionCount})`],
+      ['caught',   `จับแล้ว (${caughtSet.size})`],
+      ['shiny',    `✨ Shiny (${shinySet.size})`],
+      ['all',      `ทั้งหมด (${all.length})`],
     ].map(([k, lbl]) => `
       <button data-dex-filter="${k}" style="padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:700;cursor:pointer;
         background:${this.dexFilter === k ? '#3730a3' : '#1e293b'};border:1px solid ${this.dexFilter === k ? '#818cf8' : '#334155'};color:#f8fafc;">${lbl}</button>
@@ -238,7 +242,38 @@ export class PokemonMenuController {
               ${entry.caught ? `<div style="font-size:10px;color:#94a3b8;margin-top:3px;">HP ${bs.hp} · ATK ${bs.atk} · DEF ${bs.def}<br/>SPA ${bs.spa} · SPD ${bs.spd} · SPE ${bs.spe}</div>` : ''}
             </div>`;
         }).join('');
-        const habHtml = entry.habitats.slice(0, 6).map((h) => `<span style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:3px 7px;font-size:11px;">📍 ${escapeHtml(h.zone_name_th)} (Lv.${h.min_level}–${h.max_level})</span>`).join(' ');
+        const unlockedZones = new Set((save.world && save.world.unlocked_zones) || ['zone_border_town']);
+        const methodLabels = {
+          tall_grass: '🌿 พงหญ้า',
+          forest_canopy: '🌲 ป่าลึก',
+          cave_floor: '🪨 ถ้ำ',
+          water_surface: '🌊 ผิวน้ำ',
+          fishing: '🎣 ตกปลา',
+          volcanic_crag: '🌋 หินลาวา',
+          snow_drift: '❄️ ลานหิมะ',
+          desert_sand: '🏜️ ทะเลทราย',
+          ruin_shrine: '🏛️ ซากโบราณ',
+          rift_anomaly: '🌀 รอยแยก',
+        };
+        const displaySpeciesName = entry.seen ? (entry.stages[0]?.name || `#${entry.species_id}`) : `อสูร #${entry.species_id}`;
+        const habHtml = entry.habitats.slice(0, 8).map((h) => {
+          const mLabel = methodLabels[h.method] || '🌿 พื้นที่เกิด';
+          const isUnlocked = unlockedZones.has(h.zone_id);
+          const rateTxt = h.rate_pct != null ? ` · โอกาส ${h.rate_pct}%` : '';
+          return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;width:100%;background:#111827;border:1px solid #334155;border-radius:8px;padding:6px 8px;font-size:11.5px;">
+              <div>
+                <b style="color:#f8fafc;">📍 ${escapeHtml(h.zone_name_th)}</b>
+                <span style="color:#94a3b8;font-size:11px;"> · ${mLabel} · Lv.${h.min_level}–${h.max_level}${rateTxt}</span>
+              </div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button data-dex-hunt-zone="${escapeHtml(h.zone_id)}" data-dex-hunt-species="${escapeHtml(entry.species_id)}" data-dex-hunt-name="${escapeHtml(displaySpeciesName)}" data-dex-hunt-method="${escapeHtml(mLabel)}" data-dex-hunt-min="${h.min_level}" data-dex-hunt-max="${h.max_level}"
+                  style="padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;background:#0369a1;border:1px solid #38bdf8;color:#f0f9ff;">📍 นำทางไปจับ</button>
+                ${isUnlocked ? `<button data-dex-warp-zone="${escapeHtml(h.zone_id)}" data-dex-hunt-species="${escapeHtml(entry.species_id)}" data-dex-hunt-name="${escapeHtml(displaySpeciesName)}" data-dex-hunt-method="${escapeHtml(mLabel)}" data-dex-hunt-min="${h.min_level}" data-dex-hunt-max="${h.max_level}"
+                  style="padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;background:#15803d;border:1px solid #4ade80;color:#f0fdf4;">✈️ วาร์ปไปเลย</button>` : ''}
+              </div>
+            </div>`;
+        }).join('');
         detailHtml = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <div>
@@ -246,7 +281,7 @@ export class PokemonMenuController {
               <div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">${entry.seen ? renderRarityBadge(this.registry.monstersById.get(entry.species_id)?.rarity || 'Common') + ' ' + renderTribeBadge(entry.tribe) + ' ' + renderTypeBadges(entry.elements) : '<span style="color:#64748b">ยังไม่เคยพบ</span>'}</div>
             </div>
             <div style="font-size:11.5px;color:#94a3b8;text-align:right;">
-              สถานะ: <b style="color:${entry.caught ? '#4ade80' : '#facc15'}">${entry.caught ? 'จับได้แล้ว' : entry.seen ? 'เคยพบเห็น' : 'ไม่รู้จัก'}</b><br/>
+              สถานะ: <b style="color:${entry.caught ? '#4ade80' : '#facc15'}">${entry.caught ? 'จับได้แล้ว' : entry.seen ? 'เคยพบเห็น' : 'ยังไม่เคยจับ'}</b><br/>
               ในครอบครอง: <b>${entry.ownedCount}</b> ตัว
             </div>
           </div>
@@ -256,8 +291,11 @@ export class PokemonMenuController {
               ${escapeHtml(entry.stages[0].description || '')}
               ${entry.ev_yield ? `<div style="margin-top:5px;color:#93c5fd;">🎯 EV Yield: +${entry.ev_yield.amount} ${entry.ev_yield.stat.toUpperCase()} · EXP Group: ${entry.exp_group}</div>` : ''}
             </div>
-            <div style="margin-top:8px;"><div style="font-size:11.5px;color:#94a3b8;margin-bottom:4px;">🗺️ แหล่งที่พบในโลก Valdoria:</div><div style="display:flex;gap:5px;flex-wrap:wrap;">${habHtml || '<span style="color:#64748b;font-size:11px;">เฉพาะเหตุการณ์พิเศษ/วิวัฒนาการ</span>'}</div></div>
           ` : ''}
+          <div style="margin-top:8px;">
+            <div style="font-size:11.5px;color:#7dd3fc;font-weight:700;margin-bottom:5px;">🗺️ แหล่งที่พบในโลก Valdoria (กดนำทางไปจับได้เลย):</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">${habHtml || '<span style="color:#94a3b8;font-size:11.5px;background:#0f172a;padding:7px 9px;border-radius:7px;border:1px solid #1e293b;">🏛️ ไม่พบในป่าทั่วไป (ได้รับจากเหตุการณ์พิเศษ / บอส / หอคอย / ฟักไข่)</span>'}</div>
+          </div>
         `;
       }
     }
@@ -1298,6 +1336,30 @@ export class PokemonMenuController {
     });
     container.querySelectorAll('[data-dex-select]').forEach((el) => {
       el.onclick = () => { this.selectedDexId = el.dataset.dexSelect; rerender(); };
+    });
+    container.querySelectorAll('[data-dex-hunt-zone]').forEach((el) => {
+      el.onclick = () => {
+        this.onTrackHunt({
+          speciesId: el.dataset.dexHuntSpecies,
+          speciesName: el.dataset.dexHuntName,
+          zoneId: el.dataset.dexHuntZone,
+          methodLabel: el.dataset.dexHuntMethod || '🌿 พื้นที่เกิด',
+          minLevel: Number(el.dataset.dexHuntMin || 1),
+          maxLevel: Number(el.dataset.dexHuntMax || 1),
+        }, false);
+      };
+    });
+    container.querySelectorAll('[data-dex-warp-zone]').forEach((el) => {
+      el.onclick = () => {
+        this.onTrackHunt({
+          speciesId: el.dataset.dexHuntSpecies,
+          speciesName: el.dataset.dexHuntName,
+          zoneId: el.dataset.dexWarpZone,
+          methodLabel: el.dataset.dexHuntMethod || '🌿 พื้นที่เกิด',
+          minLevel: Number(el.dataset.dexHuntMin || 1),
+          maxLevel: Number(el.dataset.dexHuntMax || 1),
+        }, true);
+      };
     });
     const dexIn = container.querySelector('[data-dex-search]');
     if (dexIn) dexIn.oninput = (e) => { this.dexSearch = e.target.value; rerender(); };

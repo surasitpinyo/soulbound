@@ -1,9 +1,9 @@
 {
-  "version": "1.9.1",
-  "buildTime": "2026-12-03T15:56:12Z",
-  "notes": "แสดงสถานะ 💍 จับแล้ว / 🆕 ยังไม่เคยจับ บนป้ายมอนสเตอร์ตอนต่อสู้ (นับรวมทุกขั้นในสายวิวัฒนาการเดียวกัน)",
+  "version": "1.9.2",
+  "buildTime": "2026-12-03T16:13:21Z",
+  "notes": "เพิ่มระบบ Bestiary Tracker: กรองมอนสเตอร์ที่ยังไม่เคยจับ ดูแมพเกิด+อัตราเจอ พร้อมปุ่มนำทางไปจับ / วาร์ปไปเลย (ไม่เพิ่มอัตราเกิด)",
   "fileCount": 1648,
-  "totalBytes": 128502726,
+  "totalBytes": 128512908,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": { "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb", "size": 751626 },
     "assets/backgrounds/battle/bg_frost_glacier.jpg": { "sha256": "63a4137018e55ef03d6b817886203cdd3fbbf9b10b1e69176c18487c8b6b9bb0", "size": 945327 },
@@ -1621,7 +1621,7 @@
     "data/world_zones.json": { "sha256": "f90709c4d7e25084b55696b4df8c34a79753652e2d08331549f87f742e962a61", "size": 42936 },
     "index.html": { "sha256": "ce74cc44c79b7930596662d13313b54daceda8528c3d3ed72a7935273c888b11", "size": 23006 },
     "manifest.json": { "sha256": "41f316daae626b209b9151c30b18555c4d2701663852ce76dd3872f66272943c", "size": 506 },
-    "src/app.js": { "sha256": "da0ff128b443bad1a8ab04e7ec1de77b2f0bddd6d05af764911feef979527140", "size": 312980 },
+    "src/app.js": { "sha256": "d9de2083c7b7de88c0a9bf4e14eef3024c9563a482421cb785b32e9809485d70", "size": 314548 },
     "src/audio/soundEngine.js": { "sha256": "9ddea4baa8f103faefda3731d9d39f4c38f1cfcaad5217f8dead51ced03f2a06", "size": 16311 },
     "src/engine/achievements.js": { "sha256": "1a8213982d55673adc08c07d8d42c6fc4c9978699496867fd169149700bc451e", "size": 6354 },
     "src/engine/battleEngine.js": { "sha256": "0de8a9b7319655eecc2cb8db7faa00d046367d7ef05ecaf2cd6537ebe1ebdab4", "size": 70359 },
@@ -1631,7 +1631,7 @@
     "src/engine/guildBounties.js": { "sha256": "ee21345d73b127a1b7e81a861678997371c8c58acd1ff35053599de0e2ddbc1b", "size": 11464 },
     "src/engine/huntChain.js": { "sha256": "c19c44277c27aa3ea2eb4056e6e8548ab1111090441097e926d79ae9142fd53b", "size": 4932 },
     "src/engine/index.js": { "sha256": "14ca2b953c7f7e6056453decbc409c28fe028e4655fbe1c3109524c03d583533", "size": 1345 },
-    "src/engine/progressionEngine.js": { "sha256": "d55b55145a62e5a53cb1cc17db0a85ce9b8e2c4a7548081fa56009a2f555b4e8", "size": 43725 },
+    "src/engine/progressionEngine.js": { "sha256": "41a4480a101eebd5c90c0ec4bcc9d7c6245e4c649e384a1400961a80bf613108", "size": 44363 },
     "src/engine/pvpSystem.js": { "sha256": "70d2e889776bddf825818f9f2ce19f3fc14ee1adf373a0b458487e4b6b6cc42b", "size": 19689 },
     "src/engine/riftOutbreak.js": { "sha256": "996d654140063b409c05339dae54d99e47697556f46f966044ac86bc39382e0a", "size": 5253 },
     "src/engine/soulAwakening.js": { "sha256": "385db8b829e4bbbf8c419997cacdd908e0c55dd87e1aedf2bac3a97ba3d054d6", "size": 33414 },
@@ -1650,8 +1650,8 @@
     "src/render/overworldRenderer.js": { "sha256": "5de99d2254c3cca5e493a3d24be4eb313ede2bab5f056db5938bc5ef513e23d2", "size": 61554 },
     "src/render/pixelSpriteEngine.js": { "sha256": "f7db753c44f50ad13aa82bc1b1dd5666f7e4fc6fe555f580fc51d3052706e702", "size": 39471 },
     "src/styles/game.css": { "sha256": "f7c57c28bb0cc969fc662b013a736a639f5dc50def6c27477820adf521da4522", "size": 29948 },
-    "src/ui/pokemonMenuSystem.js": { "sha256": "dd838638afec93c05db255a5ea0d2f7044db4ade666802103d927de77e93f2cf", "size": 127325 },
+    "src/ui/pokemonMenuSystem.js": { "sha256": "1bad33b9465cc9f684c3545257a65b4bf18e31edd7e717d972176b351edda94b", "size": 131397 },
     "src/ui/uiComponents.js": { "sha256": "eaa93a219e946b50e618b796d7614e815b49857d0d60302654550fa267ad2847", "size": 19898 },
-    "src/ui/worldMapWidget.js": { "sha256": "c4060d9a659fcba954913caf90a3371bd6b1476f380e7269689029254f231b2e", "size": 44607 }
+    "src/ui/worldMapWidget.js": { "sha256": "2f83c71069d1fb6194cc3ee1624e7dd14e4de834516793db409e3a31bf9464c4", "size": 48511 }
   }
 }

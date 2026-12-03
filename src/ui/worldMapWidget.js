@@ -323,6 +323,87 @@ export class MinimapAndWorldMap {
     };
   }
 
+  /** Compute live Bestiary Hunt GPS Waypoint (route to spawn zone + nearest encounter tile, no odds boost) */
+  computeHuntGuide(huntTarget, currentMap, player, saveState) {
+    if (!huntTarget || !huntTarget.zoneId || !currentMap || !saveState) return null;
+    const curZid = saveState.world.current_zone_id;
+    const targetZid = huntTarget.zoneId;
+    const targetZ = this.registry.zonesById.get(targetZid);
+    const targetZoneName = targetZ ? targetZ.name_th : targetZid;
+    const pathIds = this.findZonePath(curZid, targetZid, saveState);
+    const routeNames = pathIds.map((id) => this.registry.zonesById.get(id)?.name_th || id);
+    const title = `ตามหา: ${huntTarget.speciesName || `#${huntTarget.speciesId}`}`;
+
+    if (curZid !== targetZid) {
+      const nextZid = pathIds.length >= 2 ? pathIds[1] : targetZid;
+      const nextZ = this.registry.zonesById.get(nextZid);
+      const nextName = nextZ ? nextZ.name_th : nextZid;
+      const warp = (currentMap.warps || []).find((w) => w.to_zone_id === nextZid);
+      const tx = warp ? Math.round((warp.x1 + (warp.x2 ?? warp.x1)) / 2) : Math.round(currentMap.width / 2);
+      const ty = warp ? Math.round((warp.y1 + (warp.y2 ?? warp.y1)) / 2) : Math.round(currentMap.height / 2);
+      const dist = Math.round(Math.hypot(tx - player.x, ty - player.y));
+      return {
+        huntSpeciesId: huntTarget.speciesId,
+        title,
+        targetZoneId: targetZid,
+        targetZoneName,
+        nextZoneId: nextZid,
+        pathIds,
+        routeNames,
+        tx,
+        ty,
+        kind: 'warp',
+        dist,
+        label: nextName,
+        stepText: `ไปทาง ${nextName} → เป้าหมาย: ${targetZoneName} (${huntTarget.methodLabel || '🌿'} Lv.${huntTarget.minLevel}–${huntTarget.maxLevel}) (ห่าง ~${dist} ก้าว)`,
+      };
+    }
+
+    // Already in target spawn zone: point to nearest matching encounter tile
+    const tileAt = (x, y) => {
+      const row = currentMap.ground[y];
+      return (Array.isArray(row) ? row : row?.value || [])[x];
+    };
+    const isFishing = String(huntTarget.methodLabel || '').includes('ตกปลา');
+    const feet = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    let tx = Math.round(player.x);
+    let ty = Math.round(player.y);
+    let bestD = 99999;
+    let foundTile = false;
+    for (let y = 1; y < currentMap.height - 1; y++) {
+      for (let x = 1; x < currentMap.width - 1; x++) {
+        const tid = tileAt(x, y);
+        const tileDef = this.registry.tilesById.get(tid);
+        const candidate = isFishing
+          ? feet.some(([dx, dy]) => this.registry.tilesById.get(tileAt(x + dx, y + dy))?.flags?.includes('fishable'))
+            && this.world?.canStepInto(x, y, 'down').ok
+          : !!this.world?.getTileEncounterGroup(tileDef, targetZid);
+        if (candidate) {
+          const d = Math.hypot(x - player.x, y - player.y);
+          if (d < bestD) { bestD = d; tx = x; ty = y; foundTile = true; }
+        }
+      }
+    }
+    const dist = foundTile ? Math.round(bestD) : 0;
+    return {
+      huntSpeciesId: huntTarget.speciesId,
+      title,
+      targetZoneId: targetZid,
+      targetZoneName,
+      nextZoneId: targetZid,
+      pathIds: [curZid],
+      routeNames: [targetZoneName],
+      tx,
+      ty,
+      kind: isFishing ? 'fishing' : 'wild',
+      dist,
+      label: huntTarget.speciesName || `#${huntTarget.speciesId}`,
+      stepText: dist <= 1
+        ? `✅ อยู่ในจุดเกิดแล้ว! เดินหาใน ${huntTarget.methodLabel || 'พื้นที่เกิด'} (Lv.${huntTarget.minLevel}–${huntTarget.maxLevel}) ได้เลย`
+        : `✅ ถึง ${targetZoneName} แล้ว! เดินเข้า ${huntTarget.methodLabel || 'จุดเกิดอสูร'} (Lv.${huntTarget.minLevel}–${huntTarget.maxLevel}) (ห่าง ~${dist} ก้าว)`,
+    };
+  }
+
   /** Render crisp Local Zone Minimap into corner canvas (with live Quest GPS path & target beacon!) */
   renderLocalMinimap(canvas, map, player, saveState, t, questGuide = null) {
     if (!canvas || !map) return;

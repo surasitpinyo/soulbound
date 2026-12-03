@@ -941,22 +941,35 @@ export class ProgressionEngine {
     const prog = this.registry.progressionById.get(speciesId) || {};
     const evolutions = this.registry.evolutionsBySpecies.get(speciesId) || [];
 
-    // Locate wild habitats across all 30 zones
+    // Locate wild habitats across all zones (with exact normalized encounter % — no odds boost)
+    const allWild = (this.registry.raw && this.registry.raw.wildEncounters) || [];
+    const poolWeightByKey = new Map();
+    for (const enc of allWild) {
+      const k = `${enc.zone_id}:${enc.encounter_method}`;
+      const w = Number(enc.encounter_weight || enc.weight || 1);
+      poolWeightByKey.set(k, (poolWeightByKey.get(k) || 0) + (w > 0 ? w : 1));
+    }
     const habitats = [];
     const seenZones = new Set();
-    for (const enc of ((this.registry.raw && this.registry.raw.wildEncounters) || [])) {
-      if (enc.species_id === speciesId && !seenZones.has(`${enc.zone_id}:${enc.encounter_method}`)) {
-        seenZones.add(`${enc.zone_id}:${enc.encounter_method}`);
+    for (const enc of allWild) {
+      const key = `${enc.zone_id}:${enc.encounter_method}`;
+      if (enc.species_id === speciesId && !seenZones.has(key)) {
+        seenZones.add(key);
         const z = this.registry.zonesById.get(enc.zone_id);
+        const w = Number(enc.encounter_weight || enc.weight || 1);
+        const totalW = poolWeightByKey.get(key) || 1;
+        const ratePct = Math.round(((w > 0 ? w : 1) / totalW) * 1000) / 10;
         habitats.push({
           zone_id: enc.zone_id,
           zone_name_th: z ? z.name_th : enc.zone_id,
           method: enc.encounter_method,
           min_level: enc.min_level,
           max_level: enc.max_level,
+          rate_pct: ratePct,
         });
       }
     }
+    habitats.sort((a, b) => (b.rate_pct || 0) - (a.rate_pct || 0));
 
     const ownedCount = [...(saveState.party || []), ...(saveState.storage_box || [])]
       .filter((m) => m.species_id === speciesId).length;
