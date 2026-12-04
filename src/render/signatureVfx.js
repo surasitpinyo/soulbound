@@ -154,19 +154,38 @@ export function drawSignatureVfx(eng, fx) {
         drawJawPair(ctx, tx, ty, gap * scale, scale, pal.core, pal.mid, 5);
       }
 
-      if (sinceImpact >= 0 && sinceImpact < 0.36) {
-        const emberT = sinceImpact / 0.36;
-        const travel = 1 - (1 - emberT) ** 2;
+      if (sinceImpact >= 0 && sinceImpact < 0.48) {
         const pixel = Math.max(1, Math.round(2 * scale));
-        ctx.globalAlpha = 0.9 * (1 - emberT);
+        const drift = (1 - Math.exp(-4 * sinceImpact)) / 4;
+        const trailTime = Math.max(0, sinceImpact - 0.026);
+        const trailDrift = (1 - Math.exp(-4 * trailTime)) / 4;
+        const gravity = 315;
         for (let i = 0; i < 14; i++) {
-          const angle = seed + i * Math.PI * 2 / 14;
-          const radius = (12 + travel * (32 + (i % 4) * 11)) * scale;
-          const x = tx + Math.cos(angle) * radius;
-          const y = ty + Math.sin(angle) * radius * 0.65 + emberT * emberT * 9 * scale;
-          const size = pixel * (i % 3 === 0 ? 2 : 1);
-          ctx.fillStyle = i % 4 === 0 ? pal.core : i % 2 === 0 ? pal.glow : pal.mid;
-          ctx.fillRect(Math.round(x / pixel) * pixel, Math.round(y / pixel) * pixel, size, size);
+          const angle = seed + i * Math.PI * 2 / 14 + Math.sin(seed + i * 4.13) * 0.18;
+          const speed = 175 + (i * 47) % 210;
+          const life = 0.18 + ((i * 83) % 300) / 1000;
+          const cool = sinceImpact / life;
+          if (cool >= 1) continue;
+
+          const vx = Math.cos(angle) * speed;
+          const vy = Math.sin(angle) * speed * 0.68 - 100;
+          const originX = tx + Math.cos(angle) * 12 * scale;
+          const originY = ty + Math.sin(angle) * 7 * scale;
+          const x = Math.round((originX + vx * drift * scale) / pixel) * pixel;
+          const y = Math.round((originY + (vy * drift + gravity * sinceImpact ** 2) * scale) / pixel) * pixel;
+          const opacity = (1 - cool) ** 1.35;
+          const size = i % 3 === 0 && cool < 0.46 ? 2 * pixel : pixel;
+
+          const tailX = Math.round((originX + vx * trailDrift * scale) / pixel) * pixel;
+          const tailY = Math.round((originY + (vy * trailDrift + gravity * trailTime ** 2) * scale) / pixel) * pixel;
+          if (sinceImpact > 0.026 && (tailX !== x || tailY !== y)) {
+            ctx.globalAlpha = opacity * 0.34;
+            ctx.fillStyle = cool < 0.54 ? pal.mid : pal.dark;
+            ctx.fillRect(tailX, tailY, pixel, pixel);
+          }
+          ctx.globalAlpha = opacity;
+          ctx.fillStyle = cool < 0.2 ? pal.core : cool < 0.48 ? pal.glow : cool < 0.75 ? pal.mid : pal.dark;
+          ctx.fillRect(x, y, size, size);
         }
       }
       break;
