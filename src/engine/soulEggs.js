@@ -124,12 +124,15 @@ export function accelerateSoulEggs(save) {
   return { ok: true, anyReady };
 }
 
+import { getRelicBonuses } from './soulRelics.js';
 export function advanceSoulEggs(save, steps = 1) {
   const eggs = ensureSoulEggs(save);
+  const mult = getRelicBonuses(save).eggStepMult || 1;
+  const effSteps = Math.max(1, Math.round(steps * mult));
   let ready = false;
   for (const egg of eggs) {
     if ((egg.steps_left || 0) > 0) {
-      egg.steps_left = Math.max(0, egg.steps_left - steps);
+      egg.steps_left = Math.max(0, egg.steps_left - effSteps);
     }
     if (egg.steps_left <= 0) ready = true;
   }

@@ -232,6 +232,8 @@ export function getSoulEssence(save) {
   return Math.max(0, Number(save?.soul_essence || 0));
 }
 
+import { getRelicBonuses } from './soulRelics.js';
+
 export function sacrificeBoxMonster(save, uid, registry) {
   if (!save || !Array.isArray(save.storage_box)) return { ok: false, message: 'ไม่พบข้อมูลกล่องเก็บอสูร' };
   const idx = save.storage_box.findIndex((m) => m.uid === uid);
@@ -240,7 +242,8 @@ export function sacrificeBoxMonster(save, uid, registry) {
   const sp = registry?.monstersById?.get(String(mon.species_id));
   const stInfo = registry?.getStageInfo?.(mon.species_id, mon.stage);
   const name = mon.nickname || stInfo?.name || sp?.stages?.[0]?.name || mon.species_id;
-  const gain = getSacrificeSoulYield(mon, registry);
+  const relicMult = getRelicBonuses(save).sacrificeSoulMult || 1;
+  const gain = Math.max(1, Math.round(getSacrificeSoulYield(mon, registry) * relicMult));
   save.storage_box.splice(idx, 1);
   save.soul_essence = getSoulEssence(save) + gain;
   return { ok: true, gain, totalSoul: save.soul_essence, name };

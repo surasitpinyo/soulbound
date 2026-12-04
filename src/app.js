@@ -44,6 +44,12 @@ import {
   STAR_AURA_META, getAwakenStars, getRareTrait, renderAwakenStarAura, renderStarString,
 } from './engine/soulAwakening.js';
 import {
+  SOUL_RELICS, ensureRelicState, getRelicBonuses, buySoulRelic,
+} from './engine/soulRelics.js';
+import {
+  getActiveLunarEvent, getLunarBonuses, getCurrentNightId,
+} from './engine/lunarEvents.js';
+import {
   TradeRoomClient, packMonsterForTrade, unpackTradedMonster,
   ensureOriginUid, validateTradeOffer, validateIncomingTrade, recordSentOriginUid, unrecordSentOriginUid,
 } from './engine/tradeSystem.js';
@@ -568,7 +574,36 @@ function refreshOverworldHud() {
   const hh = String(Math.floor(mins / 60)).padStart(2, '0');
   const mm = String(mins % 60).padStart(2, '0');
   const icon = (mins >= 1170 || mins < 330) ? '🌙' : (mins >= 1080 ? '🌅' : '☀️');
-  $('hudClock').textContent = `${icon} ${hh}:${mm}`;
+  const lunarEv = getActiveLunarEvent(app.save);
+  const clockEl = $('hudClock');
+  if (clockEl) {
+    if (lunarEv) {
+      clockEl.textContent = `${lunarEv.icon} ${hh}:${mm} ${lunarEv.short_th}`;
+      clockEl.style.color = lunarEv.color;
+      clockEl.title = `${lunarEv.icon} ${lunarEv.name_th}: ${lunarEv.summary_th} (แตะเพื่อดูรายละเอียด)`;
+      const lunarKey = `${getCurrentNightId(app.save)}:${lunarEv.id}`;
+      if (app._lastAnnouncedLunarKey !== lunarKey) {
+        app._lastAnnouncedLunarKey = lunarKey;
+        showToast(`${lunarEv.icon} ${lunarEv.name_th} มาเยือนแล้ว! (${lunarEv.summary_th})`);
+      }
+    } else {
+      clockEl.textContent = `${icon} ${hh}:${mm}`;
+      clockEl.style.color = '';
+      clockEl.title = 'เวลาในโลก Valdoria (กลางคืน 19:30–05:30 มีโอกาสเกิดคืนจันทราสีเลือด / แสงออโรร่า)';
+    }
+    clockEl.style.cursor = 'pointer';
+    if (!clockEl._lunarBound) {
+      clockEl._lunarBound = true;
+      clockEl.onclick = () => {
+        const curEv = getActiveLunarEvent(app.save);
+        if (curEv) {
+          showToast(`${curEv.icon} ${curEv.name_th}: ${curEv.summary_th}`);
+        } else {
+          showToast('☀️ คืนปกติ — ช่วงกลางคืน (19:30–05:30) มีโอกาสเกิด 🩸 คืนจันทราสีเลือด หรือ 🌌 คืนแสงออโรร่า!');
+        }
+      };
+    }
+  }
 
   const repelBadge = $('hudRepelBadge');
   const repelStepsEl = $('hudRepelSteps');
@@ -1035,10 +1070,10 @@ function openQuickGuideModal() {
         '<b>PvP สด & รหัสทีม:</b> สร้างห้อง 6 หลักดวลสด 1v1/2v2 (Lv.50 หรือ Free) · <b>กฎเหล็ก Legendary สูงสุด 1 ตัว/ทีม</b> · <b>จับเวลา 30 วิ/เทิร์น</b> · ปุ่มยอมแพ้ต้องกดยืนยัน 2 ครั้งป้องกันพลาด',
         '<b>แลกมอนสเตอร์กับเพื่อน:</b> ใช้รหัสห้อง 6 หลัก + ยืนยัน 2 ขั้น (2-Phase Commit) พร้อม <b>รหัส DNA (origin_uid)</b> ป้องกันการปั้มและห้ามใช้ตัวโคลนซ้ำใน PvP',
       ])}
-      ${sec('🗺️ โลก Valdoria 39 แมพ, Hunt Chain, รอยแยก & หอคอยไร้สิ้นสุด', '#fde047', [
-        '<b>39 แมพ & เผ่าใหม่:</b> สำรวจครบ 39 โซน พร้อมเผ่า <b>⚙️ Construct</b>, <b>🦴 Ancient Fossils</b> และ <b>✨ Spirit</b>',
-        '<b>Hunt Chain & รอยแยก:</b> ล่าต่อเนื่อง 10 / 25 / 50+ รับโบนัส IV/Shiny · รอยแยกสุ่มมีอสูรอัลฟ่า (15%)',
-        '<b>เมืองชายแดน & หอคอย:</b> ฟื้นฟูลานฝึก/โรงปรุงยา/แท่นหลอม · ลุยหอคอยไร้สิ้นสุดชั้น 21+ และศึกบอสลับหลังองก์ 5',
+      ${sec('🗺️ โลก Valdoria 39 แมพ, คืนพิเศษ, เครื่องรางทีม & หอคอยไร้สิ้นสุด', '#fde047', [
+        '<b>🔮 เครื่องรางประจำทีม (Soul Relics · 8 ชิ้น):</b> ซื้อได้ที่ <b>ร้านคลาร่า (เมืองชายแดน)</b> และสวมใส่ได้ 1 ชิ้นในหน้าเมนู <b>ปาร์ตี้</b> (EXP +20%, ทอง +25%, จับ +15%, ฟักไข่ไว 2×, Soul +25%, ฮีลหลังสู้ 15%, Shiny +1 รอบ, ขยายโบนัสคืนพิเศษ 2×)',
+        '<b>🩸 คืนจันทราสีเลือด & 🌌 คืนแสงออโรร่า:</b> สุ่มเกิดช่วงกลางคืน (19:30–05:30) — แตะที่นาฬิกาด้านบนเพื่อดูโบนัส (EXP/ทอง +20%, +1 Soul จากอสูรป่า, โอกาส Shiny +1 รอบ)',
+        '<b>39 แมพ & Hunt Chain:</b> สำรวจครบ 39 โซน พร้อมเผ่า <b>⚙️ Construct</b>, <b>🦴 Ancient Fossils</b> และ <b>✨ Spirit</b> · ล่าต่อเนื่อง 10 / 25 / 50+ รับโบนัส IV/Shiny',
       ])}
       ${sec('🔄 ระบบอัพเดทแพทช์อัตโนมัติ (OTA Patch)', '#38bdf8', [
         '<b>อัพเดทง่ายไม่ต้องลง APK ใหม่:</b> กดปุ่ม <b>🔄 อัพเดทแพทช์</b> ที่หน้า Title Screen เพื่อโหลดไฟล์แพทช์ล่าสุดจาก GitHub Pages ได้ทันที (เซฟเดิมอยู่ครบ 100%)',
@@ -2138,7 +2173,7 @@ function renderShopModal() {
   const list = $('shopList');
 
   if (app.shopMode === 'buy') {
-    list.innerHTML = (shop.items || []).map((iid) => {
+    const itemsHtml = (shop.items || []).map((iid) => {
       const it = app.core.registry.itemsById.get(iid);
       if (!it || it.price_gold <= 0) return '';
       const canBuy = app.save.player.gold >= it.price_gold;
@@ -2152,10 +2187,49 @@ function renderShopModal() {
           <button data-buy-item="${iid}" ${canBuy ? '' : 'disabled'} class="hud-btn" style="white-space:nowrap;${canBuy ? 'background:#166534;border-color:#4ade80;' : 'opacity:0.4;'}">ซื้อ ${it.price_gold.toLocaleString()} G</button>
         </div>`;
     }).join('');
+    let relicsHtml = '';
+    if (shop.shop_id === 'shop_guild_supply') {
+      const rSt = ensureRelicState(app.save);
+      relicsHtml = `
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid #334155;">
+          <div style="font-size:13px;font-weight:900;color:#c084fc;margin-bottom:6px;">🔮 เครื่องรางประจำทีม (Soul Relics · ซื้อครั้งเดียวถาวร สวมใส่ในหน้าปาร์ตี้)</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${SOUL_RELICS.map((r) => {
+              const hasIt = rSt.owned.includes(r.id);
+              const canBuy = !hasIt && (app.save.player.gold || 0) >= r.price_gold;
+              return `
+                <div style="background:#0f172a;border:1px solid ${hasIt ? '#4ade80' : '#334155'};border-radius:9px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <div>
+                    <div style="font-weight:800;font-size:13px;color:${r.color};">${r.icon} ${escapeHtml(r.name_th)} <span style="font-size:10.5px;color:#94a3b8;">(${escapeHtml(r.name)})</span></div>
+                    <div style="font-size:11px;color:#cbd5e1;">${escapeHtml(r.summary_th)}</div>
+                  </div>
+                  <button data-buy-relic="${r.id}" ${canBuy ? '' : 'disabled'} class="hud-btn" style="white-space:nowrap;${hasIt ? 'background:#14532d;border-color:#4ade80;opacity:0.75;' : (canBuy ? 'background:#6d28d9;border-color:#c084fc;' : 'opacity:0.4;')}">
+                    ${hasIt ? '✅ มีแล้ว' : `ซื้อ ${r.price_gold.toLocaleString()} G`}
+                  </button>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+    list.innerHTML = itemsHtml + relicsHtml;
     list.querySelectorAll('[data-buy-item]').forEach((b) => {
       b.onclick = () => {
         const res = app.core.progression.buyItem(app.save, b.dataset.buyItem, 1);
         if (res.ok) { app.sound.playSfx('sfx_ui_confirm'); refreshOverworldHud(); renderShopModal(); showToast(`ซื้อสำเร็จ (-${res.cost.toLocaleString()} G)`); }
+      };
+    });
+    list.querySelectorAll('[data-buy-relic]').forEach((b) => {
+      b.onclick = () => {
+        const res = buySoulRelic(app.save, b.dataset.buyRelic);
+        if (res.ok) {
+          persistSaveChange(app.save);
+          app.sound.playSfx('sfx_level_up');
+          refreshOverworldHud();
+          renderShopModal();
+          showToast(res.message);
+        } else {
+          showToast('⚠️ ' + res.message);
+        }
       };
     });
   } else {
@@ -2599,6 +2673,18 @@ function markSpeciesSeen(speciesId) {
   }
 }
 
+function getEffectivePveBonuses() {
+  const base = app.crestBonuses || {};
+  const relicB = getRelicBonuses(app.save);
+  const lunarB = getLunarBonuses(app.save, relicB.lunarBonusMult);
+  return {
+    ...base,
+    exp: (base.exp || 1) * relicB.expMult * lunarB.expMult,
+    gold: (base.gold || 1) * relicB.goldMult * lunarB.goldMult,
+    capture: (base.capture || 1) * relicB.catchMult,
+  };
+}
+
 function startWildBattle(wild) {
   if (wild && wild.monster) markSpeciesSeen(wild.monster.species_id);
   const ctx = app.core.world.getCurrentBattleContext(app.save, wild.battleSurface || wild.method);
@@ -2615,7 +2701,7 @@ function startWildBattle(wild) {
     isNightOrRift: ctx.is_night_or_rift,
     battleMeta: {
       expShare: app.save.settings.exp_share !== false,
-      crestBonuses: app.crestBonuses,
+      crestBonuses: getEffectivePveBonuses(),
       huntChainBonuses: wild.method !== 'static_legendary' ? getHuntChainState(app.save, ctx.zone_id) : null,
       isRiftOutbreak: Boolean(wild.is_rift_outbreak),
       isRiftAlpha: Boolean(wild.is_rift_alpha),
@@ -3754,7 +3840,7 @@ function startTrainerBattle(battleId, isRematch = false) {
     arena: crest?.weather && arena ? { ...arena, ambient_particles: particles[crest.weather] } : arena,
     weather: crest?.weather || ctx.weather,
     isNightOrRift: ctx.is_night_or_rift,
-    battleMeta: { npcDef: built.def, isRematch, expShare: app.save.settings.exp_share !== false, crestBonuses: app.crestBonuses },
+    battleMeta: { npcDef: built.def, isRematch, expShare: app.save.settings.exp_share !== false, crestBonuses: getEffectivePveBonuses() },
   });
   const bType = String(built.def.battle_type || '').toLowerCase();
   const battleBgm = (bType === 'raid_boss' || bType === 'story_boss' || bType === 'final_boss')
@@ -5026,6 +5112,25 @@ async function finishBattle(bs) {
       }
       completed.forEach(announceQuestCompletion);
       endingUnlocked = completed.includes('mq_a4_03_final_malkor');
+    }
+    if ((bs.winner === 'player' || bs.winner === 'captured') && !bs.battleMeta?.isPvp && !bs.battleMeta?.practice) {
+      const relicB = getRelicBonuses(app.save);
+      const lunarB = getLunarBonuses(app.save, relicB.lunarBonusMult);
+      if (relicB.postBattleHealFrac > 0) {
+        for (const pm of (app.save.party || [])) {
+          if (pm && (pm.current_hp || 0) > 0) {
+            const st = app.core.progression.calculateStats(pm);
+            pm.current_hp = Math.min(st.hp, pm.current_hp + Math.max(1, Math.round(st.hp * relicB.postBattleHealFrac)));
+          }
+        }
+      }
+      let bonusSoul = 0;
+      if (bs.isWild && lunarB.wildSoulBonus > 0) bonusSoul += lunarB.wildSoulBonus;
+      if (!bs.isWild && bs.winner === 'player' && relicB.trainerSoulBonus > 0) bonusSoul += relicB.trainerSoulBonus;
+      if (bonusSoul > 0) {
+        app.save.soul_essence = Number(app.save.soul_essence || 0) + bonusSoul;
+        showToast(`✨ ได้รับ +${bonusSoul} Soul เพิ่มเติม${lunarB.event?.id === 'blood_moon' && bs.isWild ? ' (คืนจันทราสีเลือด)' : ' (โคมเก็บวิญญาณ)'}!`);
+      }
     }
   } else if (bs.winner === 'enemy') {
     const pen = app.core.progression.applyDefeatPenalty(app.save);

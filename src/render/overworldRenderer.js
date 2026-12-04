@@ -8,6 +8,7 @@
 
 import { questBattleIds } from '../engine/storyEngine.js';
 import { APOTHECARY_RESTORED, SOUL_FORGE_RESTORED, TRAINING_RESTORED } from '../engine/townProjects.js';
+import { getActiveLunarEvent } from '../engine/lunarEvents.js';
 
 const TS = 32;
 const NON_SOLID_PROPS = new Set(['prop_wild_ferns', 'prop_reed_cluster', 'prop_pebble_patch', 'prop_glowing_mushroom']);
@@ -1192,8 +1193,12 @@ export class OverworldRenderer {
     let tint = null;
     let glowStrength = 0;
 
+    const lunarEvent = getActiveLunarEvent(saveState);
     if (mins >= 1080 && mins < 1170) { tint = 'rgba(74, 24, 38, 0.30)'; glowStrength = 0.65; } // Dusk
-    else if (mins >= 1170 || mins < 330) { tint = 'rgba(6, 10, 28, 0.56)'; glowStrength = 1.0; } // Night / Midnight
+    else if (mins >= 1170 || mins < 330) {
+      tint = lunarEvent ? lunarEvent.tint : 'rgba(6, 10, 28, 0.56)';
+      glowStrength = 1.0;
+    } // Night / Midnight (with Blood Moon or Aurora Night atmosphere!)
     else if (mins >= 330 && mins < 400) { tint = 'rgba(56, 36, 52, 0.22)'; glowStrength = 0.4; } // Dawn
 
     if (map.biome === 'abyssal_core' || map.biome === 'moon_tower' || map.biome === 'necropolis') {
@@ -1204,6 +1209,26 @@ export class OverworldRenderer {
       ctx.save();
       ctx.fillStyle = tint;
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      if (lunarEvent && saveState?.settings?.ambient_fx !== false) {
+        const vw = this.canvas.width;
+        const vh = this.canvas.height;
+        if (lunarEvent.id === 'aurora_night') {
+          const shift = Math.sin(t * 0.0008) * 60;
+          const gr = ctx.createLinearGradient(0, 0, vw, vh * 0.42);
+          gr.addColorStop(0, 'rgba(16, 185, 129, 0.16)');
+          gr.addColorStop(0.5, 'rgba(56, 189, 248, 0.14)');
+          gr.addColorStop(1, 'rgba(168, 85, 247, 0.08)');
+          ctx.fillStyle = gr;
+          ctx.fillRect(0, 0, vw, vh * 0.45 + shift * 0.2);
+        } else if (lunarEvent.id === 'blood_moon') {
+          const pulse = 0.08 + 0.04 * Math.sin(t * 0.0015);
+          const gr = ctx.createRadialGradient(vw * 0.82, vh * 0.14, 18, vw * 0.82, vh * 0.14, vw * 0.48);
+          gr.addColorStop(0, `rgba(244, 63, 94, ${pulse + 0.12})`);
+          gr.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = gr;
+          ctx.fillRect(0, 0, vw, vh);
+        }
+      }
       ctx.restore();
     }
 

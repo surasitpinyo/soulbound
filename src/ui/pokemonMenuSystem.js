@@ -13,6 +13,7 @@
  */
 
 import { escapeHtml, renderTypeBadges, renderTribeBadge, renderRarityBadge, renderHpBar, renderExpBar } from './uiComponents.js';
+import { SOUL_RELICS, RELIC_BY_ID, ensureRelicState, getEquippedRelic, equipSoulRelic } from '../engine/soulRelics.js';
 import { questBattleIds } from '../engine/storyEngine.js';
 import { dragonIdleHolds } from '../render/dragonIdleTiming.js';
 import { claimAchievement, getAchievements, setAchievementDecoration } from '../engine/achievements.js';
@@ -792,6 +793,25 @@ export class PokemonMenuController {
       `;
     }
 
+    const relicSt = ensureRelicState(save);
+    const activeRelic = getEquippedRelic(save);
+    const ownedRelics = (relicSt.owned || []).map((id) => RELIC_BY_ID.get(id)).filter(Boolean);
+    const relicBarHtml = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px;padding:7px 10px;border-radius:9px;background:rgba(15,23,42,0.9);border:1px solid ${activeRelic ? activeRelic.color : '#334155'};">
+        <div style="font-size:11.5px;color:#e2e8f0;">
+          <b>🔮 เครื่องรางประจำทีม:</b>
+          ${activeRelic
+            ? `<span style="color:${activeRelic.color};font-weight:800;">${activeRelic.icon} ${escapeHtml(activeRelic.name_th)}</span> <span style="color:#94a3b8;">(${escapeHtml(activeRelic.summary_th)})</span>`
+            : `<span style="color:#94a3b8;">ยังไม่ได้สวมใส่ ${ownedRelics.length === 0 ? '— หาซื้อได้ครบ 8 ชิ้นที่ร้านคลาร่า (เมืองชายแดน)' : ''}</span>`}
+        </div>
+        ${ownedRelics.length > 0 ? `
+          <select data-party-relic="1" style="background:#020617;color:#f8fafc;border:1px solid #475569;border-radius:7px;padding:4px 8px;font-size:11.5px;cursor:pointer;">
+            <option value="">— ถอดเครื่องราง —</option>
+            ${ownedRelics.map((r) => `<option value="${r.id}" ${activeRelic?.id === r.id ? 'selected' : ''}>${r.icon} ${escapeHtml(r.name_th)}</option>`).join('')}
+          </select>
+        ` : `<span style="font-size:10.5px;color:#7dd3fc;">🛒 ร้านคลาร่า (${SOUL_RELICS.length} ชิ้น)</span>`}
+      </div>`;
+
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <h2 style="font-size:16px;color:#fde047;">🐾 ทีมอสูรปัจจุบัน (${party.length}/6) — คลิกเพื่อดูสกิลและรายละเอียด</h2>
@@ -804,6 +824,7 @@ export class PokemonMenuController {
           </button>
         </div>
       </div>
+      ${relicBarHtml}
       <div style="display:grid;grid-template-columns:238px 1fr;gap:12px;">
         <div style="display:flex;flex-direction:column;gap:6px;">${listHtml || '<div style="color:#64748b;">ยังไม่มีอสูรในทีม</div>'}</div>
         <div style="background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:12px;">${detailHtml}</div>
@@ -1365,6 +1386,17 @@ export class PokemonMenuController {
     if (dexIn) dexIn.oninput = (e) => { this.dexSearch = e.target.value; rerender(); };
 
     // Party events (select monster dossier, set lead, rename, equip held item, evolve, move manager, quick heal!)
+    const relicSel = container.querySelector('[data-party-relic]');
+    if (relicSel) {
+      relicSel.onchange = (e) => {
+        const res = equipSoulRelic(save, e.target.value || null);
+        if (res.ok) {
+          this.onSaveChanged();
+          this.onToast(res.message);
+          rerender();
+        }
+      };
+    }
     const qhBtn = container.querySelector('[data-party-quickheal]');
     if (qhBtn) qhBtn.onclick = () => {
       const res = this.progression.quickHealParty(save);

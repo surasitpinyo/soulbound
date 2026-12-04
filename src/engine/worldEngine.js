@@ -10,6 +10,8 @@ import { buildEncounterPool, ENCOUNTER_GROUPS } from './encounterRules.js';
 import { recordAchievementVisit } from './achievements.js';
 import { advanceExpedition } from './townProjects.js';
 import { applyHuntChainIvBonus, getHuntChainState } from './huntChain.js';
+import { getRelicBonuses } from './soulRelics.js';
+import { getLunarBonuses } from './lunarEvents.js';
 import { RIFT_EXTRA_SHINY_ROLLS, isZoneRiftActive, maybeApplyRiftAlpha } from './riftOutbreak.js';
 import { advanceSoulEggs } from './soulEggs.js';
 
@@ -203,7 +205,12 @@ export class WorldEngine {
       if (this._clockAccum >= 1) {
         const mins = Math.floor(this._clockAccum);
         this._clockAccum -= mins;
-        saveState.world.in_game_minutes = (saveState.world.in_game_minutes + mins) % 1440;
+        const prevMins = Number(saveState.world.in_game_minutes || 0);
+        const nextTotal = prevMins + mins;
+        if (nextTotal >= 1440) {
+          saveState.world.day_count = Number(saveState.world.day_count || 1) + Math.floor(nextTotal / 1440);
+        }
+        saveState.world.in_game_minutes = nextTotal % 1440;
       }
     }
 
@@ -269,13 +276,20 @@ export class WorldEngine {
       if (this.rng() < chance) {
         const chainInfo = getHuntChainState(saveState, zoneId);
         const riftActive = isZoneRiftActive(saveState, zoneId);
-        const totalShinyRolls = (options.shinyRolls || 1) + (chainInfo.extraShinyRolls || 0) + (riftActive ? RIFT_EXTRA_SHINY_ROLLS : 0);
+        const relicB = getRelicBonuses(saveState);
+        const lunarB = getLunarBonuses(saveState, relicB.lunarBonusMult);
+        const totalShinyRolls = (options.shinyRolls || 1)
+          + (chainInfo.extraShinyRolls || 0)
+          + (riftActive ? RIFT_EXTRA_SHINY_ROLLS : 0)
+          + (relicB.extraShinyRolls || 0)
+          + (lunarB.extraShinyRolls || 0);
         const wild = this.rollWildEncounter(
           zoneId,
           group,
           saveState.world.in_game_minutes,
           totalShinyRolls,
-          options.shinyOdds
+          options.shinyOdds,
+          lunarB.event
         );
         if (wild) {
           applyHuntChainIvBonus(wild.monster, chainInfo, this.progression, this.rng);
@@ -567,13 +581,35 @@ export class WorldEngine {
   }
 
   /** Roll a species from the group, then pick its available stage and level. */
-  rollWildEncounter(zoneId, method, inGameMinutes = 540, shinyRolls = 1, shinyOdds) {
+  rollWildEncounter(zoneId, method, inGameMinutes = 540, shinyRolls = 1, shinyOdds, lunarEvent = null) {
     const pool = this.getWildEncounterPool(zoneId, method, inGameMinutes);
     if (pool.length === 0) return null;
     const tod = this.getTimeOfDay(inGameMinutes);
+
+    // Safe lunar night weighting (Blood Moon / Aurora Night): favors matching elements/tribes 1.6x with safe fallback
+    let weightedPool = pool;
+    if (lunarEvent && (Array.isArray(lunarEvent.favoredElements) || Array.isArray(lunarEvent.favoredTribes))) {
+      const favEl = lunarEvent.favoredElements || [];
+      const favTr = lunarEvent.favoredTribes || [];
+      let sum = 0;
+      const tmp = pool.map((entry) => {
+        const sp = this.registry.monstersById.get(String(entry.species_id));
+        const match = sp && (
+          favTr.includes(sp.tribe) ||
+          (Array.isArray(sp.elements) && sp.elements.some((e) => favEl.includes(e)))
+        );
+        const p = (Number(entry.probability) || 0) * (match ? 1.6 : 1.0);
+        sum += p;
+        return { ...entry, _lp: p };
+      });
+      if (sum > 0) {
+        weightedPool = tmp.map((e) => ({ ...e, probability: e._lp / sum }));
+      }
+    }
+
     let speciesRoll = this.rng();
-    let selected = pool[pool.length - 1];
-    for (const entry of pool) {
+    let selected = weightedPool[weightedPool.length - 1];
+    for (const entry of weightedPool) {
       speciesRoll -= entry.probability;
       if (speciesRoll < 0) { selected = entry; break; }
     }
