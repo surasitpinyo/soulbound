@@ -129,16 +129,46 @@ export function drawSignatureVfx(eng, fx) {
   ctx.globalCompositeOperation = 'lighter';
 
   switch (kind) {
-    // 1. ECLIPSE FANG: Black-sun solar ring + molten crimson jaws
+    // 1. ECLIPSE FANG: Build the corona, snap the jaws at impact, then scatter embers.
     case 'eclipse_fang': {
-      ctx.globalAlpha = fade;
-      eng._drawGlowOrb(tx, ty - 26, 72 * scale, pal.glow, pal.mid, pal.dark);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = '#09090b';
-      ctx.beginPath(); ctx.arc(tx, ty - 26, 36 * scale, 0, Math.PI * 2); ctx.fill();
-      ctx.globalCompositeOperation = 'lighter';
-      const clamp = Math.sin(Math.min(1, t * 1.65) * Math.PI);
-      drawJawPair(ctx, tx, ty, (56 - clamp * 48) * scale, scale, pal.core, pal.mid, 5);
+      const sinceImpact = age - fx.impactAt;
+      const charge = tr * tr;
+      const release = Math.min(1, Math.max(0, sinceImpact / 0.28));
+      const corona = Math.min(1, 1 - release);
+      const sunY = ty - 26;
+      const discRadius = (24 + charge * 12) * scale;
+
+      if (corona > 0) {
+        ctx.globalAlpha = (0.22 + charge * 0.5) * corona;
+        eng._drawGlowOrb(tx, sunY, (43 + charge * 23) * scale, pal.glow, pal.mid, pal.dark);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath(); ctx.arc(tx, sunY, discRadius, 0, Math.PI * 2); ctx.fill();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = pal.glow;
+        ctx.lineWidth = (1 + charge * 2) * scale;
+        ctx.beginPath(); ctx.arc(tx, sunY, discRadius + 2 * scale, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.globalAlpha = (0.48 + charge * 0.48) * corona;
+        const gap = sinceImpact < 0 ? 72 - charge * 44 : 28 + release * 32;
+        drawJawPair(ctx, tx, ty, gap * scale, scale, pal.core, pal.mid, 5);
+      }
+
+      if (sinceImpact >= 0 && sinceImpact < 0.36) {
+        const emberT = sinceImpact / 0.36;
+        const travel = 1 - (1 - emberT) ** 2;
+        const pixel = Math.max(1, Math.round(2 * scale));
+        ctx.globalAlpha = 0.9 * (1 - emberT);
+        for (let i = 0; i < 14; i++) {
+          const angle = seed + i * Math.PI * 2 / 14;
+          const radius = (12 + travel * (32 + (i % 4) * 11)) * scale;
+          const x = tx + Math.cos(angle) * radius;
+          const y = ty + Math.sin(angle) * radius * 0.65 + emberT * emberT * 9 * scale;
+          const size = pixel * (i % 3 === 0 ? 2 : 1);
+          ctx.fillStyle = i % 4 === 0 ? pal.core : i % 2 === 0 ? pal.glow : pal.mid;
+          ctx.fillRect(Math.round(x / pixel) * pixel, Math.round(y / pixel) * pixel, size, size);
+        }
+      }
       break;
     }
 
