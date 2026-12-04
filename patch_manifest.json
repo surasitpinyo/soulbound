@@ -1,9 +1,9 @@
 {
-  "version": "1.13.0",
-  "buildTime": "2026-12-04T04:18:38Z",
-  "notes": "เพิ่มครบ 6 ระบบ: คัมภีร์สกิลพิเศษ 12 ท่า (ลิเลียน่า) + บูชายัญหลายตัวพร้อมกัน + แท็บจัดหมวด PC Box + ล็อกตัวโปรด + ปรับแยกเสียง BGM/SFX + คำนวณโอกาสหนีมอนป่าตามค่า SPE",
+  "version": "1.13.1",
+  "buildTime": "2026-12-04T12:56:15Z",
+  "notes": "ปิดช่องโหว่ Batch Sacrifice: ป้องกันมอนสเตอร์ที่ติดแท็กทุกหมวด (รวม พ่อแม่พันธุ์) และตรวจซ้ำก่อนย่อยทุกครั้ง ไม่มีทางย่อยตัวติดแท็กหรือตัวโปรดได้",
   "fileCount": 1651,
-  "totalBytes": 129771789,
+  "totalBytes": 129771730,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": { "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb", "size": 751626 },
     "assets/backgrounds/battle/bg_frost_glacier.jpg": { "sha256": "63a4137018e55ef03d6b817886203cdd3fbbf9b10b1e69176c18487c8b6b9bb0", "size": 945327 },
@@ -1653,7 +1653,7 @@
     "src/render/overworldRenderer.js": { "sha256": "bf3c2622c76e725cf173daadb135d4734b1c7891bf43f5208f6f3e209f7e58af", "size": 62767 },
     "src/render/pixelSpriteEngine.js": { "sha256": "f7db753c44f50ad13aa82bc1b1dd5666f7e4fc6fe555f580fc51d3052706e702", "size": 39471 },
     "src/styles/game.css": { "sha256": "f7c57c28bb0cc969fc662b013a736a639f5dc50def6c27477820adf521da4522", "size": 29948 },
-    "src/ui/pokemonMenuSystem.js": { "sha256": "77d1a60cf2513aa82161ae44dbe215ad392b7fc02d95fd5ab3b063fa7e55d61c", "size": 146585 },
+    "src/ui/pokemonMenuSystem.js": { "sha256": "2802b6650c95c3498e3a2eb396301ecd5c2ff95455122b7a25306d0535bef595", "size": 146526 },
     "src/ui/uiComponents.js": { "sha256": "eaa93a219e946b50e618b796d7614e815b49857d0d60302654550fa267ad2847", "size": 19898 },
     "src/ui/worldMapWidget.js": { "sha256": "2f83c71069d1fb6194cc3ee1624e7dd14e4de834516793db409e3a31bf9464c4", "size": 48511 }
   }

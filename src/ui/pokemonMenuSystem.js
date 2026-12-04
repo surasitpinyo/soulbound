@@ -338,6 +338,13 @@ export class PokemonMenuController {
     `;
   }
 
+  _isBatchSacrificeSafe(m) {
+    if (!m) return false;
+    const sp = this.registry.monstersById.get(m.species_id);
+    const rar = (sp && sp.rarity) || 'Common';
+    return !(m.is_locked || Boolean(m.box_tag) || m.is_shiny || getAwakenStars(m) > 0 || getRareTrait(m) || rar === 'Legendary');
+  }
+
   _renderPactGrimoire(save) {
     const box = save.storage_box || [];
     const rarityRank = { Legendary: 5, 'Ultra Rare': 4, Epic: 3, Rare: 2, Common: 1 };
@@ -393,10 +400,7 @@ export class PokemonMenuController {
     const hasActiveFilter = Boolean(q || this.boxRarity !== 'all' || this.boxTribe !== 'all' || this.boxElement !== 'all' || this.boxSort !== 'recent');
     const selStyle = 'background:#0f172a;border:1px solid #334155;color:#f8fafc;border-radius:6px;padding:4px 7px;font-size:11px;cursor:pointer;';
 
-    const isBatchSafe = (m, rarity) => !(
-      m.is_locked || m.is_shiny || getAwakenStars(m) > 0 || getRareTrait(m)
-      || rarity === 'Legendary' || m.box_tag === 'pvp' || m.box_tag === 'fav'
-    );
+    const isBatchSafe = (m) => this._isBatchSacrificeSafe(m);
     const tagIconMap = { fav: '⭐', pvp: '⚔️', breed: '🐣' };
     const tagTabsBar = `
       <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
@@ -418,10 +422,11 @@ export class PokemonMenuController {
 
     let batchBarHtml = '';
     if (this.boxBatchMode) {
-      // Prune stale UIDs no longer in box
-      const existingUids = new Set(box.map((m) => m.uid));
+      // Prune stale or newly-protected UIDs from batch selection
+      const boxByUid = new Map(box.map((m) => [m.uid, m]));
       for (const uid of Array.from(this.boxBatchUids)) {
-        if (!existingUids.has(uid)) this.boxBatchUids.delete(uid);
+        const bm = boxByUid.get(uid);
+        if (!bm || !this._isBatchSacrificeSafe(bm)) this.boxBatchUids.delete(uid);
       }
       const relicSoulMult = getRelicBonuses(save).sacrificeSoulMult || 1;
       let batchSoulTotal = 0;
@@ -434,7 +439,7 @@ export class PokemonMenuController {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:8px 10px;border-radius:9px;background:rgba(88,28,135,0.35);border:1.5px solid #c084fc;">
           <div style="font-size:11.5px;color:#f3e8ff;">
             <b>🕯️ โหมดบูชายัญหลายตัว:</b> เลือกแล้ว <b style="color:#fde047;">${this.boxBatchUids.size} ตัว</b> · จะได้รับ <b style="color:#4ade80;">+${batchSoulTotal.toLocaleString()} Soul</b>
-            <span style="color:#cbd5e1;font-size:10.5px;"> (ป้องกันอัตโนมัติ: Shiny / ★1+ / Rare Ability / Legendary / ล็อก / แท็ก PvP-ตัวโปรด)</span>
+            <span style="color:#cbd5e1;font-size:10.5px;"> (ป้องกันอัตโนมัติ: ล็อก 🔒 / ติดแท็กทุกหมวด / Shiny / ★1+ / Rare Ability / Legendary)</span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button data-box-batch-page="1" style="padding:5px 9px;border-radius:7px;background:#1e3a8a;border:1px solid #60a5fa;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">☑️ เลือกทั้งหน้านี้</button>
@@ -1634,24 +1639,23 @@ export class PokemonMenuController {
       container.querySelectorAll('[data-box-select]').forEach((el) => {
         const idx = Number(el.dataset.boxSelect);
         const m = save.storage_box[idx];
-        if (!m) return;
-        const sp = this.registry.monstersById.get(m.species_id);
-        const rar = (sp && sp.rarity) || 'Common';
-        const safe = !(m.is_locked || m.is_shiny || getAwakenStars(m) > 0 || getRareTrait(m) || rar === 'Legendary' || m.box_tag === 'pvp' || m.box_tag === 'fav');
-        if (safe) this.boxBatchUids.add(m.uid);
+        if (m && this._isBatchSacrificeSafe(m)) this.boxBatchUids.add(m.uid);
       });
       rerender();
     };
     const batchCommitBtn = container.querySelector('[data-box-batch-commit]');
     if (batchCommitBtn) batchCommitBtn.onclick = () => {
-      const uids = Array.from(this.boxBatchUids);
+      const uids = Array.from(this.boxBatchUids).filter((uid) => {
+        const m = (save.storage_box || []).find((x) => x.uid === uid);
+        return m && this._isBatchSacrificeSafe(m);
+      });
       if (uids.length === 0) return;
       if (typeof confirm === 'function' && !confirm(`ยืนยันบูชายัญอสูรทั้งหมด ${uids.length} ตัว เพื่อแปลงเป็น Soul Essence หรือไม่? (ไม่สามารถย้อนกลับได้)`)) return;
       let count = 0;
       let totalSoul = 0;
       for (const uid of uids) {
         const m = (save.storage_box || []).find((x) => x.uid === uid);
-        if (!m || m.is_locked) continue;
+        if (!m || !this._isBatchSacrificeSafe(m)) continue;
         const res = sacrificeBoxMonster(save, uid, this.registry);
         if (res.ok) { count++; totalSoul += res.gain; }
       }
@@ -1672,11 +1676,8 @@ export class PokemonMenuController {
         if (this.boxBatchMode) {
           const m = save.storage_box[idx];
           if (!m) return;
-          const sp = this.registry.monstersById.get(m.species_id);
-          const rar = (sp && sp.rarity) || 'Common';
-          const safe = !(m.is_locked || m.is_shiny || getAwakenStars(m) > 0 || getRareTrait(m) || rar === 'Legendary' || m.box_tag === 'pvp' || m.box_tag === 'fav');
-          if (!safe) {
-            this.onToast('🛡️ ตัวนี้ได้รับการป้องกันอัตโนมัติ (Shiny / ★1+ / Rare Ability / Legendary / ล็อก / แท็กตัวโปรด-PvP)');
+          if (!this._isBatchSacrificeSafe(m)) {
+            this.onToast('🛡️ ตัวนี้ได้รับการป้องกันอัตโนมัติ (ล็อก 🔒 / ติดแท็กทุกหมวด / Shiny / ★1+ / Rare Ability / Legendary)');
             return;
           }
           if (this.boxBatchUids.has(m.uid)) this.boxBatchUids.delete(m.uid);
@@ -1703,6 +1704,7 @@ export class PokemonMenuController {
       const m = save.storage_box[Number(tagSel.dataset.boxSetTag)];
       if (!m) return;
       m.box_tag = e.target.value || null;
+      if (m.box_tag) this.boxBatchUids.delete(m.uid);
       this.onSaveChanged(save);
       rerender();
     };
