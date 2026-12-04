@@ -749,13 +749,13 @@ export function drawSignatureVfx(eng, fx) {
     case 'eclipse_judgment': {
       const sinceImpact = age - fx.impactAt;
       const charge = tr * tr * (3 - 2 * tr);
-      const sunY = ty - 75 * scale;
-      const sunR = (19 + 9 * charge) * scale;
+      const sunY = ty - 78 * scale;
+      const sunR = (24 + 19 * charge) * scale;
       const eclipseAlpha = (0.36 + 0.64 * charge) * Math.max(0, 1 - Math.max(0, sinceImpact) / 0.36);
       const sealY = ty + 30 * scale;
 
       if (eclipseAlpha > 0) {
-        eng._drawMagicCircle(tx, sealY, (30 + 18 * charge) * scale, pal.mid, age * 2, eclipseAlpha * 0.5, 0.33);
+        eng._drawMagicCircle(tx, sealY, (42 + 38 * charge) * scale, pal.mid, age * 2, eclipseAlpha * 0.72, 0.31);
         ctx.globalAlpha = eclipseAlpha * 0.7;
         eng._drawGlowOrb(tx, sunY, sunR * 1.8, pal.glow, pal.mid, pal.dark);
         ctx.save();
@@ -767,21 +767,31 @@ export function drawSignatureVfx(eng, fx) {
         ctx.fillStyle = pal.dark;
         ctx.beginPath(); ctx.arc(tx + (1 - charge) * sunR * 1.55, sunY, sunR - 2 * scale, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
+        // Broken solar halo stays local to the target rather than flashing the screen.
+        ctx.globalAlpha = eclipseAlpha * (0.22 + 0.56 * charge);
+        ctx.lineWidth = 1.7 * scale;
+        for (let i = 0; i < 8; i++) {
+          const a = i * Math.PI / 4 - age * 0.9;
+          const haloR = sunR + (7 + (i % 2) * 5) * scale;
+          ctx.strokeStyle = i % 2 ? pal.mid : pal.glow;
+          ctx.beginPath(); ctx.arc(tx, sunY, haloR, a, a + 0.48); ctx.stroke();
+        }
+
         const flareX = tx - sunR * 0.7;
         ctx.globalAlpha = eclipseAlpha * charge;
         ctx.fillStyle = pal.core;
-        drawStar(ctx, flareX, sunY + sunR * 0.7, 4, 12 * scale, 2 * scale, 0);
+        drawStar(ctx, flareX, sunY + sunR * 0.7, 4, (11 + charge * 8) * scale, 2.5 * scale, 0);
         ctx.fill();
       }
 
       if (sinceImpact >= 0 && sinceImpact < 0.3) {
         const fall = Math.min(1, sinceImpact / 0.09);
         const pillarAlpha = 1 - Math.min(1, Math.max(0, (sinceImpact - 0.075) / 0.225));
-        const top = sunY + 8 * scale + 15 * scale * fall;
+        const top = sunY - 18 * scale + 28 * scale * fall;
         for (const side of [-1, 1]) {
-          const x = tx + side * (23 + 12 * fall) * scale;
+          const x = tx + side * (37 + 10 * fall) * scale;
           const bottom = sealY + side * 9 * scale;
-          const w = (12 - 6 * fall) * scale;
+          const w = (21 - 12 * fall) * scale;
           ctx.globalAlpha = pillarAlpha * 0.76;
           ctx.fillStyle = side < 0 ? pal.mid : pal.glow;
           ctx.beginPath();
@@ -793,22 +803,37 @@ export function drawSignatureVfx(eng, fx) {
           ctx.lineTo(x - w, bottom - 2 * scale);
           ctx.lineTo(x - w, bottom - 10 * scale);
           ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = pillarAlpha * 0.44;
+          ctx.strokeStyle = side < 0 ? '#c084fc' : '#fbbf24';
+          ctx.lineWidth = 4 * scale;
+          ctx.stroke();
           ctx.globalAlpha = pillarAlpha * 0.9;
           ctx.strokeStyle = side < 0 ? '#e9d5ff' : pal.core;
-          ctx.lineWidth = Math.max(1, 3 * scale * (1 - fall * 0.7));
+          ctx.lineWidth = Math.max(1, 5 * scale * (1 - fall * 0.7));
           ctx.beginPath(); ctx.moveTo(x, top + 8 * scale); ctx.lineTo(x, bottom); ctx.stroke();
         }
       }
 
+      // Two shallow ground ripples keep the center and damage text readable.
+      for (let i = 0; i < 2; i++) {
+        const u = (sinceImpact - i * 0.07) / 0.46;
+        if (u < 0 || u >= 1) continue;
+        const r = (29 + (1 - (1 - u) ** 2) * (i ? 106 : 121)) * scale;
+        ctx.globalAlpha = (i ? 0.54 : 0.84) * (1 - u) ** 1.3;
+        ctx.strokeStyle = i ? pal.mid : pal.glow;
+        ctx.lineWidth = (1 + 3 * (1 - u)) * scale;
+        ctx.beginPath(); ctx.ellipse(tx, sealY, r, r * 0.25, 0, 0, Math.PI * 2); ctx.stroke();
+      }
+
       if (sinceImpact >= 0 && sinceImpact < 0.49) {
         const px = Math.max(1, Math.round(2 * scale));
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < 24; i++) {
           const life = 0.21 + ((i * 43) % 270) / 1000;
           const u = sinceImpact / life;
           if (u >= 1) continue;
           const a = seed + i * 2.4;
-          const x = tx + (Math.cos(a) * (19 + u * (24 + (i % 5) * 7))) * scale;
-          const y = sealY + (Math.sin(a) * 10 - Math.sin(u * Math.PI) * (10 + (i % 4) * 8)) * scale;
+          const x = tx + (Math.cos(a) * (24 + u * (38 + (i % 5) * 9))) * scale;
+          const y = sealY + (Math.sin(a) * 13 - Math.sin(u * Math.PI) * (14 + (i % 4) * 12)) * scale;
           ctx.globalAlpha = (1 - u) ** 1.2 * 0.84;
           ctx.fillStyle = i % 3 === 0 ? pal.mid : u < 0.36 ? pal.core : pal.glow;
           ctx.fillRect(Math.round(x / px) * px, Math.round(y / px) * px, i % 4 === 0 && u < 0.4 ? 2 * px : px, px);
