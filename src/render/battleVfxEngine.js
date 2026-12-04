@@ -3,6 +3,8 @@
 // Branching Lightning, Spiraling Inferno/Tidal/Cyclone/Void/Celestial Spells, Expanding Shockwaves,
 // Ultimate Power Scaling (power >= 85), Support/Buff Auras, Capture Relic Sequence & Camera Shake.
 
+import { SIGNATURE_VFX_CONFIG, drawSignatureVfx } from './signatureVfx.js';
+
 export const ELEMENT_PALETTES = {
   Fire:      { core: '#fffbeb', mid: '#fb923c', dark: '#dc2626', glow: '#f97316', label: '🔥 Fire — เสาเพลิงสุริยคราส' },
   Water:     { core: '#f0f9ff', mid: '#38bdf8', dark: '#0369a1', glow: '#0ea5e9', label: '💧 Water — คลื่นสมุทรถล่ม' },
@@ -192,40 +194,46 @@ export class BattleVfxEngine {
     });
   }
 
-  /** Map any of the 132 skills by skillId / English / Thai name into its iconic visual archetype! */
+  /** Map any of the 263 skills by skillId / English / Thai name into its iconic visual archetype! */
   resolveSkillArchetype(meta = {}, element = 'Neutral') {
     const key = `${meta.skillId || ''} ${meta.skillName || ''} ${meta.skillNameTh || ''}`.toLowerCase();
-    if (/(bite|fang|jaw|maul|crunch|เขี้ยว|กัด)/.test(key)) return 'bite';
-    if (/(drain|leech|siphon|ดูดชีพ|ดูด)/.test(key)) return 'drain';
-    if (/(beam|cannon|ray|laser|pulse|torrent|verdict|ลำแสง|ปืนใหญ่|ชีพจร)/.test(key)) return 'beam';
-    if (/(spear|lance|dart|shot|spike|harpoon|arrow|clipper|หอก|ศร|ฉมวก|หนาม)/.test(key)) return 'spear';
-    if (/(dive|rush|charge|crash|slam|hammer|bash|shatter|tackle|pivot|พุ่งชน|โฉบ|ทุบ|กระแทก)/.test(key)) return 'rush';
-    if (/(claw|talon|slash|cleave|blade|rend|cut|lash|sunder|กรงเล็บ|ฟัน|คมมีด|แส้|ฉีก)/.test(key)) return 'claw';
-    if (/(nova|burst|flare|overburn|quake|cataclysm|genesis|annihilation|ระเบิด|พิโรธ|ภัยพิบัติ|ปฐมกาล|โลกันตร์)/.test(key)) return 'nova';
-    if (/(wave|surge|deluge|storm|tempest|maelstrom|cyclone|คลื่น|พายุ|วังวน)/.test(key)) return 'wave';
-    if (/(ward|screen|barrier|shell|brace|wall|reflect|bastion|โล่|ม่าน|ปราการ|ตั้งรับ)/.test(key)) return 'barrier';
-    if (/(brand|curse|taunt|roar|howl|pollen|requiem|veil|ตรา|คำสาป|คำราม|ล่อ)/.test(key)) return 'brand';
-    if (/(sky|rain|ashstorm|distortion|mist|purge|roots|bloom|mend|เรียก|บิดเบือน|หมอก|สมาน)/.test(key)) return 'field';
+    if (/(meteor|comet|starfall|asteroid|moonfall|อุกกาบาต|ดาวตก|ถล่มฟ้า|พิโรธฟ้า)/.test(key)) return 'meteor';
+    if (/(vortex|gravity|blackhole|singularity|abyss|spiral|แรงโน้มถ่วง|หลุมดำ|วังวน|เกลียว)/.test(key)) return 'vortex';
+    if (/(flurry|barrage|fury|combo|frenzy|multi|volley|รัว|กระหน่ำ|พายุกรงเล็บ|ฟาดรัว)/.test(key)) return 'multi_slash';
+    if (/(volt|spark|plasma|thunder|lightning|arc|chain|อัสนี|สายฟ้า|พลาสมา|ฟ้าผ่า|ประจุ)/.test(key)) return 'thunder_chain';
+    if (/(frost|glacier|blizzard|crystal|permafrost|ice|หิมะ|น้ำแข็ง|เยือกแข็ง|ผลึก)/.test(key)) return 'frost_bloom';
+    if (/(bite|fang|jaw|maul|crunch|เขี้ยว|กัด|กราม)/.test(key)) return 'bite';
+    if (/(drain|leech|siphon|ดูดชีพ|ดูดเลือด|ดูด)/.test(key)) return 'drain';
+    if (/(beam|cannon|ray|laser|pulse|torrent|verdict|flare|ลำแสง|ปืนใหญ่|ชีพจร)/.test(key)) return 'beam';
+    if (/(spear|lance|dart|shot|spike|harpoon|arrow|clipper|horn|หอก|ศร|ฉมวก|หนาม|เขา)/.test(key)) return 'spear';
+    if (/(dive|rush|charge|crash|slam|hammer|bash|shatter|tackle|pivot|impact|พุ่งชน|โฉบ|ทุบ|กระแทก)/.test(key)) return 'rush';
+    if (/(claw|talon|slash|cleave|blade|rend|cut|lash|sunder|edge|iaido|กรงเล็บ|ฟัน|คมมีด|แส้|ฉีก|ดาบ)/.test(key)) return 'claw';
+    if (/(nova|burst|overburn|quake|cataclysm|genesis|annihilation|eruption|ระเบิด|พิโรธ|ภัยพิบัติ|ปฐมกาล|โลกันตร์|ปะทุ)/.test(key)) return 'nova';
+    if (/(wave|surge|deluge|storm|tempest|maelstrom|cyclone|gale|tide|คลื่น|พายุ|มรสุม)/.test(key)) return 'wave';
+    if (/(ward|screen|barrier|shell|brace|wall|reflect|bastion|aegis|bulwark|โล่|ม่าน|ปราการ|ตั้งรับ)/.test(key)) return 'barrier';
+    if (/(brand|curse|taunt|roar|howl|pollen|requiem|veil|hex|debuff|ตรา|คำสาป|คำราม|ล่อ|สะกด)/.test(key)) return 'brand';
+    if (/(sky|rain|ashstorm|distortion|mist|purge|roots|bloom|mend|heal|wish|prayer|blessing|เรียก|บิดเบือน|หมอก|สมาน|ฟื้น|พร)/.test(key)) return 'field';
     if (element === 'Neutral') return 'claw';
     return 'element_default';
   }
 
-  /** Unified Skill-Name-Driven Animation Launcher (supports all 132 skills + Domain/Signature Cut-in Banners!) */
+  /** Unified Skill-Name-Driven Animation Launcher (supports all 263 skills + 53 unique Signature/Domain VFX!) */
   playSkillAnimation(element, ax, ay, tx, ty, onImpact, meta = {}) {
-    const pal = ELEMENT_PALETTES[element] || ELEMENT_PALETTES.Neutral;
+    const sigCfg = meta.skillId ? SIGNATURE_VFX_CONFIG[meta.skillId] : null;
+    const pal = (sigCfg && sigCfg.pal) || ELEMENT_PALETTES[element] || ELEMENT_PALETTES.Neutral;
     const power = Number(meta.power || 60);
-    const isSignature = String(meta.skillId || '').startsWith('domain_') || String(meta.skillId || '').startsWith('sig_');
+    const isSignature = Boolean(sigCfg) || String(meta.skillId || '').startsWith('domain_') || String(meta.skillId || '').startsWith('sig_');
     const isUltimate = power >= 95 || isSignature;
     const archetype = this.resolveSkillArchetype(meta, element);
 
     if (this.onSfx) this.onSfx(element === 'Neutral' ? 'Physical' : element);
 
     // Caster charge shockwave + rising sparks
-    this.spawnShockwave(ax, ay + 24, pal.mid, isUltimate ? 102 : 68, 0.34, 0.42, 4);
-    this.spawnParticles(ax, ay + 12, isUltimate ? 20 : 11, [pal.core, pal.mid, pal.glow], {
+    this.spawnShockwave(ax, ay + 24, pal.mid, isUltimate ? 108 : 68, 0.34, 0.42, 4);
+    this.spawnParticles(ax, ay + 12, isUltimate ? 22 : 11, [pal.core, pal.mid, pal.glow], {
       gravity: -160, biasY: -60, minSpd: 40, maxSpd: 140, life: 0.42, spreadX: 44,
     });
-    if (isUltimate) this.cinematicDim = 0.48;
+    if (isUltimate) this.cinematicDim = 0.50;
 
     // Dramatic Anime Cut-In Skill Name Banner for high-power / Domain / Signature moves!
     if ((isSignature || power >= 85) && (meta.skillNameTh || meta.skillName)) {
@@ -236,15 +244,37 @@ export class BattleVfxEngine {
         pal,
         fromPlayer: meta.fromPlayer !== false,
         age: 0,
-        duration: 0.82,
+        duration: 0.86,
       });
+    }
+
+    if (sigCfg) {
+      this.effects.push({
+        type: 'signature',
+        kind: sigCfg.kind,
+        element,
+        pal,
+        ax, ay, tx, ty,
+        scale: 1.32,
+        isUltimate: true,
+        age: 0,
+        duration: sigCfg.duration || 1.0,
+        impacted: false,
+        impactAt: sigCfg.impactAt || 0.30,
+        onImpact,
+        seed: Math.random() * 999,
+      });
+      return;
     }
 
     if (archetype === 'element_default') {
       return this.playElementSkill(element, ax, ay, tx, ty, onImpact, meta);
     }
 
-    const impactMap = { bite: 0.24, claw: 0.20, spear: 0.24, beam: 0.26, rush: 0.26, drain: 0.28, wave: 0.30, nova: 0.30, brand: 0.22 };
+    const impactMap = {
+      bite: 0.24, claw: 0.20, spear: 0.24, beam: 0.26, rush: 0.26, drain: 0.28, wave: 0.30, nova: 0.30, brand: 0.22,
+      meteor: 0.30, vortex: 0.30, multi_slash: 0.24, thunder_chain: 0.22, frost_bloom: 0.28,
+    };
     this.effects.push({
       type: 'archetype',
       archetype,
@@ -263,24 +293,62 @@ export class BattleVfxEngine {
     });
   }
 
-  /** Radiant Support / Heal / Barrier / Field / Curse Aura matched to skill name! */
+  /** Radiant Support / Heal / Barrier / Field / Curse Aura matched to skill name (and Signature Status VFX!) */
   playSupportAura(x, y, element = 'Light', kind = 'buff', meta = {}) {
-    const pal = ELEMENT_PALETTES[element] || ELEMENT_PALETTES.Light;
+    const sigCfg = meta.skillId ? SIGNATURE_VFX_CONFIG[meta.skillId] : null;
+    const pal = (sigCfg && sigCfg.pal) || ELEMENT_PALETTES[element] || ELEMENT_PALETTES.Light;
+    if (sigCfg) {
+      if (this.onSfx) this.onSfx(element || 'Light');
+      this.cinematicDim = 0.40;
+      this.spawnShockwave(x, y + 26, pal.mid, 110, 0.50, 0.42, 5);
+      this.spawnParticles(x, y + 12, 26, ['#ffffff', pal.mid, pal.glow], {
+        gravity: -120, biasY: -60, minSpd: 40, maxSpd: 160, spreadX: 62, life: 0.72,
+      });
+      if (meta.skillNameTh || meta.skillName) {
+        this.effects.push({
+          type: 'banner',
+          text: meta.skillNameTh || meta.skillName,
+          sub: meta.skillName || '',
+          pal,
+          fromPlayer: meta.fromPlayer !== false,
+          age: 0,
+          duration: 0.86,
+        });
+      }
+      this.effects.push({
+        type: 'signature',
+        kind: sigCfg.kind,
+        element,
+        pal,
+        ax: x, ay: y, tx: x, ty: y,
+        scale: 1.25,
+        isUltimate: true,
+        age: 0,
+        duration: sigCfg.duration || 0.98,
+        impacted: true,
+        impactAt: sigCfg.impactAt || 0.25,
+        seed: Math.random() * 999,
+      });
+      return;
+    }
+
     const archetype = this.resolveSkillArchetype(meta, element);
-    const col = archetype === 'barrier' ? '#38bdf8' : (kind === 'heal' || /(mend|bloom|สมาน|ฟื้น)/.test(`${meta.skillId} ${meta.skillNameTh}`) ? '#4ade80' : (kind === 'debuff' ? '#c084fc' : pal.mid));
+    const key = `${meta.skillId || ''} ${meta.skillName || ''} ${meta.skillNameTh || ''}`.toLowerCase();
+    const isHeal = kind === 'heal' || /(mend|bloom|heal|recover|wish|regen|restore|สมาน|ฟื้น|รักษา|เยียวยา)/.test(key);
+    const col = archetype === 'barrier' ? '#38bdf8' : (isHeal ? '#4ade80' : (kind === 'debuff' ? '#c084fc' : pal.mid));
     this.spawnShockwave(x, y + 32, col, 96, 0.52, 0.4, 4);
     this.spawnParticles(x, y + 20, 22, ['#ffffff', col, pal.core], {
-      gravity: -140, biasY: -80, minSpd: 30, maxSpd: 130, spreadX: 60, life: 0.65,
+      gravity: kind === 'debuff' ? 120 : -140, biasY: kind === 'debuff' ? 40 : -80, minSpd: 30, maxSpd: 130, spreadX: 60, life: 0.65,
     });
     this.effects.push({
       type: 'support',
-      archetype,
+      archetype: isHeal ? 'heal' : archetype,
       x, y,
       color: col,
       core: '#ffffff',
       kind,
       age: 0,
-      duration: 0.72,
+      duration: 0.76,
     });
   }
 
@@ -513,6 +581,7 @@ export class BattleVfxEngine {
     // 2. Active Skill Animations
     for (const fx of this.effects) {
       if (fx.type === 'element') this._drawElementFx(fx);
+      else if (fx.type === 'signature') drawSignatureVfx(this, fx);
       else if (fx.type === 'archetype') this._drawArchetypeFx(fx);
       else if (fx.type === 'banner') {
         ctx.save();
@@ -1160,6 +1229,79 @@ export class BattleVfxEngine {
         ctx.lineTo(tx + Math.cos(a) * len, ty + Math.sin(a) * len * 0.65);
         ctx.stroke();
       }
+    } else if (archetype === 'meteor') {
+      // 3 Glowing Falling Meteors streaking from sky!
+      const alpha = Math.max(0, 1 - Math.max(0, t - 0.7) * 3.3);
+      ctx.globalAlpha = alpha;
+      for (let i = 0; i < 3; i++) {
+        const u = Math.max(0, Math.min(1, (t - i * 0.08) * 2.5));
+        const ox = tx + (i - 1) * 34;
+        const oy = ty + (i === 1 ? 0 : -14);
+        const mx = ox - 160 * (1 - u);
+        const my = oy - 210 * (1 - u);
+        if (u < 1) {
+          ctx.strokeStyle = pal.mid; ctx.lineWidth = 10 * scale;
+          ctx.beginPath(); ctx.moveTo(mx - 42, my - 56); ctx.lineTo(mx, my); ctx.stroke();
+          this._drawGlowOrb(mx, my, 24 * scale, '#ffffff', pal.mid, pal.dark);
+        } else {
+          this._drawGlowOrb(ox, oy, 56 * scale * alpha, '#ffffff', pal.mid, pal.dark);
+        }
+      }
+    } else if (archetype === 'vortex') {
+      // Inward-Pulling Singularity Gravity Vortex!
+      const alpha = Math.sin(t * Math.PI);
+      ctx.globalAlpha = alpha;
+      for (let r = 0; r < 5; r++) {
+        const rad = Math.max(8, (96 - r * 16 - t * 32) * scale);
+        ctx.strokeStyle = r % 2 === 0 ? pal.mid : pal.glow;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.ellipse(tx, ty, rad, rad * 0.48, age * (r % 2 === 0 ? 7 : -7), 0, Math.PI * 1.5);
+        ctx.stroke();
+      }
+      this._drawGlowOrb(tx, ty, 38 * scale * alpha, '#ffffff', pal.mid, pal.dark);
+    } else if (archetype === 'multi_slash') {
+      // Rapid 5-Hit Multi-Angle Anime Flurry Slashes!
+      const angles = [-0.8, 0.7, -0.1, 1.2, -1.3];
+      angles.forEach((ang, idx) => {
+        const u = Math.max(0, Math.min(1, (t - idx * 0.09) * 4.2));
+        if (u <= 0 || u >= 1) return;
+        this._drawTaperedArc(tx + (idx - 2) * 8, ty + ((idx % 2) - 0.5) * 14, 54 * scale, ang - 0.9, ang - 0.9 + u * 1.9, 12 * scale, '#ffffff', pal.mid);
+      });
+    } else if (archetype === 'thunder_chain') {
+      // Branching High-Voltage Plasma Arcs leaping from caster to target!
+      const alpha = Math.max(0, 1 - Math.max(0, t - 0.65) * 2.8);
+      ctx.globalAlpha = alpha;
+      for (let b = 0; b < 3; b++) {
+        ctx.strokeStyle = b === 0 ? '#ffffff' : (b === 1 ? pal.mid : pal.glow);
+        ctx.lineWidth = (b === 0 ? 3 : 7) * scale * alpha;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        for (let s = 1; s < 7; s++) {
+          const u = s / 7;
+          const jx = ax + (tx - ax) * u + Math.sin(fx.seed + b * 7 + s * 4.5 + Math.floor(age * 24)) * 20;
+          const jy = ay + (ty - ay) * u + Math.cos(fx.seed + b * 5 + s * 3.1 + Math.floor(age * 24)) * 18;
+          ctx.lineTo(jx, jy);
+        }
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+      }
+      if (fx.impacted) this._drawGlowOrb(tx, ty, 64 * scale * alpha, '#ffffff', pal.mid, pal.glow);
+    } else if (archetype === 'frost_bloom') {
+      // Expanding 8-Petal Crystalline Ice Lotus Bloom!
+      const alpha = Math.sin(t * Math.PI);
+      ctx.globalAlpha = alpha;
+      const r = (24 + t * 68) * scale;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + age * 2.2;
+        ctx.strokeStyle = i % 2 === 0 ? '#ffffff' : pal.mid;
+        ctx.lineWidth = 4 * scale;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(tx + Math.cos(a) * r, ty + Math.sin(a) * r * 0.72);
+        ctx.stroke();
+      }
+      this._drawMagicCircle(tx, ty + 30, r * 0.9, pal.glow, -age * 4, alpha, 0.42);
     } else {
       // Brand / Curse / Roar: Seared Magic Seal directly on Target!
       const alpha = Math.sin(t * Math.PI);
@@ -1226,6 +1368,43 @@ export class BattleVfxEngine {
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+      ctx.restore();
+      return;
+    }
+
+    if (fx.archetype === 'heal') {
+      // Radiant Emerald Healing Lotus + Rising Glowing Plus Sparks!
+      this._drawMagicCircle(fx.x, fx.y + 38, 52 + t * 24, '#4ade80', -fx.age * 4, alpha, 0.38);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = alpha * 0.9;
+      for (let i = 0; i < 5; i++) {
+        const ang = (i / 5) * Math.PI * 2 + fx.age * 2.2;
+        const px = fx.x + Math.cos(ang) * 38;
+        const py = fx.y + 26 - t * 76 + (i % 2) * 14;
+        ctx.fillStyle = i % 2 === 0 ? '#ffffff' : '#4ade80';
+        ctx.fillRect(px - 6, py - 2, 12, 4);
+        ctx.fillRect(px - 2, py - 6, 4, 12);
+      }
+      ctx.restore();
+      return;
+    }
+
+    if (fx.kind === 'debuff' || fx.archetype === 'brand') {
+      // Descending Violet Hex Seal + Binding Chains!
+      this._drawMagicCircle(fx.x, fx.y - 12 + t * 44, 62 - t * 14, fx.color, -fx.age * 6, alpha, 0.42);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = alpha * 0.85;
+      ctx.strokeStyle = fx.color;
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 4; i++) {
+        const a = (i / 4) * Math.PI * 2 + fx.age * 3;
+        ctx.beginPath();
+        ctx.moveTo(fx.x + Math.cos(a) * 56, fx.y - 54);
+        ctx.lineTo(fx.x + Math.cos(a) * 18, fx.y + 18);
+        ctx.stroke();
+      }
       ctx.restore();
       return;
     }
