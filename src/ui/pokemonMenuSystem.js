@@ -52,7 +52,7 @@ function specialDexPortrait(speciesId, stage = 1, animated = false) {
   const id = Number(speciesId);
   const form = `${id}_s${stage}`;
   if (dragonIdleHolds[form]) {
-    return `assets/sprites/dragon-idle/${form}_${animated ? 'idle' : 'rest'}.png`;
+    return `assets/sprites/dragon-idle/${form}_${animated ? 'idle' : 'rest'}.png?v=1.13.3`;
   }
   if (Number(stage) !== 1 || !Number.isInteger(id) || id < 355 || id > 365) return null;
   return animated ? `${legendaryDexArt}/${id}_idle.png` : `${legendaryDexArt}/${id}_s1_front_v2.png`;

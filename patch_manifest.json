@@ -1,9 +1,9 @@
 {
-  "version": "1.13.2",
-  "buildTime": "2026-12-04T16:26:34Z",
-  "notes": "แก้แคชฝั่งเว็บให้โหลดข้อมูลมอนสเตอร์/สกิล/โค้ดล่าสุดทันทีเหมือนในมือถือ + อัปโหลด monster_gallery.html ขึ้นเว็บ",
+  "version": "1.13.3",
+  "buildTime": "2026-12-04T16:40:14Z",
+  "notes": "อัปเดตภาพอนิเมชั่น Stormtalon-Rex (368_s3_idle.png และ 368_s3_rest.png) จากร่างใหม่ใน Atlas ให้ตรงกันทั้งหน้า Soul-Dex และฉากต่อสู้",
   "fileCount": 1652,
-  "totalBytes": 129845188,
+  "totalBytes": 129876257,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": { "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb", "size": 751626 },
     "assets/backgrounds/battle/bg_frost_glacier.jpg": { "sha256": "63a4137018e55ef03d6b817886203cdd3fbbf9b10b1e69176c18487c8b6b9bb0", "size": 945327 },
@@ -143,8 +143,8 @@
     "assets/sprites/dragon-idle/368_s2_idle.png": { "sha256": "b8d4ee8e33b27964d0fa6b9bb9bbb2fece405440960bd712d5752e2f6b3723c3", "size": 81302 },
     "assets/sprites/dragon-idle/368_s2_rest.png": { "sha256": "c8719118cac74caa765f4ddc5bace0abef7a870d9fd86a7cdb708a7e43ff48fc", "size": 20079 },
     "assets/sprites/dragon-idle/368_s3_atlas.png": { "sha256": "55a63f8743c945d9222084881540940b9f193cbe4365e180fcc0ff00ebeb9855", "size": 91701 },
-    "assets/sprites/dragon-idle/368_s3_idle.png": { "sha256": "697388c18df2c7cc11263c2e73fc3cc4a5da6d600b1ecfe2cd8c61fc434dcd1f", "size": 67930 },
-    "assets/sprites/dragon-idle/368_s3_rest.png": { "sha256": "3992f6fe65bda1d1c8cfd16d4c9faed9a0c9c104f7c4fddf683c28ee9959d4c1", "size": 16279 },
+    "assets/sprites/dragon-idle/368_s3_idle.png": { "sha256": "86f241385c849ae6e445c4af93d340f9ac8a5747a08b6b1ad575f6a9cbdfdb9c", "size": 92452 },
+    "assets/sprites/dragon-idle/368_s3_rest.png": { "sha256": "f8f2aea91744b8868e00dfbb9c6e8107a405f69ead22b53e6a007c23ee335556", "size": 22817 },
     "assets/sprites/dragon-idle/369_s1_atlas.png": { "sha256": "c9d90f48d207ee24d46b1287660086dfff3ad1beef92f39412f2d571ff83e3b8", "size": 19116 },
     "assets/sprites/dragon-idle/369_s1_idle.png": { "sha256": "d4a65bc7c4ee6fe4b9bcad2cef64c82b7a024156fc9fa8035dd1bd957f3a96e7", "size": 62097 },
     "assets/sprites/dragon-idle/369_s1_rest.png": { "sha256": "d616af9f8bd9c85d99c6584ca82ae88a0389c182f491cebb51ec2cf543b94095", "size": 14752 },
@@ -1619,7 +1619,7 @@
     "data/user_batches_pack1.json": { "sha256": "f547385f10c6536f751468d0707a753995b21c3e59b2e8e91b6257ed85d8e9a4", "size": 1000 },
     "data/wild_encounters.json": { "sha256": "84b8f35ffb31dc790c34e80ac9cb5b2404dd825c3b64bd2e83e57400c70abcea", "size": 310768 },
     "data/world_zones.json": { "sha256": "f90709c4d7e25084b55696b4df8c34a79753652e2d08331549f87f742e962a61", "size": 42936 },
-    "index.html": { "sha256": "66730a21bee2366db4f25a76a0f7fe8e36918bcda64700ee3c21d1a0e040adc7", "size": 23024 },
+    "index.html": { "sha256": "655227d1776b7aaf0766af454274dd508a61dfef7bf8fbc8788c5694d66db57c", "size": 23024 },
     "manifest.json": { "sha256": "41f316daae626b209b9151c30b18555c4d2701663852ce76dd3872f66272943c", "size": 506 },
     "monster_gallery.html": { "sha256": "2ad83696ce85150a75f774faa7d048be34369cf691d489b806e788dc2b2d65b9", "size": 73317 },
     "src/app.js": { "sha256": "eddc48abb79aa681679bb050927c271b4e59859fb323118307cfe123e77f6e19", "size": 344834 },
@@ -1654,7 +1654,7 @@
     "src/render/overworldRenderer.js": { "sha256": "bf3c2622c76e725cf173daadb135d4734b1c7891bf43f5208f6f3e209f7e58af", "size": 62767 },
     "src/render/pixelSpriteEngine.js": { "sha256": "f7db753c44f50ad13aa82bc1b1dd5666f7e4fc6fe555f580fc51d3052706e702", "size": 39471 },
     "src/styles/game.css": { "sha256": "f7c57c28bb0cc969fc662b013a736a639f5dc50def6c27477820adf521da4522", "size": 29948 },
-    "src/ui/pokemonMenuSystem.js": { "sha256": "2802b6650c95c3498e3a2eb396301ecd5c2ff95455122b7a25306d0535bef595", "size": 146526 },
+    "src/ui/pokemonMenuSystem.js": { "sha256": "6552f8bdf6b13f32a338e66bd7a63c89730a1fdfa3732f6e46186b945e7f0dbf", "size": 146535 },
     "src/ui/uiComponents.js": { "sha256": "eaa93a219e946b50e618b796d7614e815b49857d0d60302654550fa267ad2847", "size": 19898 },
     "src/ui/worldMapWidget.js": { "sha256": "2f83c71069d1fb6194cc3ee1624e7dd14e4de834516793db409e3a31bf9464c4", "size": 48511 }
   }
