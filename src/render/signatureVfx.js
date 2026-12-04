@@ -129,16 +129,65 @@ export function drawSignatureVfx(eng, fx) {
   ctx.globalCompositeOperation = 'lighter';
 
   switch (kind) {
-    // 1. ECLIPSE FANG: Black-sun solar ring + molten crimson jaws
+    // 1. ECLIPSE FANG: Build the corona, snap the jaws at impact, then scatter embers.
     case 'eclipse_fang': {
-      ctx.globalAlpha = fade;
-      eng._drawGlowOrb(tx, ty - 26, 72 * scale, pal.glow, pal.mid, pal.dark);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = '#09090b';
-      ctx.beginPath(); ctx.arc(tx, ty - 26, 36 * scale, 0, Math.PI * 2); ctx.fill();
-      ctx.globalCompositeOperation = 'lighter';
-      const clamp = Math.sin(Math.min(1, t * 1.65) * Math.PI);
-      drawJawPair(ctx, tx, ty, (56 - clamp * 48) * scale, scale, pal.core, pal.mid, 5);
+      const sinceImpact = age - fx.impactAt;
+      const charge = tr * tr;
+      const release = Math.min(1, Math.max(0, sinceImpact / 0.28));
+      const corona = Math.min(1, 1 - release);
+      const sunY = ty - 26;
+      const discRadius = (24 + charge * 12) * scale;
+
+      if (corona > 0) {
+        ctx.globalAlpha = (0.22 + charge * 0.5) * corona;
+        eng._drawGlowOrb(tx, sunY, (43 + charge * 23) * scale, pal.glow, pal.mid, pal.dark);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#09090b';
+        ctx.beginPath(); ctx.arc(tx, sunY, discRadius, 0, Math.PI * 2); ctx.fill();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = pal.glow;
+        ctx.lineWidth = (1 + charge * 2) * scale;
+        ctx.beginPath(); ctx.arc(tx, sunY, discRadius + 2 * scale, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.globalAlpha = (0.48 + charge * 0.48) * corona;
+        const gap = sinceImpact < 0 ? 72 - charge * 44 : 28 + release * 32;
+        drawJawPair(ctx, tx, ty, gap * scale, scale, pal.core, pal.mid, 5);
+      }
+
+      if (sinceImpact >= 0 && sinceImpact < 0.48) {
+        const pixel = Math.max(1, Math.round(2 * scale));
+        const drift = (1 - Math.exp(-4 * sinceImpact)) / 4;
+        const trailTime = Math.max(0, sinceImpact - 0.026);
+        const trailDrift = (1 - Math.exp(-4 * trailTime)) / 4;
+        const gravity = 315;
+        for (let i = 0; i < 14; i++) {
+          const angle = seed + i * Math.PI * 2 / 14 + Math.sin(seed + i * 4.13) * 0.18;
+          const speed = 175 + (i * 47) % 210;
+          const life = 0.18 + ((i * 83) % 300) / 1000;
+          const cool = sinceImpact / life;
+          if (cool >= 1) continue;
+
+          const vx = Math.cos(angle) * speed;
+          const vy = Math.sin(angle) * speed * 0.68 - 100;
+          const originX = tx + Math.cos(angle) * 12 * scale;
+          const originY = ty + Math.sin(angle) * 7 * scale;
+          const x = Math.round((originX + vx * drift * scale) / pixel) * pixel;
+          const y = Math.round((originY + (vy * drift + gravity * sinceImpact ** 2) * scale) / pixel) * pixel;
+          const opacity = (1 - cool) ** 1.35;
+          const size = i % 3 === 0 && cool < 0.46 ? 2 * pixel : pixel;
+
+          const tailX = Math.round((originX + vx * trailDrift * scale) / pixel) * pixel;
+          const tailY = Math.round((originY + (vy * trailDrift + gravity * trailTime ** 2) * scale) / pixel) * pixel;
+          if (sinceImpact > 0.026 && (tailX !== x || tailY !== y)) {
+            ctx.globalAlpha = opacity * 0.34;
+            ctx.fillStyle = cool < 0.54 ? pal.mid : pal.dark;
+            ctx.fillRect(tailX, tailY, pixel, pixel);
+          }
+          ctx.globalAlpha = opacity;
+          ctx.fillStyle = cool < 0.2 ? pal.core : cool < 0.48 ? pal.glow : cool < 0.75 ? pal.mid : pal.dark;
+          ctx.fillRect(x, y, size, size);
+        }
+      }
       break;
     }
 
