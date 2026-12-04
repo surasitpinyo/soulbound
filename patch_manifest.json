@@ -1,9 +1,9 @@
 {
-  "version": "1.15.0",
-  "buildTime": "2026-12-04T19:46:15Z",
-  "notes": "เพิ่มอนิเมชั่นสกิลใหม่ทั้งหมด: สกิลประจำตัว & พิภพครบ 53 ท่ามีอนิเมชั่นเฉพาะตัวไม่ซ้ำกันเลย (53/53) + เพิ่ม 5 แม่แบบ VFX ใหม่ (อุกกาบาต/หลุมดำ/ฟันรัว/สายฟ้าเชื่อม/บัวผลึกน้ำแข็ง) และอัปเกรดเอฟเฟกต์ Heal/Debuff/Status",
+  "version": "1.15.1",
+  "buildTime": "2026-12-04T20:45:02Z",
+  "notes": "ปรับเอฟเฟกต์พิพากษาสุริยคราสและพิภพเขี้ยวสุริยคราส โดยไม่เปลี่ยนดาเมจหรือจังหวะสกิล",
   "fileCount": 1654,
-  "totalBytes": 129859785,
+  "totalBytes": 129866169,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": { "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb", "size": 751626 },
     "assets/backgrounds/battle/bg_frost_glacier.jpg": { "sha256": "63a4137018e55ef03d6b817886203cdd3fbbf9b10b1e69176c18487c8b6b9bb0", "size": 945327 },
@@ -1654,7 +1654,7 @@
     "src/render/evolutionCutscene.js": { "sha256": "e72acec87d637046a045df15695e6c5613703845a6820b7d8964fd58e6dab8fa", "size": 13205 },
     "src/render/overworldRenderer.js": { "sha256": "bf3c2622c76e725cf173daadb135d4734b1c7891bf43f5208f6f3e209f7e58af", "size": 62767 },
     "src/render/pixelSpriteEngine.js": { "sha256": "f7db753c44f50ad13aa82bc1b1dd5666f7e4fc6fe555f580fc51d3052706e702", "size": 39471 },
-    "src/render/signatureVfx.js": { "sha256": "250ded541d3c6f5a9debcad7db9b68fa70ac566255c411cb07cad1401fd5e8ca", "size": 47831 },
+    "src/render/signatureVfx.js": { "sha256": "e8cda5f367aca73ce149da5a3435f84cb2c1539549c28e888a7d75fa9377375f", "size": 54215 },
     "src/styles/game.css": { "sha256": "f7c57c28bb0cc969fc662b013a736a639f5dc50def6c27477820adf521da4522", "size": 29948 },
     "src/ui/pokemonMenuSystem.js": { "sha256": "3f5981a647f68c61044d54dc5d1fa5e5552c1dff2da6e79f21c2983b87ce1f94", "size": 147917 },
     "src/ui/uiComponents.js": { "sha256": "eaa93a219e946b50e618b796d7614e815b49857d0d60302654550fa267ad2847", "size": 19898 },
