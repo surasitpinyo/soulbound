@@ -4,7 +4,7 @@
  *  1. 32 diverse Rare Personal Traits (Slot 2 Ability) rolled per individual monster.
  *  2. Soul Sacrifice in PC Box -> yields Soul Essence (with +50% Shiny bonus).
  *  3. Balanced Star Awakening (★0 -> ★5): lower-rarity monsters gain higher % per star & cost less Soul,
- *     allowing a ★5 Common to rival/beat a ★0-★1 Ultra Rare while keeping high-star endgame rewarding.
+ *     allowing a ★5 Common (~669 BST) to rival a ★2 Ultra Rare (~675 BST) while keeping every rarity tier strictly ordered at ★5.
  *  4. 5-tier progressive 60 FPS Battle Awakening Auras (Azure -> Emerald -> Violet -> Solar Gold -> Celestial Prism).
  */
 
@@ -27,15 +27,15 @@ export const SACRIFICE_BASE_SOUL = {
 };
 
 export const STAR_BONUS_PER_LEVEL = {
-  Common: 0.060,      // ★5 = +30.0% (~485 -> ~631 BST, beats Ultra Rare ★0!)
-  Rare: 0.044,        // ★5 = +22.0% (~535 -> ~653 BST)
-  Epic: 0.030,        // ★5 = +15.0% (~580 -> ~667 BST)
-  'Ultra Rare': 0.020,// ★5 = +10.0% (~630 -> ~693 BST)
-  Legendary: 0.014,   // ★5 = +7.0%  (~675 -> ~722 BST)
+  Common: 0.076,      // ★5 = +38.0% (~485 -> ~669 BST, rivals Ultra Rare ★2!)
+  Rare: 0.056,        // ★5 = +28.0% (~542 -> ~694 BST, rivals Ultra Rare ★3-★4)
+  Epic: 0.038,        // ★5 = +19.0% (~598 -> ~712 BST, rivals Ultra Rare ★4-★5)
+  'Ultra Rare': 0.024,// ★5 = +12.0% (~644 -> ~721 BST; ★2 = ~675 BST)
+  Legendary: 0.018,   // ★5 = +9.0%  (~676 -> ~736 BST, apex endgame ceiling)
 };
 
 export const STAR_SOUL_COSTS = {
-  Common:       [25, 45, 75, 115, 170],     // total 430 Soul
+  Common:       [25, 50, 85, 140, 220],     // total 520 Soul (mid-late game ★4-★5)
   Rare:         [45, 80, 130, 200, 295],    // total 750 Soul
   Epic:         [80, 140, 220, 330, 480],   // total 1,250 Soul
   'Ultra Rare': [130, 230, 360, 540, 790],  // total 2,050 Soul
