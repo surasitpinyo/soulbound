@@ -481,24 +481,33 @@ export class BattleEngine {
     return { damage: finalDamage, effectiveness, stab, crit, tribeBane, tribeWard, leaveOneHp };
   }
 
-  getPlayerReplacementOptions(state) {
+  getSideReplacementOptions(state, side = 'player') {
     if (state.finished) return null;
-    const active = state.active.player;
-    const team = state.teams.player;
-    const slot = active.findIndex((index) => team[index].hp <= 0);
+    const active = state.active[side];
+    const team = state.teams[side];
+    if (!active || !team) return null;
+    const slot = active.findIndex((index) => team[index] && team[index].hp <= 0);
     if (slot < 0) return null;
     const benchIndices = team.filter((mon) => mon.hp > 0 && !active.includes(mon.teamIndex)).map((mon) => mon.teamIndex);
     return benchIndices.length ? { slot, benchIndices } : null;
   }
 
-  replaceFaintedPlayer(state, teamIndex) {
-    const replacement = this.getPlayerReplacementOptions(state);
+  getPlayerReplacementOptions(state) {
+    return this.getSideReplacementOptions(state, 'player');
+  }
+
+  replaceFaintedOnSide(state, side, teamIndex) {
+    const replacement = this.getSideReplacementOptions(state, side);
     if (!replacement?.benchIndices.includes(teamIndex)) return [];
     const firstEvent = state.events.length;
-    state.active.player[replacement.slot] = teamIndex;
-    this._onSwitchIn(state, 'player', teamIndex, replacement.slot);
+    state.active[side][replacement.slot] = teamIndex;
+    this._onSwitchIn(state, side, teamIndex, replacement.slot);
     this._checkVictoryOrAutoReplace(state);
     return state.events.slice(firstEvent);
+  }
+
+  replaceFaintedPlayer(state, teamIndex) {
+    return this.replaceFaintedOnSide(state, 'player', teamIndex);
   }
 
   /**
@@ -507,7 +516,8 @@ export class BattleEngine {
    */
   resolveTurn(state, playerActions = [], enemyActions = null) {
     if (state.finished) return state.events;
-    if (this.getPlayerReplacementOptions(state)) return [];
+    if (this.getSideReplacementOptions(state, 'player')) return [];
+    if (state.battleMeta?.isLivePvp && this.getSideReplacementOptions(state, 'enemy')) return [];
     state.turn += 1;
     const turnEventsStart = state.events.length;
 
@@ -1347,8 +1357,8 @@ export class BattleEngine {
   _checkVictoryOrAutoReplace(state) {
     if (state.finished) return;
     for (const side of ['player', 'enemy']) {
-      // In live PvP both sides auto-replace fainted slots cleanly so neither peer deadlocks mid-turn.
-      if (side === 'enemy' || (side === 'player' && state.battleMeta?.isLivePvp)) {
+      // Auto-replace fainted enemy slots only in PvE/AI battles; in Live PvP both players choose their own replacement!
+      if (side === 'enemy' && !state.battleMeta?.isLivePvp) {
         for (let slot = 0; slot < state.active[side].length; slot++) {
           const idx = state.active[side][slot];
           if (state.teams[side][idx]?.hp <= 0) {

@@ -2838,6 +2838,10 @@ function cleanupLivePvpSession() {
   app.pvp.waitingPeer = false;
   app.pvp.localActions = null;
   app.pvp.peerActions = null;
+  app.pvp.localReplace = null;
+  app.pvp.peerReplace = null;
+  app.pvp.localReplace = null;
+  app.pvp.peerReplace = null;
   app.pvp.client.close();
 }
 
@@ -2890,7 +2894,7 @@ async function autoSubmitPvpTurnOnTimeout(bs) {
     const pickIdx = replacement.benchIndices[0];
     app.battleSubMenu = 'root';
     showToast('⏱️ หมดเวลา 30 วิ — ส่งอสูรสำรองลงสนามอัตโนมัติ!');
-    playBattleStep(bs, () => app.core.battle.replaceFaintedPlayer(bs, pickIdx));
+    submitLivePvpReplacement(bs, pickIdx);
     return;
   }
   const alivePlayerSlots = getAliveActiveSlots(bs, 'player');
@@ -2988,6 +2992,8 @@ async function resolveHostPvpTurn() {
   const guestActs = app.pvp.peerActions;
   app.pvp.localActions = null;
   app.pvp.peerActions = null;
+  app.pvp.localReplace = null;
+  app.pvp.peerReplace = null;
   app.pvp.waitingPeer = false;
 
   await playBattleStep(bs, () => {
@@ -2998,6 +3004,60 @@ async function resolveHostPvpTurn() {
     app.pvp.client.send({ type: 'pvp_turn_result', turn: bs.turn, events: guestEvents, sync: guestSync });
     return evts;
   });
+}
+
+async function resolveHostPvpReplacements() {
+  const bs = app.battleState;
+  if (!bs || !bs.battleMeta?.isLivePvp || app.pvp.role !== 'host') return;
+  const needHost = !!app.core.battle.getSideReplacementOptions(bs, 'player');
+  const needGuest = !!app.core.battle.getSideReplacementOptions(bs, 'enemy');
+  if (!needHost && !needGuest) return;
+  if ((needHost && app.pvp.localReplace == null) || (needGuest && app.pvp.peerReplace == null)) return;
+
+  const hostIdx = app.pvp.localReplace;
+  const guestIdx = app.pvp.peerReplace;
+  app.pvp.localReplace = null;
+  app.pvp.peerReplace = null;
+  app.pvp.waitingPeer = false;
+
+  await playBattleStep(bs, () => {
+    const evts = [];
+    if (needHost && hostIdx != null) {
+      evts.push(...app.core.battle.replaceFaintedOnSide(bs, 'player', hostIdx));
+    }
+    if (needGuest && guestIdx != null) {
+      evts.push(...app.core.battle.replaceFaintedOnSide(bs, 'enemy', guestIdx));
+    }
+    const guestEvents = flipEventsForGuest(evts);
+    const guestSync = serializeBattleSyncForGuest(bs);
+    app.pvp.client.send({ type: 'pvp_turn_result', turn: bs.turn, events: guestEvents, sync: guestSync });
+    return evts;
+  });
+}
+
+async function submitLivePvpReplacement(bs, teamIndex) {
+  if (!bs || app.battleState !== bs || app.battleBusy) return;
+  stopPvpTurnTimer();
+  app.battleSubMenu = 'root';
+  if (!bs.battleMeta?.isLivePvp) {
+    await playBattleStep(bs, () => app.core.battle.replaceFaintedPlayer(bs, teamIndex));
+    return;
+  }
+  if (app.pvp.role === 'guest') {
+    app.pvp.waitingPeer = true;
+    app.pvp.client.send({ type: 'pvp_replace', teamIndex });
+    renderBattleCommands();
+    return;
+  }
+  // Host side
+  app.pvp.localReplace = teamIndex;
+  const needGuest = !!app.core.battle.getSideReplacementOptions(bs, 'enemy');
+  if (needGuest && app.pvp.peerReplace == null) {
+    app.pvp.waitingPeer = true;
+    renderBattleCommands();
+    return;
+  }
+  await resolveHostPvpReplacements();
 }
 
 async function handleLivePvpMessage(msg) {
@@ -3014,6 +3074,12 @@ async function handleLivePvpMessage(msg) {
     return;
   }
 
+  if (msg.type === 'pvp_replace' && app.pvp.role === 'host') {
+    app.pvp.peerReplace = Number(msg.teamIndex);
+    await resolveHostPvpReplacements();
+    return;
+  }
+
   if (msg.type === 'pvp_actions' && app.pvp.role === 'host') {
     app.pvp.peerActions = msg.actions || [];
     if (app.pvp.localActions) {
@@ -3024,6 +3090,8 @@ async function handleLivePvpMessage(msg) {
 
   if (msg.type === 'pvp_turn_result' && app.pvp.role === 'guest') {
     app.pvp.localActions = null;
+    app.pvp.localReplace = null;
+    app.pvp.peerReplace = null;
     app.pvp.waitingPeer = false;
     await playBattleStep(bs, () => {
       applyBattleSyncToGuest(bs, msg.sync);
@@ -3062,6 +3130,8 @@ function startPvpBattle({ format = '1v1', levelRule = 'flat50', opponentName = '
   app.pvp.waitingPeer = false;
   app.pvp.localActions = null;
   app.pvp.peerActions = null;
+  app.pvp.localReplace = null;
+  app.pvp.peerReplace = null;
 
   app.battleState = app.core.battle.createBattle({
     format: effectiveFormat,
@@ -4252,12 +4322,23 @@ function renderBattleCommands() {
     for (const button of panel.querySelectorAll('[data-forced-switch]')) {
       button.onclick = () => {
         if (app.battleBusy || app.battleState !== bs) return;
-        stopPvpTurnTimer();
-        app.battleSubMenu = 'root';
-        playBattleStep(bs, () => app.core.battle.replaceFaintedPlayer(bs, Number(button.dataset.forcedSwitch)));
+        submitLivePvpReplacement(bs, Number(button.dataset.forcedSwitch));
       };
     }
     panel.querySelector('[data-forced-switch]').focus({ preventScroll: true });
+    return;
+  }
+
+  if (bs.battleMeta?.isLivePvp && app.core.battle.getSideReplacementOptions(bs, 'enemy')) {
+    stopPvpTurnTimer();
+    app.battleHoverTargetSlot = null;
+    panel.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;text-align:center;">
+        <div style="color:#e9d5ff;font-size:13px;font-weight:800;">🌐 อสูรของเพื่อนหมดสภาพ — กำลังรอเพื่อนเลือกอสูรสำรองลงสนาม...</div>
+        <button data-pvp-forfeit="1" class="hud-btn" style="background:#7f1d1d;border-color:#f87171;padding:4px 12px;font-size:11.5px;">🏳️ ยอมแพ้ (Forfeit)</button>
+      </div>`;
+    const fb = panel.querySelector('[data-pvp-forfeit]');
+    if (fb) bindPvpForfeitConfirm(fb, '🏳️ ยอมแพ้ (Forfeit)');
     return;
   }
 
