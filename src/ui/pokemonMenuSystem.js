@@ -25,6 +25,7 @@ import {
 import { BREED_GOLD_COST, BREED_SOUL_COST, breedMonstersIntoEgg } from '../engine/soulEggs.js';
 import { getExpedition, projectMaterials } from '../engine/townProjects.js';
 import { ensureGuildBountiesState, getGuildRankInfo } from '../engine/guildBounties.js';
+import { computeTeamTribeSynergy } from '../engine/tribeSynergy.js';
 
 export const MENU_TABS = [
   { id: 'dex',     icon: '📖', label: 'สารานุกรมอสูร', sub: 'Soul-Dex' },
@@ -885,6 +886,19 @@ export class PokemonMenuController {
         ` : `<span style="font-size:10.5px;color:#7dd3fc;">🛒 ร้านคลาร่า (${SOUL_RELICS.length} ชิ้น)</span>`}
       </div>`;
 
+    const tribeSyn = computeTeamTribeSynergy(party, this.registry);
+    const tribePillsHtml = tribeSyn.active.length > 0
+      ? tribeSyn.active.map((s) => {
+          const isTier2 = s.tierCount >= 4;
+          return `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:${isTier2 ? 'rgba(250,204,21,0.16)' : 'rgba(56,189,248,0.14)'};border:1px solid ${isTier2 ? '#facc15' : '#38bdf8'};color:${isTier2 ? '#fef08a' : '#bae6fd'};">${s.icon} ${escapeHtml(s.tribe)} (${s.count}) · ${escapeHtml(s.label)}</span>`;
+        }).join('')
+      : `<span style="color:#94a3b8;">ยังไม่มีโบนัสเผ่า — จัดอสูรเผ่าเดียวกัน 2 หรือ 4 ตัวในทีมเพื่อเปิดโบนัสทั้งทีม</span>`;
+    const tribeSynergyBarHtml = `
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px;padding:6px 10px;border-radius:9px;background:rgba(15,23,42,0.85);border:1px solid ${tribeSyn.active.length ? '#38bdf8' : '#334155'};font-size:11.5px;color:#e2e8f0;">
+        <b>⚜️ โบนัสเผ่าในทีม:</b>
+        ${tribePillsHtml}
+      </div>`;
+
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
         <h2 style="font-size:16px;color:#fde047;">🐾 ทีมอสูรปัจจุบัน (${party.length}/6) — คลิกเพื่อดูสกิลและรายละเอียด</h2>
@@ -898,6 +912,7 @@ export class PokemonMenuController {
         </div>
       </div>
       ${relicBarHtml}
+      ${tribeSynergyBarHtml}
       <div style="display:grid;grid-template-columns:238px 1fr;gap:12px;">
         <div style="display:flex;flex-direction:column;gap:6px;">${listHtml || '<div style="color:#64748b;">ยังไม่มีอสูรในทีม</div>'}</div>
         <div style="background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:12px;">${detailHtml}</div>

@@ -7,6 +7,7 @@
  */
 
 import { RARITY_RANK, ensureMonsterTraits, getAwakenStars } from './soulAwakening.js';
+import { computeTeamTribeSynergy } from './tribeSynergy.js';
 
 const STAGE_MULTS = {
   '-6': 2 / 8, '-5': 2 / 7, '-4': 2 / 6, '-3': 2 / 5, '-2': 2 / 4, '-1': 2 / 3,
@@ -95,6 +96,10 @@ export class BattleEngine {
         },
       },
       teams: { player: pTeam, enemy: eTeam },
+      tribeSynergy: {
+        player: computeTeamTribeSynergy(pTeam),
+        enemy: computeTeamTribeSynergy(eTeam),
+      },
       active: { player: [], enemy: [] },
       events: [],
     };
@@ -278,6 +283,9 @@ export class BattleEngine {
       if (defender.volatiles.Bleed || defender.hp < defender.maxHp * 0.5) critStage += 1;
     }
     const critChances = [1 / 24, 1 / 8, 1 / 2, 1];
+    const atkTribeMods = state.tribeSynergy?.[attacker.side]?.mods;
+    const defTribeMods = state.tribeSynergy?.[defender.side]?.mods;
+    if (atkTribeMods?.crit_stage) critStage += atkTribeMods.crit_stage;
     const crestCrit = attacker.side === 'player' ? state.battleMeta?.crestBonuses?.crit || 0 : 0;
     const crit = resolveHit && this.rng() < Math.min(1, critChances[Math.min(3, critStage)] + crestCrit);
 
@@ -459,6 +467,18 @@ export class BattleEngine {
       if (defRt.spread_taken_mult && isSpreadHit) mult *= defRt.spread_taken_mult;
     }
 
+    // 10c. Party Tribe Synergy Modifiers (2/4 thresholds across all 9 tribes)
+    if (atkTribeMods) {
+      if (isPhys && atkTribeMods.phys_dmg_mult !== 1) mult *= atkTribeMods.phys_dmg_mult;
+      if (!isPhys && atkTribeMods.spec_dmg_mult !== 1) mult *= atkTribeMods.spec_dmg_mult;
+      if (atkTribeMods.all_dmg_mult !== 1) mult *= atkTribeMods.all_dmg_mult;
+      if (crit && atkTribeMods.crit_mult !== 1) mult *= atkTribeMods.crit_mult;
+    }
+    if (defTribeMods) {
+      if (defTribeMods.dmg_taken_mult !== 1) mult *= defTribeMods.dmg_taken_mult;
+      if (effectiveness > 1 && defTribeMods.se_taken_mult !== 1) mult *= defTribeMods.se_taken_mult;
+    }
+
     // 11. Defensive Screen (Aurora Veil / Reflect Wall)
     if (state.field.sides[defender.side].screenTurns > 0 && !crit) {
       mult *= 0.67;
@@ -620,6 +640,9 @@ export class BattleEngine {
       });
       if (hasAvian) spe *= 1.15;
     }
+    // Party Tribe Synergy Speed modifier (Avian 2/4)
+    const tribeSpeMult = state.tribeSynergy?.[mon.side]?.mods?.spe_mult;
+    if (tribeSpeMult && tribeSpeMult !== 1) spe *= tribeSpeMult;
     return Math.max(1, Math.floor(spe));
   }
 
@@ -954,11 +977,15 @@ export class BattleEngine {
           if (this.rng() * 100 <= chance) this._applyStatChanges(state, target, flags.target_stat);
         }
 
-        // Status Effect Application (with Chitin Piercer 2x secondary chance + Leech Seed support on Root!)
+        // Status Effect Application (with Chitin Piercer 2x secondary chance + Cursed Party Synergy + Leech Seed support on Root!)
         if (target.hp > 0 && skill.status_effect && skill.status_chance > 0) {
           let sChance = Number(skill.status_chance);
           if (actor.ability && actor.ability.battle_effect && actor.ability.battle_effect.secondary_chance_mult && sChance < 100) {
             sChance = Math.min(100, sChance * actor.ability.battle_effect.secondary_chance_mult);
+          }
+          const tribeStatusBonus = state.tribeSynergy?.[actor.side]?.mods?.status_chance_bonus || 0;
+          if (tribeStatusBonus > 0 && sChance < 100) {
+            sChance = Math.min(100, sChance + tribeStatusBonus);
           }
           const applied = this._tryApplyStatus(state, target, skill.status_effect, sChance, skill.category === 'Status');
           if (applied && flags.leech_dot) {
@@ -1321,6 +1348,10 @@ export class BattleEngine {
         }
         if (mon.rareTrait?.effect?.weather_end_heal_frac && state.field.weather) {
           this._healCombatant(state, mon, Math.max(1, Math.floor(mon.maxHp * mon.rareTrait.effect.weather_end_heal_frac)), mon.rareTrait.name_th);
+        }
+        const tribeHealFrac = state.tribeSynergy?.[side]?.mods?.end_turn_heal_frac || 0;
+        if (tribeHealFrac > 0) {
+          this._healCombatant(state, mon, Math.max(1, Math.floor(mon.maxHp * tribeHealFrac)), 'โบนัสเผ่า Aquatic');
         }
 
         // Primary Status DoT (with explicit status_dot message before HP drains!)
