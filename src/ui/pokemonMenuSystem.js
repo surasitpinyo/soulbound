@@ -13,7 +13,7 @@
  */
 
 import { escapeHtml, renderTypeBadges, renderTribeBadge, renderRarityBadge, renderHpBar, renderExpBar } from './uiComponents.js';
-import { SOUL_RELICS, RELIC_BY_ID, ensureRelicState, getEquippedRelic, equipSoulRelic } from '../engine/soulRelics.js';
+import { SOUL_RELICS, RELIC_BY_ID, ensureRelicState, getEquippedRelic, getRelicBonuses, equipSoulRelic } from '../engine/soulRelics.js';
 import { questBattleIds } from '../engine/storyEngine.js';
 import { dragonIdleHolds } from '../render/dragonIdleTiming.js';
 import { claimAchievement, getAchievements, setAchievementDecoration } from '../engine/achievements.js';
@@ -89,6 +89,9 @@ export class PokemonMenuController {
     this.boxTribe = 'all';
     this.boxElement = 'all';
     this.boxSort = 'recent';
+    this.boxTag = 'all'; // 'all' | 'fav' | 'pvp' | 'breed' | 'locked'
+    this.boxBatchMode = false;
+    this.boxBatchUids = new Set();
     this.selectedBoxIdx = null;
     this.selectedPartyIdx = 0;
     this.selectedQuestId = null;
@@ -355,6 +358,8 @@ export class PokemonMenuController {
     });
 
     const filtered = indexed.filter((item) => {
+      if (this.boxTag === 'locked' && !item.m.is_locked) return false;
+      else if (this.boxTag !== 'all' && this.boxTag !== 'locked' && item.m.box_tag !== this.boxTag) return false;
       if (this.boxRarity === 'shiny' && !item.m.is_shiny) return false;
       else if (this.boxRarity === 'awakened' && !item.m.awakened) return false;
       else if (this.boxRarity === 'rare_trait' && !getRareTrait(item.m)) return false;
@@ -388,7 +393,58 @@ export class PokemonMenuController {
     const hasActiveFilter = Boolean(q || this.boxRarity !== 'all' || this.boxTribe !== 'all' || this.boxElement !== 'all' || this.boxSort !== 'recent');
     const selStyle = 'background:#0f172a;border:1px solid #334155;color:#f8fafc;border-radius:6px;padding:4px 7px;font-size:11px;cursor:pointer;';
 
-    const filterBar = `
+    const isBatchSafe = (m, rarity) => !(
+      m.is_locked || m.is_shiny || getAwakenStars(m) > 0 || getRareTrait(m)
+      || rarity === 'Legendary' || m.box_tag === 'pvp' || m.box_tag === 'fav'
+    );
+    const tagIconMap = { fav: '⭐', pvp: '⚔️', breed: '🐣' };
+    const tagTabsBar = `
+      <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
+        ${[
+          ['all',    `📦 ทั้งหมด (${box.length})`],
+          ['fav',    `⭐ ตัวโปรด (${box.filter((m) => m.box_tag === 'fav').length})`],
+          ['pvp',    `⚔️ ทีม PvP (${box.filter((m) => m.box_tag === 'pvp').length})`],
+          ['breed',  `🐣 พ่อแม่พันธุ์ (${box.filter((m) => m.box_tag === 'breed').length})`],
+          ['locked', `🔒 ล็อกแล้ว (${box.filter((m) => m.is_locked).length})`],
+        ].map(([k, lbl]) => `
+          <button data-box-tag="${k}" style="padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;
+            background:${this.boxTag === k ? '#3730a3' : '#111827'};border:1px solid ${this.boxTag === k ? '#818cf8' : '#334155'};color:#f8fafc;">${lbl}</button>
+        `).join('')}
+        <button data-box-batch-toggle="1" style="margin-left:auto;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer;
+          background:${this.boxBatchMode ? '#7e22ce' : '#1e1b4b'};border:1px solid ${this.boxBatchMode ? '#facc15' : '#a855f7'};color:#fef08a;">
+          ${this.boxBatchMode ? '✕ ออกจากโหมดย่อยหลายตัว' : '🕯️ ย่อยหลายตัว (Batch)'}
+        </button>
+      </div>`;
+
+    let batchBarHtml = '';
+    if (this.boxBatchMode) {
+      // Prune stale UIDs no longer in box
+      const existingUids = new Set(box.map((m) => m.uid));
+      for (const uid of Array.from(this.boxBatchUids)) {
+        if (!existingUids.has(uid)) this.boxBatchUids.delete(uid);
+      }
+      const relicSoulMult = getRelicBonuses(save).sacrificeSoulMult || 1;
+      let batchSoulTotal = 0;
+      for (const m of box) {
+        if (this.boxBatchUids.has(m.uid)) {
+          batchSoulTotal += Math.max(1, Math.round(getSacrificeSoulYield(m, this.registry) * relicSoulMult));
+        }
+      }
+      batchBarHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:8px 10px;border-radius:9px;background:rgba(88,28,135,0.35);border:1.5px solid #c084fc;">
+          <div style="font-size:11.5px;color:#f3e8ff;">
+            <b>🕯️ โหมดบูชายัญหลายตัว:</b> เลือกแล้ว <b style="color:#fde047;">${this.boxBatchUids.size} ตัว</b> · จะได้รับ <b style="color:#4ade80;">+${batchSoulTotal.toLocaleString()} Soul</b>
+            <span style="color:#cbd5e1;font-size:10.5px;"> (ป้องกันอัตโนมัติ: Shiny / ★1+ / Rare Ability / Legendary / ล็อก / แท็ก PvP-ตัวโปรด)</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button data-box-batch-page="1" style="padding:5px 9px;border-radius:7px;background:#1e3a8a;border:1px solid #60a5fa;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">☑️ เลือกทั้งหน้านี้</button>
+            <button data-box-batch-clear="1" style="padding:5px 8px;border-radius:7px;background:#334155;border:1px solid #64748b;color:#fff;font-size:11px;cursor:pointer;">ล้าง</button>
+            <button data-box-batch-commit="1" ${this.boxBatchUids.size === 0 ? 'disabled' : ''} style="padding:5px 12px;border-radius:7px;background:#9333ea;border:1px solid #fde047;color:#fef08a;font-size:11.5px;font-weight:900;cursor:pointer;opacity:${this.boxBatchUids.size === 0 ? '0.45' : '1'};">🕯️ ย่อย ${this.boxBatchUids.size} ตัว (+${batchSoulTotal.toLocaleString()} Soul)</button>
+          </div>
+        </div>`;
+    }
+
+    const filterBar = tagTabsBar + batchBarHtml + `
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;background:#0b1222;border:1px solid #1e293b;border-radius:9px;padding:7px 8px;">
         <input data-box-search="1" value="${escapeHtml(this.boxSearch || '')}" placeholder="🔍 ค้นหาชื่อ / #รหัส..." style="flex:1;min-width:130px;background:#0f172a;border:1px solid #334155;color:#f8fafc;border-radius:6px;padding:4px 8px;font-size:11.5px;" />
         <select data-box-rarity="1" style="${selStyle}">
@@ -443,10 +499,15 @@ export class PokemonMenuController {
 
     const grid = slice.map(({ m, realIdx, rarity, dispName, ivTotal }) => {
       const sel = this.selectedBoxIdx === realIdx;
-      const borderCol = sel ? '#fde047' : (m.is_shiny ? '#f59e0b' : (rarity === 'Legendary' ? '#eab30888' : (rarity === 'Ultra Rare' ? '#fb718588' : '#1e293b')));
+      const inBatch = this.boxBatchMode && this.boxBatchUids.has(m.uid);
+      const safe = isBatchSafe(m, rarity);
+      const borderCol = inBatch ? '#c084fc' : (sel ? '#fde047' : (m.is_locked ? '#38bdf8' : (m.is_shiny ? '#f59e0b' : (rarity === 'Legendary' ? '#eab30888' : (rarity === 'Ultra Rare' ? '#fb718588' : '#1e293b')))));
+      const bgCol = inBatch ? '#3b0764' : (sel ? '#1e3a8a' : '#0f172a');
+      const badges = `${m.is_locked ? '🔒' : ''}${m.box_tag && tagIconMap[m.box_tag] ? tagIconMap[m.box_tag] : ''}${inBatch ? '✅' : ''}`;
       return `
-        <button data-box-select="${realIdx}" style="background:${sel ? '#1e3a8a' : '#0f172a'};border:1.5px solid ${borderCol};
-          border-radius:8px;padding:5px;text-align:center;cursor:pointer;color:#f8fafc;">
+        <button data-box-select="${realIdx}" style="position:relative;background:${bgCol};border:1.5px solid ${borderCol};
+          border-radius:8px;padding:5px;text-align:center;cursor:pointer;color:#f8fafc;opacity:${this.boxBatchMode && !safe ? '0.45' : '1'};">
+          ${badges ? `<div style="position:absolute;top:2px;right:4px;font-size:10px;">${badges}</div>` : ''}
           <div style="display:flex;justify-content:center;margin-bottom:2px;">${renderRarityBadge(rarity, true)}</div>
           <img src="assets/sprites/monsters/${m.species_id}_s${m.stage}_front.png" style="width:44px;height:44px;object-fit:contain;image-rendering:pixelated;" />
           <div style="font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.is_shiny ? '✨' : ''}${getRareTrait(m) ? '🌟' : ''}${getAwakenStars(m) > 0 ? `<span style="color:#fde047;">★${getAwakenStars(m)}</span> ` : ''}${escapeHtml(dispName)}</div>
@@ -519,9 +580,16 @@ export class PokemonMenuController {
               ${bmTraitCost ? `<button data-box-forge-trait="${this.selectedBoxIdx}" style="padding:5px 10px;border-radius:7px;background:#701a75;border:1px solid #f0abfc;color:#fdf4ff;font-weight:800;cursor:pointer;">🎲 ${bmTrait ? 'รีโรล' : 'ปลุก'} Rare Ability (${bmTraitCost.soul.toLocaleString()} Soul)</button>` : ''}
               <button data-box-breed-a="${this.selectedBoxIdx}" style="padding:5px 9px;border-radius:7px;background:#0f766e;border:1px solid #5eead4;color:#fff;font-weight:700;cursor:pointer;">🐣 พ่อพันธุ์ A (ได้สายพันธุ์นี้)</button>
               <button data-box-breed-b="${this.selectedBoxIdx}" style="padding:5px 9px;border-radius:7px;background:#0369a1;border:1px solid #38bdf8;color:#fff;font-weight:700;cursor:pointer;">🐣 แม่พันธุ์ B</button>
+              <button data-box-lock="${this.selectedBoxIdx}" style="padding:5px 10px;border-radius:7px;background:${bm.is_locked ? '#0369a1' : '#1e293b'};border:1px solid ${bm.is_locked ? '#38bdf8' : '#475569'};color:#f8fafc;font-weight:700;cursor:pointer;">${bm.is_locked ? '🔒 ปลดล็อก' : '🔓 ล็อกตัวโปรด'}</button>
+              <select data-box-set-tag="${this.selectedBoxIdx}" style="background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:7px;padding:4px 7px;font-size:11px;cursor:pointer;">
+                <option value="" ${!bm.box_tag ? 'selected' : ''}>🏷️ ไม่ติดแท็ก</option>
+                <option value="fav" ${bm.box_tag === 'fav' ? 'selected' : ''}>⭐ ตัวโปรด</option>
+                <option value="pvp" ${bm.box_tag === 'pvp' ? 'selected' : ''}>⚔️ ทีม PvP</option>
+                <option value="breed" ${bm.box_tag === 'breed' ? 'selected' : ''}>🐣 พ่อแม่พันธุ์</option>
+              </select>
               <button data-box-rename="${this.selectedBoxIdx}" style="padding:5px 10px;border-radius:7px;background:#334155;border:1px solid #64748b;color:#fff;font-weight:700;cursor:pointer;">✏️ เปลี่ยนชื่อ</button>
-              <button data-box-sacrifice="${this.selectedBoxIdx}" style="padding:5px 10px;border-radius:7px;background:#6d28d9;border:1px solid #c084fc;color:#fef08a;font-weight:800;cursor:pointer;">🕯️ บูชายัญ (+${sacSoul} Soul)</button>
-              <button data-box-release="${this.selectedBoxIdx}" style="padding:5px 10px;border-radius:7px;background:#7f1d1d;border:1px solid #ef4444;color:#fff;font-weight:700;cursor:pointer;">🕊️ ปล่อย</button>
+              <button data-box-sacrifice="${this.selectedBoxIdx}" ${bm.is_locked ? 'disabled title="ปลดล็อกก่อนจึงจะบูชายัญได้"' : ''} style="padding:5px 10px;border-radius:7px;background:#6d28d9;border:1px solid #c084fc;color:#fef08a;font-weight:800;cursor:pointer;opacity:${bm.is_locked ? '0.4' : '1'};">🕯️ บูชายัญ (+${sacSoul} Soul)</button>
+              <button data-box-release="${this.selectedBoxIdx}" ${bm.is_locked ? 'disabled title="ปลดล็อกก่อนจึงจะปล่อยได้"' : ''} style="padding:5px 10px;border-radius:7px;background:#7f1d1d;border:1px solid #ef4444;color:#fff;font-weight:700;cursor:pointer;opacity:${bm.is_locked ? '0.4' : '1'};">🕊️ ปล่อย</button>
             </div>
           </div>
         </div>`;
@@ -1285,6 +1353,14 @@ export class PokemonMenuController {
             <option value="3" ${Number(st.battle_speed_mult || 1) === 3 ? 'selected' : ''}>⚡ 3× เทอร์โบ</option>
           </select>
         </div>
+        <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span>🎵 เสียงเพลงประกอบ (BGM): <b data-opt-val="bgm_volume" style="color:#7dd3fc;">${Math.round((st.bgm_volume ?? 0.34) * 100)}%</b></span>
+          <input data-opt-range="bgm_volume" type="range" min="0" max="100" step="5" value="${Math.round((st.bgm_volume ?? 0.34) * 100)}" style="width:150px;accent-color:#38bdf8;cursor:pointer;" />
+        </div>
+        <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span>🔊 เสียงเอฟเฟกต์ (SFX): <b data-opt-val="sfx_volume" style="color:#86efac;">${Math.round((st.sfx_volume ?? 0.65) * 100)}%</b></span>
+          <input data-opt-range="sfx_volume" type="range" min="0" max="100" step="5" value="${Math.round((st.sfx_volume ?? 0.65) * 100)}" style="width:150px;accent-color:#4ade80;cursor:pointer;" />
+        </div>
         <div style="background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;">
           <span>✨ แบ่ง EXP ให้ทีมสำรอง (Exp-Share 35%)</span>
           <button data-opt-toggle="exp_share" style="padding:5px 12px;border-radius:6px;background:${st.exp_share !== false ? '#166534' : '#334155'};color:#fff;border:none;cursor:pointer;">${st.exp_share !== false ? 'เปิด' : 'ปิด'}</button>
@@ -1539,15 +1615,97 @@ export class PokemonMenuController {
     if (boxSortSel) boxSortSel.onchange = (e) => { this.boxSort = e.target.value; this.boxPage = 0; rerender(); };
     const boxResetBtn = container.querySelector('[data-box-reset]');
     if (boxResetBtn) boxResetBtn.onclick = () => {
-      this.boxSearch = ''; this.boxRarity = 'all'; this.boxTribe = 'all'; this.boxElement = 'all'; this.boxSort = 'recent'; this.boxPage = 0;
+      this.boxSearch = ''; this.boxRarity = 'all'; this.boxTribe = 'all'; this.boxElement = 'all'; this.boxSort = 'recent'; this.boxTag = 'all'; this.boxPage = 0;
+      rerender();
+    };
+    container.querySelectorAll('[data-box-tag]').forEach((el) => {
+      el.onclick = () => { this.boxTag = el.dataset.boxTag; this.boxPage = 0; this.selectedBoxIdx = null; rerender(); };
+    });
+    const batchTogBtn = container.querySelector('[data-box-batch-toggle]');
+    if (batchTogBtn) batchTogBtn.onclick = () => {
+      this.boxBatchMode = !this.boxBatchMode;
+      if (!this.boxBatchMode) this.boxBatchUids.clear();
+      rerender();
+    };
+    const batchClearBtn = container.querySelector('[data-box-batch-clear]');
+    if (batchClearBtn) batchClearBtn.onclick = () => { this.boxBatchUids.clear(); rerender(); };
+    const batchPageBtn = container.querySelector('[data-box-batch-page]');
+    if (batchPageBtn) batchPageBtn.onclick = () => {
+      container.querySelectorAll('[data-box-select]').forEach((el) => {
+        const idx = Number(el.dataset.boxSelect);
+        const m = save.storage_box[idx];
+        if (!m) return;
+        const sp = this.registry.monstersById.get(m.species_id);
+        const rar = (sp && sp.rarity) || 'Common';
+        const safe = !(m.is_locked || m.is_shiny || getAwakenStars(m) > 0 || getRareTrait(m) || rar === 'Legendary' || m.box_tag === 'pvp' || m.box_tag === 'fav');
+        if (safe) this.boxBatchUids.add(m.uid);
+      });
+      rerender();
+    };
+    const batchCommitBtn = container.querySelector('[data-box-batch-commit]');
+    if (batchCommitBtn) batchCommitBtn.onclick = () => {
+      const uids = Array.from(this.boxBatchUids);
+      if (uids.length === 0) return;
+      if (typeof confirm === 'function' && !confirm(`ยืนยันบูชายัญอสูรทั้งหมด ${uids.length} ตัว เพื่อแปลงเป็น Soul Essence หรือไม่? (ไม่สามารถย้อนกลับได้)`)) return;
+      let count = 0;
+      let totalSoul = 0;
+      for (const uid of uids) {
+        const m = (save.storage_box || []).find((x) => x.uid === uid);
+        if (!m || m.is_locked) continue;
+        const res = sacrificeBoxMonster(save, uid, this.registry);
+        if (res.ok) { count++; totalSoul += res.gain; }
+      }
+      this.boxBatchUids.clear();
+      this.selectedBoxIdx = null;
+      if (count > 0) {
+        this.onSaveChanged(save);
+        this.onToast(`🕯️ บูชายัญสำเร็จ ${count} ตัว! ได้รับรวม +${totalSoul.toLocaleString()} Soul Essence!`);
+      }
       rerender();
     };
     container.querySelectorAll('[data-box-page]').forEach((el) => {
       el.onclick = () => { this.boxPage = Number(el.dataset.boxPage); rerender(); };
     });
     container.querySelectorAll('[data-box-select]').forEach((el) => {
-      el.onclick = () => { this.selectedBoxIdx = Number(el.dataset.boxSelect); rerender(); };
+      el.onclick = () => {
+        const idx = Number(el.dataset.boxSelect);
+        if (this.boxBatchMode) {
+          const m = save.storage_box[idx];
+          if (!m) return;
+          const sp = this.registry.monstersById.get(m.species_id);
+          const rar = (sp && sp.rarity) || 'Common';
+          const safe = !(m.is_locked || m.is_shiny || getAwakenStars(m) > 0 || getRareTrait(m) || rar === 'Legendary' || m.box_tag === 'pvp' || m.box_tag === 'fav');
+          if (!safe) {
+            this.onToast('🛡️ ตัวนี้ได้รับการป้องกันอัตโนมัติ (Shiny / ★1+ / Rare Ability / Legendary / ล็อก / แท็กตัวโปรด-PvP)');
+            return;
+          }
+          if (this.boxBatchUids.has(m.uid)) this.boxBatchUids.delete(m.uid);
+          else this.boxBatchUids.add(m.uid);
+          rerender();
+          return;
+        }
+        this.selectedBoxIdx = idx;
+        rerender();
+      };
     });
+    const lockBtn = container.querySelector('[data-box-lock]');
+    if (lockBtn) lockBtn.onclick = () => {
+      const m = save.storage_box[Number(lockBtn.dataset.boxLock)];
+      if (!m) return;
+      m.is_locked = !m.is_locked;
+      if (m.is_locked) this.boxBatchUids.delete(m.uid);
+      this.onSaveChanged(save);
+      this.onToast(m.is_locked ? '🔒 ล็อกอสูรตัวนี้แล้ว (กันเผลอย่อย/ปล่อย/แลก)' : '🔓 ปลดล็อกอสูรแล้ว');
+      rerender();
+    };
+    const tagSel = container.querySelector('[data-box-set-tag]');
+    if (tagSel) tagSel.onchange = (e) => {
+      const m = save.storage_box[Number(tagSel.dataset.boxSetTag)];
+      if (!m) return;
+      m.box_tag = e.target.value || null;
+      this.onSaveChanged(save);
+      rerender();
+    };
     container.querySelectorAll('[data-box-deposit]').forEach((el) => {
       el.onclick = () => {
         const res = this.progression.depositToBox(save, Number(el.dataset.boxDeposit));
@@ -1666,6 +1824,11 @@ export class PokemonMenuController {
     const relBtn = container.querySelector('[data-box-release]');
     if (relBtn) relBtn.onclick = () => {
       const idx = Number(relBtn.dataset.boxRelease);
+      const mon = save.storage_box[idx];
+      if (!mon || mon.is_locked) {
+        this.onToast('🔒 อสูรตัวนี้ถูกล็อกไว้ กรุณาปลดล็อกก่อนปล่อย');
+        return;
+      }
       if (typeof confirm !== 'function' || confirm('ยืนยันปล่อยอสูรตนนี้กลับสู่ธรรมชาติหรือไม่?')) {
         this.progression.releaseFromBox(save, idx);
         this.selectedBoxIdx = null;
@@ -1808,6 +1971,19 @@ export class PokemonMenuController {
     if (spdSel) spdSel.onchange = (e) => { save.settings.battle_speed = e.target.value; this.onSettingsChanged(save.settings); };
     const spdMultSel = container.querySelector('[data-opt="battle_speed_mult"]');
     if (spdMultSel) spdMultSel.onchange = (e) => { save.settings.battle_speed_mult = Number(e.target.value) || 1; this.onSettingsChanged(save.settings); };
+    container.querySelectorAll('[data-opt-range]').forEach((el) => {
+      const k = el.dataset.optRange;
+      el.oninput = (e) => {
+        const pct = Number(e.target.value || 0);
+        save.settings[k] = Math.max(0, Math.min(1, pct / 100));
+        const lbl = container.querySelector(`[data-opt-val="${k}"]`);
+        if (lbl) lbl.textContent = `${pct}%`;
+        this.onSettingsChanged(save.settings, true);
+      };
+      el.onchange = () => {
+        this.onSettingsChanged(save.settings, false);
+      };
+    });
     const tcBtn = container.querySelector('[data-open-typechart]');
     if (tcBtn) tcBtn.onclick = () => { if (window.openSoulboundTypeChart) window.openSoulboundTypeChart(); };
     const gdBtn = container.querySelector('[data-open-guide]');

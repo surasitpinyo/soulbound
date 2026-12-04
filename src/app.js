@@ -47,6 +47,9 @@ import {
   SOUL_RELICS, ensureRelicState, getRelicBonuses, buySoulRelic,
 } from './engine/soulRelics.js';
 import {
+  SKILL_SCROLL_RECIPES, teachSkillScrollToMonster,
+} from './engine/skillScrolls.js';
+import {
   getActiveLunarEvent, getLunarBonuses, getCurrentNightId,
 } from './engine/lunarEvents.js';
 import {
@@ -277,11 +280,13 @@ async function boot() {
         await transitionToZone(zoneId);
         showToast(`✈️ เดินทางไปยัง ${app.core.registry.zonesById.get(zoneId)?.name_th || zoneId}`);
       },
-      onSettingsChanged: (settings) => {
+      onSettingsChanged: (settings, silent = false) => {
         app.director.setPreset(settings.battle_speed || 'normal');
         app.director.setSpeedMult(settings.battle_speed_mult || 1);
+        if (settings.bgm_volume !== undefined) app.sound.setBgmVolume(Number(settings.bgm_volume));
+        if (settings.sfx_volume !== undefined) app.sound.setSfxVolume(Number(settings.sfx_volume));
         syncBattleSpeedUi();
-        showToast('บันทึกการตั้งค่าแล้ว');
+        if (!silent) showToast('บันทึกการตั้งค่าแล้ว');
       },
       getTrackedQuestId: () => app.trackedQuestId,
       getQuestRoute: (q) => app.minimap?.computeQuestGuide(q.quest_id, app.core.world.currentMap, app.core.world.player, app.save)?.routeNames || [],
@@ -522,6 +527,8 @@ async function enterGameWithSave(save, slot = 1) {
   app.activeSaveSlot = slot;
   app.director.setPreset((save.settings && save.settings.battle_speed) || 'normal');
   app.director.setSpeedMult((save.settings && save.settings.battle_speed_mult) || 1);
+  if (save.settings && save.settings.bgm_volume !== undefined) app.sound.setBgmVolume(Number(save.settings.bgm_volume));
+  if (save.settings && save.settings.sfx_volume !== undefined) app.sound.setSfxVolume(Number(save.settings.sfx_volume));
   syncBattleSpeedUi();
   await transitionToZone(save.world.current_zone_id || 'zone_border_town', save.world.x, save.world.y, save.world.facing);
   // Auto-track first active quest when entering game so Quest Guide is ready immediately!
@@ -1053,9 +1060,10 @@ function openQuickGuideModal() {
     </div>`;
   $('workshopBody').innerHTML = `
     <div style="display:flex;flex-direction:column;gap:8px;">
-      ${sec('📘 สกิล 263 ท่า & ทบทวนท่าเก่า (ปรมาจารย์เซน · จัตุรัสเมืองชายแดน)', '#7dd3fc', [
-        '<b>เรียนท่าเก่า / ท่าใหม่ / ท่าประจำตัว (300 G):</b> สกิลที่ข้ามไปหรือสกิลใหม่ที่ปลดล็อกตามเลเวล ให้ไปคุยกับ <b>ปรมาจารย์เซน</b> ที่จัตุรัสเมืองชายแดนป่าสนหมอก (มีทั้งหมด <b>263 สกิล</b> รวมสายบัฟ/ดีบัฟ/สถานะ 90 ท่า และท่าประจำตัว 44 ท่า)',
-        '<b>ท่าจับอสูรพิเศษ:</b> <b>คมดาบออมมือ (800 G)</b> เหลือ HP อย่างน้อย 1 เสมอ · <b>เขี้ยวแบ่งวิญญาณ (1,200 G)</b> ลดไม่เกิน 50% ของ HP ปัจจุบัน · <b>คลื่นช็อตสะกด / ตราคำสาปสะกด</b> ช่วยเพิ่มโอกาสจับ 1.5×–2.0×',
+      ${sec('📘 สกิล 263 ท่า, คัมภีร์สกิล & ทบทวนท่าเก่า', '#7dd3fc', [
+        '<b>เรียนท่าเก่า / ท่าใหม่ / ท่าประจำตัว (300 G):</b> คุยกับ <b>ปรมาจารย์เซน</b> ที่จัตุรัสเมืองชายแดนป่าสนหมอก (มีทั้งหมด <b>263 สกิล</b> รวมสายบัฟ/ดีบัฟ/สถานะ 90 ท่า และท่าประจำตัว 44 ท่า)',
+        '<b>📜 หลอมคัมภีร์สกิลพิเศษ (ลิเลียน่า):</b> ใช้ Soul + ทอง หลอมคัมภีร์สกิลสาย PvP 12 ท่า (เช่น Tailwind, Reflect, Trick Room, Parting Hex, Fake Out) สอนให้มอนสเตอร์ในทีมได้อิสระ',
+        '<b>ท่าจับอสูรพิเศษ:</b> <b>คมดาบออมมือ (800 G)</b> เหลือ HP อย่างน้อย 1 เสมอ · <b>เขี้ยวแบ่งวิญญาณ (1,200 G)</b> ลดไม่เกิน 50% ของ HP ปัจจุบัน · <b>🏃 โอกาสหนีมอนป่า:</b> คำนวณตามค่า SPE (เร็วกว่าหนี 100%, ช้ากว่าโอกาสเพิ่ม +20% ทุกครั้งที่ลอง)',
       ])}
       ${sec('📖 สารานุกรม 409 สายพันธุ์, Bestiary Tracker & ป้ายจับแล้ว', '#86efac', [
         '<b>Bestiary Tracker:</b> เปิดเมนู → สารานุกรม → กดตัวกรอง <b>🆕 ยังไม่จับ</b> เพื่อดูแมพที่เกิด + อัตราเจอ (%) ของทุกสายพันธุ์ พร้อมปุ่ม <b>📍 นำทางไปจับ</b> และ <b>✈️ วาร์ปไปเลย</b>',
@@ -1538,6 +1546,132 @@ function renderWorkshopModal() {
   if (awBtn) awBtn.onclick = () => runForge((next) => forgeAwakenMonster(next, mon.uid, progression, registry));
   const awGoldBtn = $('btnForgeAwakenGold');
   if (awGoldBtn) awGoldBtn.onclick = () => runForge((next) => forgeAwakenGoldOnly(next, mon.uid, progression, registry));
+}
+
+function openSkillScrollForgeModal() {
+  if (!app.save || !(app.save.party || []).length) {
+    openOverworldDialog('📜 แท่นหลอมคัมภีร์สกิล', 'ต้องมีอสูรในทีมอย่างน้อย 1 ตัวก่อนจึงจะหลอมและสอนคัมภีร์สกิลได้!');
+    return;
+  }
+  app.workshopOpen = true;
+  app.workshopMode = 'skill_scrolls';
+  app._scrollMonUid = app.save.party[0].uid;
+  app._scrollPendingSkillId = null;
+  renderSkillScrollForgeModal();
+  $('townWorkshopModal').classList.add('open');
+}
+
+function renderSkillScrollForgeModal() {
+  const party = app.save?.party || [];
+  let mon = party.find((m) => m.uid === app._scrollMonUid) || party[0];
+  if (!mon) { closeWorkshopModal(); return; }
+  app._scrollMonUid = mon.uid;
+  const registry = app.core.registry;
+  const soulNow = Number(app.save.soul_essence || 0);
+  const goldNow = Number(app.save.player?.gold || 0);
+  $('workshopTitle').textContent = '📜 แท่นหลอมคัมภีร์สกิลพิเศษ · ลิเลียน่า';
+  $('workshopResources').textContent = `✨ ${soulNow.toLocaleString()} Soul · 💰 ${goldNow.toLocaleString()} G`;
+  const body = $('workshopBody');
+
+  const monTabs = party.map((m) => {
+    const stg = registry.getStageInfo(m.species_id, m.stage);
+    const nm = m.nickname || stg?.name || `#${m.species_id}`;
+    const sel = m.uid === mon.uid;
+    return `<button class="hud-btn btn-scroll-mon" data-mon-uid="${m.uid}" style="background:${sel ? '#4c1d95' : '#0f172a'};border-color:${sel ? '#fde047' : '#334155'};">${escapeHtml(nm)} (Lv.${m.level})</button>`;
+  }).join('');
+
+  const curMoves = Array.isArray(mon.moves) ? mon.moves : [];
+  const knows = (sid) => curMoves.some((mv) => mv.skill_id === sid);
+
+  let pendingHtml = '';
+  if (app._scrollPendingSkillId) {
+    const skDef = registry.skillsById.get(app._scrollPendingSkillId);
+    const rec = SKILL_SCROLL_RECIPES.find((r) => r.skill_id === app._scrollPendingSkillId);
+    const slotBtns = curMoves.map((mv, idx) => {
+      const oldSk = registry.skillsById.get(mv.skill_id);
+      return `<button class="hud-btn btn-scroll-replace" data-slot-idx="${idx}" style="background:#7c2d12;border-color:#fb923c;text-align:left;">
+        🔄 แทนที่ช่อง ${idx + 1}: <b>${escapeHtml(oldSk?.name_th || mv.skill_id)}</b>
+      </button>`;
+    }).join('');
+    pendingHtml = `
+      <div style="margin-top:10px;padding:11px;border-radius:10px;background:rgba(88,28,135,0.35);border:1.5px solid #c084fc;">
+        <div style="font-size:12.5px;font-weight:900;color:#fde047;margin-bottom:6px;">
+          เลือกท่าเดิมที่จะลบเพื่อเรียนคัมภีร์「${escapeHtml(skDef?.name_th || app._scrollPendingSkillId)}」(${rec?.soul || 0} Soul + ${(rec?.gold || 0).toLocaleString()} G):
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;">${slotBtns}</div>
+        <div style="margin-top:7px;"><button id="btnScrollCancelReplace" class="hud-btn" style="background:#334155;">ยกเลิก</button></div>
+      </div>`;
+  }
+
+  const cardsHtml = SKILL_SCROLL_RECIPES.map((rec) => {
+    const sk = registry.skillsById.get(rec.skill_id);
+    if (!sk) return '';
+    const already = knows(rec.skill_id);
+    const canAfford = soulNow >= rec.soul && goldNow >= rec.gold;
+    return `
+      <div style="padding:9px 11px;border-radius:9px;border:1px solid ${already ? '#4ade80' : '#334155'};background:rgba(15,23,42,0.88);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:210px;">
+          <div style="font-size:12.5px;font-weight:800;color:#f8fafc;">
+            ${rec.icon} ${escapeHtml(sk.name_th || sk.name)}
+            <span style="background:#312e81;color:#c7d2fe;border-radius:4px;padding:1px 5px;font-size:10px;margin-left:4px;">${escapeHtml(rec.tag)}</span>
+            <span style="font-size:10.5px;color:#94a3b8;"> · ${sk.category} · PP ${sk.pp}</span>
+          </div>
+          <div style="font-size:10.5px;color:#cbd5e1;margin-top:2px;">${escapeHtml(sk.description || '')}</div>
+        </div>
+        <button class="hud-btn btn-scroll-craft" data-skill-id="${rec.skill_id}" ${already || !canAfford ? 'disabled' : ''} style="background:${already ? '#14532d' : '#6d28d9'};border-color:${already ? '#4ade80' : '#c084fc'};opacity:${already || !canAfford ? '0.55' : '1'};white-space:nowrap;">
+          ${already ? '✅ เรียนแล้ว' : `📜 ${rec.soul} Soul + ${rec.gold.toLocaleString()} G`}
+        </button>
+      </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:7px;">เลือกอสูรในทีมที่จะสอนคัมภีร์สกิลพิเศษ (สอนได้ทุกสายพันธุ์):</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${monTabs}</div>
+    <div style="display:flex;flex-direction:column;gap:7px;max-height:320px;overflow-y:auto;">${cardsHtml}</div>
+    ${pendingHtml}`;
+
+  body.querySelectorAll('.btn-scroll-mon').forEach((b) => {
+    b.onclick = () => { app._scrollMonUid = b.dataset.monUid; app._scrollPendingSkillId = null; renderSkillScrollForgeModal(); };
+  });
+  body.querySelectorAll('.btn-scroll-craft').forEach((b) => {
+    b.onclick = () => {
+      const sid = b.dataset.skillId;
+      const res = teachSkillScrollToMonster(app.save, mon, sid, null, registry, app.core.progression);
+      if (res.needsSlot) {
+        app._scrollPendingSkillId = sid;
+        renderSkillScrollForgeModal();
+        return;
+      }
+      if (res.ok) {
+        persistSaveChange(app.save);
+        app.sound.playSfx('sfx_level_up');
+        refreshOverworldHud();
+        showToast(res.message);
+      } else {
+        showToast('⚠️ ' + res.message);
+      }
+      app._scrollPendingSkillId = null;
+      renderSkillScrollForgeModal();
+    };
+  });
+  body.querySelectorAll('.btn-scroll-replace').forEach((b) => {
+    b.onclick = () => {
+      const slot = Number(b.dataset.slotIdx);
+      const res = teachSkillScrollToMonster(app.save, mon, app._scrollPendingSkillId, slot, registry, app.core.progression);
+      if (res.ok) {
+        persistSaveChange(app.save);
+        app.sound.playSfx('sfx_level_up');
+        refreshOverworldHud();
+        showToast(res.message);
+      } else {
+        showToast('⚠️ ' + res.message);
+      }
+      app._scrollPendingSkillId = null;
+      renderSkillScrollForgeModal();
+    };
+  });
+  const cancelBtn = $('btnScrollCancelReplace');
+  if (cancelBtn) cancelBtn.onclick = () => { app._scrollPendingSkillId = null; renderSkillScrollForgeModal(); };
 }
 
 const TUTOR_SKILLS = [
@@ -2091,6 +2225,7 @@ function handleOverworldInteract() {
       if (app.save.quests.story_flags[SOUL_FORGE_RESTORED]) {
         choices.push({ label: '🔮 เปิดแท่นหลอมพันธสัญญา (นิสัย/IV/EV)', onClick: openSoulForgeModal });
       }
+      choices.push({ label: '📜 หลอมคัมภีร์สกิลพิเศษ (12 ท่า · Soul + ทอง)', onClick: openSkillScrollForgeModal });
       const readyBonds = getClaimableBondMilestones(app.save).length;
       choices.push({
         label: readyBonds > 0 ? `💛 สายสัมพันธ์อสูรคู่หู (${readyBonds} ใหม่!)` : '💛 ตรวจสายสัมพันธ์อสูรคู่หู',
@@ -4693,7 +4828,10 @@ function renderBattleCommands() {
       </div>
       <div class="cmd-grid">
         ${bench.map(({ m, i }) => `<button data-sw="${i}" class="cmd-btn" style="font-size:11.5px;">🔄 ${escapeHtml(m.name)} (Lv.${m.level} · ${m.hp}/${m.maxHp})</button>`).join('') || (!bs.isWild && !bs.battleMeta?.isPvp ? '<div style="color:#94a3b8;font-size:12px;">ไม่มีอสูรสำรองที่พร้อมลงสนาม</div>' : '')}
-        ${bs.isWild ? '<button data-run="1" class="cmd-btn" style="background:#334155;">🏃 หลบหนี (Run)</button>' : ''}
+        ${bs.isWild ? (() => {
+          const runPct = Math.round((app.core.battle.calculateRunChance(bs) || 0) * 100);
+          return `<button data-run="1" class="cmd-btn" style="background:#334155;">🏃 หลบหนี (${runPct > 0 ? `${runPct}%` : 'ติด Root'})</button>`;
+        })() : ''}
         ${bs.battleMeta?.isPvp ? '<button data-pvp-forfeit="1" class="cmd-btn" style="background:#7f1d1d;border-color:#f87171;">🏳️ ยอมแพ้ / ออก PvP</button>' : ''}
       </div>`;
     panel.querySelector('[data-bback]').onclick = () => { app.battleSubMenu = 'root'; renderBattleCommands(); };

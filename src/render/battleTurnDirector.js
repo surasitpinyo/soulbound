@@ -370,6 +370,18 @@ export class BattleTurnDirector {
           continue;
         }
 
+        if (ev.type === 'run_blocked') {
+          const msg = ev.reason === 'Root'
+            ? '🌿 ติดสถานะ Root (รากพันธนาการ) ไม่สามารถหลบหนีได้!'
+            : '⚠️ ไม่สามารถหลบหนีจากการต่อสู้กับเทรนเนอร์ได้!';
+          await this.say(msg, BASE_DELAYS_MS.moveMissed, token, ev);
+          continue;
+        }
+        if (ev.type === 'run_failed') {
+          await this.say(`💨 หลบหนีไม่สำเร็จ! (โอกาส ${ev.chance || 50}% · ศัตรูเร็วกว่า ลองอีกครั้งโอกาสจะเพิ่มขึ้น!)`, BASE_DELAYS_MS.moveMissed, token, ev);
+          continue;
+        }
+
         if (ev.type === 'battle_end') {
           if (ev.winner === 'player') {
             const gTxt = ev.rewardGold > 0 ? ` ได้รับเงินรางวัล ${ev.rewardGold.toLocaleString()} Gold!` : '';

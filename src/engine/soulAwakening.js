@@ -239,6 +239,7 @@ export function sacrificeBoxMonster(save, uid, registry) {
   const idx = save.storage_box.findIndex((m) => m.uid === uid);
   if (idx < 0) return { ok: false, message: 'บูชายัญได้เฉพาะอสูรใน PC Box เท่านั้น (ย้ายออกจากทีมหลักก่อน)' };
   const mon = save.storage_box[idx];
+  if (mon.is_locked) return { ok: false, message: '🔒 อสูรตัวนี้ถูกล็อกไว้ กรุณาปลดล็อกก่อนบูชายัญ' };
   const sp = registry?.monstersById?.get(String(mon.species_id));
   const stInfo = registry?.getStageInfo?.(mon.species_id, mon.stage);
   const name = mon.nickname || stInfo?.name || sp?.stages?.[0]?.name || mon.species_id;

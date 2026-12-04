@@ -623,15 +623,43 @@ export class BattleEngine {
     return Math.max(1, Math.floor(spe));
   }
 
+  calculateRunChance(state) {
+    if (!state || !state.isWild) return 0;
+    const pIdx = state.active.player.find((i) => state.teams.player[i]?.hp > 0);
+    const eIdx = state.active.enemy.find((i) => state.teams.enemy[i]?.hp > 0);
+    const pMon = pIdx !== undefined ? state.teams.player[pIdx] : null;
+    const eMon = eIdx !== undefined ? state.teams.enemy[eIdx] : null;
+    if (!pMon || !eMon) return 1;
+    if (pMon.volatiles?.Root) return 0;
+    const mySpe = Math.max(1, this._getEffectiveSpeed(state, pMon));
+    const foeSpe = Math.max(1, this._getEffectiveSpeed(state, eMon));
+    if (mySpe >= foeSpe) return 1;
+    const attempts = Number(state.runAttempts || 0);
+    const raw = 0.40 + (mySpe / foeSpe) * 0.45 + attempts * 0.20;
+    return Math.max(0.35, Math.min(1, raw));
+  }
+
   _executeAction(state, act) {
     if (act.type === 'run') {
       if (!state.isWild) {
         state.events.push({ type: 'run_blocked', reason: 'trainer_battle' });
         return;
       }
-      state.finished = true;
-      state.winner = 'escaped';
-      state.events.push({ type: 'battle_end', winner: 'escaped' });
+      const pIdx = state.active.player.find((i) => state.teams.player[i]?.hp > 0);
+      const pMon = pIdx !== undefined ? state.teams.player[pIdx] : null;
+      if (pMon?.volatiles?.Root) {
+        state.events.push({ type: 'run_blocked', reason: 'Root' });
+        return;
+      }
+      const chance = this.calculateRunChance(state);
+      if (chance >= 1 || this.rng() < chance) {
+        state.finished = true;
+        state.winner = 'escaped';
+        state.events.push({ type: 'battle_end', winner: 'escaped' });
+      } else {
+        state.runAttempts = Number(state.runAttempts || 0) + 1;
+        state.events.push({ type: 'run_failed', chance: Math.round(chance * 100) });
+      }
       return;
     }
 

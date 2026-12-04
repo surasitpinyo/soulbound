@@ -66,6 +66,9 @@ export function hasOriginUidInSave(saveState, originUid) {
 /** Validate whether a local monster in PC Box is eligible to be offered for trade */
 export function validateTradeOffer(mon) {
   if (!mon) return { ok: false, message: 'ไม่พบอสูรที่เลือก' };
+  if (mon.is_locked) {
+    return { ok: false, message: '🔒 อสูรตัวนี้ถูกล็อกไว้ใน PC Box กรุณาปลดล็อกก่อนส่งแลก' };
+  }
   const originUid = ensureOriginUid(mon);
   if (mon.is_traded || Number(mon.trade_count || 0) >= 1) {
     return { ok: false, message: '🤝 อสูรตัวนี้ได้รับจากการแลกเปลี่ยนแล้ว ไม่สามารถส่งแลกต่อได้ (ป้องกันการปั้ม)' };
