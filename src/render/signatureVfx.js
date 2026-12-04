@@ -745,15 +745,75 @@ export function drawSignatureVfx(eng, fx) {
       break;
     }
 
-    // 37. ECLIPSE JUDGMENT: Dark moon eclipsing golden sun + twin black-gold pillars
+    // 37. ECLIPSE JUDGMENT: Seal the target, align the eclipse, then drop twin pillars.
     case 'eclipse_judgment': {
-      ctx.globalAlpha = fade;
-      eng._drawGlowOrb(tx, ty - 72, 48 * scale, pal.glow, pal.mid, pal.dark);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = '#09090b'; ctx.beginPath(); ctx.arc(tx, ty - 72, 26 * scale, 0, Math.PI * 2); ctx.fill();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = pal.mid; ctx.fillRect(tx - 30 * scale, ty - 50, 20 * scale, 96);
-      ctx.fillStyle = pal.glow; ctx.fillRect(tx + 10 * scale, ty - 50, 20 * scale, 96);
+      const sinceImpact = age - fx.impactAt;
+      const charge = tr * tr * (3 - 2 * tr);
+      const sunY = ty - 75 * scale;
+      const sunR = (19 + 9 * charge) * scale;
+      const eclipseAlpha = (0.36 + 0.64 * charge) * Math.max(0, 1 - Math.max(0, sinceImpact) / 0.36);
+      const sealY = ty + 30 * scale;
+
+      if (eclipseAlpha > 0) {
+        eng._drawMagicCircle(tx, sealY, (30 + 18 * charge) * scale, pal.mid, age * 2, eclipseAlpha * 0.5, 0.33);
+        ctx.globalAlpha = eclipseAlpha * 0.7;
+        eng._drawGlowOrb(tx, sunY, sunR * 1.8, pal.glow, pal.mid, pal.dark);
+        ctx.save();
+        ctx.globalAlpha = eclipseAlpha;
+        ctx.beginPath(); ctx.arc(tx, sunY, sunR, 0, Math.PI * 2); ctx.clip();
+        ctx.fillStyle = pal.glow;
+        ctx.fill();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = pal.dark;
+        ctx.beginPath(); ctx.arc(tx + (1 - charge) * sunR * 1.55, sunY, sunR - 2 * scale, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        const flareX = tx - sunR * 0.7;
+        ctx.globalAlpha = eclipseAlpha * charge;
+        ctx.fillStyle = pal.core;
+        drawStar(ctx, flareX, sunY + sunR * 0.7, 4, 12 * scale, 2 * scale, 0);
+        ctx.fill();
+      }
+
+      if (sinceImpact >= 0 && sinceImpact < 0.3) {
+        const fall = Math.min(1, sinceImpact / 0.09);
+        const pillarAlpha = 1 - Math.min(1, Math.max(0, (sinceImpact - 0.075) / 0.225));
+        const top = sunY + 8 * scale + 15 * scale * fall;
+        for (const side of [-1, 1]) {
+          const x = tx + side * (23 + 12 * fall) * scale;
+          const bottom = sealY + side * 9 * scale;
+          const w = (12 - 6 * fall) * scale;
+          ctx.globalAlpha = pillarAlpha * 0.76;
+          ctx.fillStyle = side < 0 ? pal.mid : pal.glow;
+          ctx.beginPath();
+          ctx.moveTo(x - w * 0.28, top);
+          ctx.lineTo(x + w * 0.28, top);
+          ctx.lineTo(x + w, bottom - 10 * scale);
+          ctx.lineTo(x + w, bottom - 2 * scale);
+          ctx.lineTo(x, bottom + 4 * scale);
+          ctx.lineTo(x - w, bottom - 2 * scale);
+          ctx.lineTo(x - w, bottom - 10 * scale);
+          ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = pillarAlpha * 0.9;
+          ctx.strokeStyle = side < 0 ? '#e9d5ff' : pal.core;
+          ctx.lineWidth = Math.max(1, 3 * scale * (1 - fall * 0.7));
+          ctx.beginPath(); ctx.moveTo(x, top + 8 * scale); ctx.lineTo(x, bottom); ctx.stroke();
+        }
+      }
+
+      if (sinceImpact >= 0 && sinceImpact < 0.49) {
+        const px = Math.max(1, Math.round(2 * scale));
+        for (let i = 0; i < 16; i++) {
+          const life = 0.21 + ((i * 43) % 270) / 1000;
+          const u = sinceImpact / life;
+          if (u >= 1) continue;
+          const a = seed + i * 2.4;
+          const x = tx + (Math.cos(a) * (19 + u * (24 + (i % 5) * 7))) * scale;
+          const y = sealY + (Math.sin(a) * 10 - Math.sin(u * Math.PI) * (10 + (i % 4) * 8)) * scale;
+          ctx.globalAlpha = (1 - u) ** 1.2 * 0.84;
+          ctx.fillStyle = i % 3 === 0 ? pal.mid : u < 0.36 ? pal.core : pal.glow;
+          ctx.fillRect(Math.round(x / px) * px, Math.round(y / px) * px, i % 4 === 0 && u < 0.4 ? 2 * px : px, px);
+        }
+      }
       break;
     }
 
