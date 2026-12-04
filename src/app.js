@@ -6253,7 +6253,8 @@ function initPatchSystem() {
       const btnReload = $('btnWebHardReload');
       if (btnReload) {
         btnReload.onclick = () => {
-          window.location.reload();
+          const base = window.location.origin + window.location.pathname;
+          window.location.replace(`${base}?v=${Date.now()}`);
         };
       }
       return;

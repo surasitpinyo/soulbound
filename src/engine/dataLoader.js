@@ -68,7 +68,7 @@ export class SoulboundDataRegistry {
   async loadAll(baseUrl = './', customFetcher = null) {
     const fetcher = customFetcher || (async (relPath) => {
       const url = baseUrl.replace(/\/$/, '') + '/' + relPath.replace(/^\//, '');
-      const res = await fetch(url);
+      const res = await fetch(url, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`Failed to load ${url}: HTTP ${res.status}`);
       return res.json();
     });
