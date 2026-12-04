@@ -278,10 +278,12 @@ export class WorldEngine {
         const riftActive = isZoneRiftActive(saveState, zoneId);
         const relicB = getRelicBonuses(saveState);
         const lunarB = getLunarBonuses(saveState, relicB.lunarBonusMult);
+        const relicShinyExtra = (relicB.extraShinyRolls || 0)
+          + ((relicB.extraShinyChance || 0) > 0 && this.rng() < relicB.extraShinyChance ? 1 : 0);
         const totalShinyRolls = (options.shinyRolls || 1)
           + (chainInfo.extraShinyRolls || 0)
           + (riftActive ? RIFT_EXTRA_SHINY_ROLLS : 0)
-          + (relicB.extraShinyRolls || 0)
+          + relicShinyExtra
           + (lunarB.extraShinyRolls || 0);
         const wild = this.rollWildEncounter(
           zoneId,

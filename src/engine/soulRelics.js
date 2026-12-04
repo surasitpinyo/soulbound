@@ -11,8 +11,8 @@ export const SOUL_RELICS = [
     name_th: 'เครื่องรางนักล่า',
     price_gold: 3500,
     color: '#38bdf8',
-    summary_th: 'รับ EXP จากการต่อสู้ +20%',
-    effects: { expMult: 1.20 },
+    summary_th: 'รับ EXP จากการต่อสู้ +10%',
+    effects: { expMult: 1.10 },
   },
   {
     id: 'relic_merchants_coin',
@@ -21,8 +21,8 @@ export const SOUL_RELICS = [
     name_th: 'เหรียญพ่อค้าทองคำ',
     price_gold: 4000,
     color: '#facc15',
-    summary_th: 'รับทอง (Gold) จากการต่อสู้ +25%',
-    effects: { goldMult: 1.25 },
+    summary_th: 'รับทอง (Gold) จากการต่อสู้ +12%',
+    effects: { goldMult: 1.12 },
   },
   {
     id: 'relic_binders_sigil',
@@ -31,8 +31,8 @@ export const SOUL_RELICS = [
     name_th: 'ตรานักผูกวิญญาณ',
     price_gold: 5500,
     color: '#4ade80',
-    summary_th: 'เพิ่มโอกาสจับอสูรป่า +15%',
-    effects: { catchMult: 1.15 },
+    summary_th: 'เพิ่มโอกาสจับอสูรป่า +8%',
+    effects: { catchMult: 1.08 },
   },
   {
     id: 'relic_hatchers_warmth',
@@ -41,8 +41,8 @@ export const SOUL_RELICS = [
     name_th: 'ตะเกียงฟักไข่',
     price_gold: 4500,
     color: '#fb923c',
-    summary_th: 'เดินฟักไข่ไวขึ้น 2 เท่า (1 ก้าว = 2 ก้าว)',
-    effects: { eggStepMult: 2 },
+    summary_th: 'เดินฟักไข่ไวขึ้น +35%',
+    effects: { eggStepMult: 1.35 },
   },
   {
     id: 'relic_soul_lantern',
@@ -51,8 +51,8 @@ export const SOUL_RELICS = [
     name_th: 'โคมเก็บวิญญาณ',
     price_gold: 6000,
     color: '#c084fc',
-    summary_th: 'ได้ Soul จากการสังเวย +25% และรับ +1 Soul เมื่อชนะเทรนเนอร์/บอส',
-    effects: { sacrificeSoulMult: 1.25, trainerSoulBonus: 1 },
+    summary_th: 'ได้รับ Soul จากการบูชายัญใน PC Box +12%',
+    effects: { sacrificeSoulMult: 1.12, trainerSoulBonus: 0 },
   },
   {
     id: 'relic_vanguard_crest',
@@ -61,8 +61,8 @@ export const SOUL_RELICS = [
     name_th: 'ตราปราการแนวหน้า',
     price_gold: 5000,
     color: '#60a5fa',
-    summary_th: 'ฟื้นฟู HP 15% ให้อสูรที่ยังมีชีวิตหลังจบศึก PvE ทุกครั้ง',
-    effects: { postBattleHealFrac: 0.15 },
+    summary_th: 'ฟื้นฟู HP 8% ให้อสูรที่ยังมีชีวิตหลังจบศึก PvE ทุกครั้ง',
+    effects: { postBattleHealFrac: 0.08 },
   },
   {
     id: 'relic_eclipse_talisman',
@@ -71,8 +71,8 @@ export const SOUL_RELICS = [
     name_th: 'ยันต์จันทราดารา',
     price_gold: 7500,
     color: '#f43f5e',
-    summary_th: 'เพิ่มโบนัส EXP และทองเป็น 2 เท่า ในคืน Blood Moon / Aurora Night',
-    effects: { lunarBonusMult: 2.0 },
+    summary_th: 'ขยายโบนัส EXP และทองในคืน Blood Moon / Aurora Night เป็น 1.4 เท่า',
+    effects: { lunarBonusMult: 1.4 },
   },
   {
     id: 'relic_shiny_compass',
@@ -81,8 +81,8 @@ export const SOUL_RELICS = [
     name_th: 'เข็มทิศประกายวิญญาณ',
     price_gold: 12000,
     color: '#fde047',
-    summary_th: 'เพิ่มรอบสุ่ม Shiny (+1 รอบ) ทุกครั้งที่พบอสูรป่า',
-    effects: { extraShinyRolls: 1 },
+    summary_th: 'เพิ่มโอกาสสุ่ม Shiny อีก +25% เมื่อพบอสูรป่า',
+    effects: { extraShinyChance: 0.25 },
   },
 ];
 
@@ -119,6 +119,7 @@ export function getRelicBonuses(saveState) {
     postBattleHealFrac: fx.postBattleHealFrac || 0,
     lunarBonusMult: fx.lunarBonusMult || 1,
     extraShinyRolls: fx.extraShinyRolls || 0,
+    extraShinyChance: fx.extraShinyChance || 0,
   };
 }
 

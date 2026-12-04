@@ -128,7 +128,8 @@ import { getRelicBonuses } from './soulRelics.js';
 export function advanceSoulEggs(save, steps = 1) {
   const eggs = ensureSoulEggs(save);
   const mult = getRelicBonuses(save).eggStepMult || 1;
-  const effSteps = Math.max(1, Math.round(steps * mult));
+  const raw = steps * mult;
+  const effSteps = Math.max(1, Math.floor(raw) + (Math.random() < (raw - Math.floor(raw)) ? 1 : 0));
   let ready = false;
   for (const egg of eggs) {
     if ((egg.steps_left || 0) > 0) {
