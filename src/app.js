@@ -1009,37 +1009,49 @@ function openPartnerBondMenu() {
 function openQuickGuideModal() {
   app.workshopMode = 'quick_guide';
   app.workshopOpen = true;
-  $('workshopTitle').textContent = '📖 คู่มือผู้ผูกวิญญาณฉบับย่อ (SOULBOUND)';
-  $('workshopResources').textContent = 'ข้อมูลระบบหลักทั้งหมด';
+  $('workshopTitle').textContent = '📖 คู่มือผู้ผูกวิญญาณฉบับสมบูรณ์ (SOULBOUND v1.11)';
+  $('workshopResources').textContent = '409 สายพันธุ์ · 39 แมพ · 263 สกิล';
   const sec = (title, color, lines) => `
-    <div style="padding:10px 12px;border-radius:9px;background:rgba(15,23,42,0.86);border:1px solid #334155;">
+    <div style="padding:10px 12px;border-radius:9px;background:rgba(15,23,42,0.88);border:1px solid #334155;">
       <div style="font-size:12.5px;font-weight:900;color:${color};margin-bottom:4px;">${title}</div>
-      <div style="font-size:11.5px;color:#cbd5e1;line-height:1.55;">${lines.map((l) => `• ${l}`).join('<br/>')}</div>
+      <div style="font-size:11.5px;color:#cbd5e1;line-height:1.6;">${lines.map((l) => `• ${l}`).join('<br/>')}</div>
     </div>`;
   $('workshopBody').innerHTML = `
     <div style="display:flex;flex-direction:column;gap:8px;">
-      ${sec('📘 จับอสูร & อาจารย์สอนท่า (ปรมาจารย์เซน · จัตุรัสเมืองชายแดน)', '#7dd3fc', [
-        '<b>คมดาบออมมือ (800 G):</b> ตียังไง HP เป้าหมายก็ไม่ต่ำกว่า 1 เสมอ',
-        '<b>เขี้ยวแบ่งวิญญาณ (1,200 G):</b> ทำดาเมจไม่เกิน 50% ของ HP ปัจจุบันเสมอ',
-        '<b>คลื่นช็อตสะกด / ตราคำสาปสะกด:</b> ใส่สถานะ Shock (จับง่าย 1.5×) / Curse (2.0×) โดยไม่ทำดาเมจ',
-        '<b>ทบทวนท่าเก่า (300 G):</b> ดึงท่าเดิมตามเลเวลของอสูรกลับมาเรียนใหม่ได้ตลอด',
+      ${sec('📘 สกิล 263 ท่า & ทบทวนท่าเก่า (ปรมาจารย์เซน · จัตุรัสเมืองชายแดน)', '#7dd3fc', [
+        '<b>เรียนท่าเก่า / ท่าใหม่ / ท่าประจำตัว (300 G):</b> สกิลที่ข้ามไปหรือสกิลใหม่ที่ปลดล็อกตามเลเวล ให้ไปคุยกับ <b>ปรมาจารย์เซน</b> ที่จัตุรัสเมืองชายแดนป่าสนหมอก (มีทั้งหมด <b>263 สกิล</b> รวมสายบัฟ/ดีบัฟ/สถานะ 90 ท่า และท่าประจำตัว 44 ท่า)',
+        '<b>ท่าจับอสูรพิเศษ:</b> <b>คมดาบออมมือ (800 G)</b> เหลือ HP อย่างน้อย 1 เสมอ · <b>เขี้ยวแบ่งวิญญาณ (1,200 G)</b> ลดไม่เกิน 50% ของ HP ปัจจุบัน · <b>คลื่นช็อตสะกด / ตราคำสาปสะกด</b> ช่วยเพิ่มโอกาสจับ 1.5×–2.0×',
       ])}
-      ${sec('🔥 Hunt Chain & 🌀 รอยแยกสุ่มบนแผนที่โลก', '#fde047', [
-        '<b>Hunt Chain:</b> ชนะหรือจับอสูรป่าต่อเนื่องในโซนเดิมถึง <b>10 / 25 / 50+</b> เพื่อรับโบนัส EXP/ทองเล็กน้อย การันตี IV สูง และ +1 รอบสุ่ม Soul-Glint ที่ 50+',
-        '<b>รอยแยกสุ่ม:</b> โอกาสเกิด 35% ต่อวันในเกม ในเขตรอยแยกมีโอกาสเจอ <b>อสูรอัลฟ่า (15%)</b> ดรอปวัสดุ+ทอง+GP และเพิ่มรอบสุ่ม Shiny +1',
+      ${sec('📖 สารานุกรม 409 สายพันธุ์, Bestiary Tracker & ป้ายจับแล้ว', '#86efac', [
+        '<b>Bestiary Tracker:</b> เปิดเมนู → สารานุกรม → กดตัวกรอง <b>🆕 ยังไม่จับ</b> เพื่อดูแมพที่เกิด + อัตราเจอ (%) ของทุกสายพันธุ์ พร้อมปุ่ม <b>📍 นำทางไปจับ</b> และ <b>✈️ วาร์ปไปเลย</b>',
+        '<b>สถานะตอนต่อสู้:</b> เจอตัวที่เคยจับแล้วใน <b>สายวิวัฒนาการเดียวกัน</b> จะขึ้นป้าย <b>💍 จับแล้ว</b> ทันที และตัวป่าใหม่จะขึ้น <b>🆕 ยังไม่เคยจับ</b>',
       ])}
-      ${sec('🏛️ เมืองชายแดน: ฟื้นฟู 3 แห่ง, ตู้อบไข่ & Awakening', '#c084fc', [
-        '<b>ลานฝึกของทอร์ฟ / โรงปรุงยาป้ามาเรน / แท่นหลอมลิเลียน่า:</b> ทำเควสฟื้นฟูด้วยไม้สนหมอก+หินฐาน เพื่อปลดล็อกคราฟต์ยา ปรับนิสัย ขัดเกลา IV และล้าง EV',
-        '<b>🌟 Awakening Mastery:</b> อสูรร่างสูงสุด <b>Lv.50+ & Trust 150+</b> ปลุกพลังที่แท่นหลอมได้ (+6% ทุกสเตตัสถาวร · สัญลักษณ์ ✦)',
-        '<b>🥚 ตู้อบไข่อสูร (ลิเลียน่า):</b> รับฟองแรกฟรี! พกเดิน 60–120 ก้าว ฟักเป็น Lv.1 การันตี 2–3 IV สูง + เพิ่มโอกาส Shiny',
+      ${sec('✨ Soul Sacrifice, ปลุกพลัง ★1–★5, 65 Rare Abilities & ผสมพันธุ์', '#c084fc', [
+        '<b>Soul Sacrifice (PC Box):</b> ย่อยอสูรที่ไม่ใช้รับ <b>Soul</b> เพื่อนำมา <b>ปลุกพลัง ★1–★5</b> (ปลดล็อกออร่า 5 ระดับในสนามสู้และเพิ่มสเตตัสตามระดับหายาก)',
+        '<b>65 Rare Personal Abilities:</b> ความสามารถแรร์ช่องที่ 2 (สุ่มติด 18% · Shiny 65%) และสามารถหลอม/รีโรลใหม่ได้ในหน้าข้อมูลอสูร',
+        '<b>🥚 ผสมพันธุ์ & ตู้อบไข่:</b> จับคู่พ่อ-แม่ใน PC Box (10,000 G + 15 Soul) เพื่อสืบทอด 3 IV สูงสุด + โอกาสสืบทอด Rare Ability 50–70% + โอกาส Shiny สูงสุด 10×',
       ])}
-      ${sec('📜 กระดานล่าค่าหัว, หอคอยไร้สิ้นสุด & บทเสริมหลังจบองก์ 5', '#4ade80', [
-        '<b>กระดานคลาร่า:</b> รับสัญญาไม่รู้จบสะสม <b>GP</b> เลื่อนแรงก์ <b>F → Mythic</b> (โบนัสทองสูงสุด +25%) และซื้อไอเทมวิวัฒนาการครบทั้ง 4 ชนิดที่ร้านคลาร่า',
-        '<b>หอคอยพันธสัญญา:</b> ผ่านชั้น 20 แล้วปลดล็อก <b>โหมดไร้สิ้นสุด (ชั้น 21+)</b> มีบอสทุก 5 ชั้น',
-        '<b>บทเสริมเถ้าถ่านแห่งรอยแยก:</b> ปลดล็อกหลังองก์ 5 ผ่านลิเลียน่าและวาร์เรน นำไปสู่ศึกบอสลับ <b>จักรพรรดิแห่งรอยแยก (Superboss)</b>',
+      ${sec('⚔️ ลานประลอง PvP, แลกเปลี่ยนมอนสเตอร์ & ระบบกันโคลน', '#f9a8d4', [
+        '<b>PvP สด & รหัสทีม:</b> สร้างห้อง 6 หลักดวลสด 1v1/2v2 (Lv.50 หรือ Free) · <b>กฎเหล็ก Legendary สูงสุด 1 ตัว/ทีม</b> · <b>จับเวลา 30 วิ/เทิร์น</b> · ปุ่มยอมแพ้ต้องกดยืนยัน 2 ครั้งป้องกันพลาด',
+        '<b>แลกมอนสเตอร์กับเพื่อน:</b> ใช้รหัสห้อง 6 หลัก + ยืนยัน 2 ขั้น (2-Phase Commit) พร้อม <b>รหัส DNA (origin_uid)</b> ป้องกันการปั้มและห้ามใช้ตัวโคลนซ้ำใน PvP',
       ])}
+      ${sec('🗺️ โลก Valdoria 39 แมพ, Hunt Chain, รอยแยก & หอคอยไร้สิ้นสุด', '#fde047', [
+        '<b>39 แมพ & เผ่าใหม่:</b> สำรวจครบ 39 โซน พร้อมเผ่า <b>⚙️ Construct</b>, <b>🦴 Ancient Fossils</b> และ <b>✨ Spirit</b>',
+        '<b>Hunt Chain & รอยแยก:</b> ล่าต่อเนื่อง 10 / 25 / 50+ รับโบนัส IV/Shiny · รอยแยกสุ่มมีอสูรอัลฟ่า (15%)',
+        '<b>เมืองชายแดน & หอคอย:</b> ฟื้นฟูลานฝึก/โรงปรุงยา/แท่นหลอม · ลุยหอคอยไร้สิ้นสุดชั้น 21+ และศึกบอสลับหลังองก์ 5',
+      ])}
+      ${sec('🔄 ระบบอัพเดทแพทช์อัตโนมัติ (OTA Patch)', '#38bdf8', [
+        '<b>อัพเดทง่ายไม่ต้องลง APK ใหม่:</b> กดปุ่ม <b>🔄 อัพเดทแพทช์</b> ที่หน้า Title Screen เพื่อโหลดไฟล์แพทช์ล่าสุดจาก GitHub Pages ได้ทันที (เซฟเดิมอยู่ครบ 100%)',
+      ])}
+      <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+        <button id="btnQuickGuideCloseBottom" class="hud-btn" style="background:#334155;border-color:#94a3b8;padding:7px 18px;font-weight:800;">✕ ปิดคู่มือ</button>
+      </div>
     </div>`;
-  $('townWorkshopModal').classList.add('open');
+  const closeBottom = $('btnQuickGuideCloseBottom');
+  if (closeBottom) closeBottom.onclick = closeWorkshopModal;
+  const modal = $('townWorkshopModal');
+  modal.style.zIndex = '1200';
+  modal.classList.add('open');
 }
 
 function openTypeChartModal(selectedEl = null) {
@@ -1048,7 +1060,9 @@ function openTypeChartModal(selectedEl = null) {
   app.workshopMode = 'type_chart';
   app.workshopOpen = true;
   renderTypeChartModal(selectedEl || tc.elements[0]);
-  $('townWorkshopModal').classList.add('open');
+  const modal = $('townWorkshopModal');
+  modal.style.zIndex = '1200';
+  modal.classList.add('open');
 }
 
 function renderTypeChartModal(selectedEl) {
@@ -1281,7 +1295,9 @@ function renderTownProsperityModal() {
 function closeWorkshopModal() {
   app.workshopOpen = false;
   app.workshopMode = null;
-  $('townWorkshopModal').classList.remove('open');
+  const modal = $('townWorkshopModal');
+  modal.classList.remove('open');
+  modal.style.zIndex = '';
 }
 
 function openApothecaryModal() {
@@ -1572,18 +1588,22 @@ function renderMoveTutorModal() {
         </div>`;
     }).join('');
   } else {
+    const catTh = { Physical: 'กายภาพ', Special: 'เวท', Status: 'สถานะ' };
     listCards = learnableList.map((row) => {
       const sk = row.skill;
       const already = knows(sk.skill_id);
       const canAfford = Number(app.save.player.gold || 0) >= RELEARN_SKILL_COST;
+      const isSig = String(sk.skill_id || '').startsWith('sig_');
+      const sigBadge = isSig ? '<span style="background:#78350f;color:#fde047;border:1px solid #f59e0b;border-radius:4px;padding:0 5px;font-size:10px;margin-right:4px;">👑 ประจำตัว</span>' : '';
+      const catBadge = `<span style="background:#1e293b;color:#cbd5e1;border-radius:4px;padding:0 5px;font-size:10px;">${catTh[sk.category] || sk.category}</span>`;
       return `
-        <div style="padding:9px 11px;border-radius:9px;border:1px solid ${already ? '#4ade80' : '#334155'};background:rgba(15,23,42,0.85);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="padding:9px 11px;border-radius:9px;border:1px solid ${already ? '#4ade80' : (isSig ? '#f59e0b' : '#334155')};background:rgba(15,23,42,0.85);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div style="flex:1;min-width:200px;">
-            <div style="font-size:12.5px;font-weight:800;color:#f8fafc;">${escapeHtml(sk.name_th || sk.name)} <span style="font-size:10.5px;color:#94a3b8;">(Lv.${row.learn_level} · ${sk.element_id || 'Neutral'} · พลัง ${sk.power > 0 ? sk.power : '—'} · PP ${sk.pp})</span></div>
+            <div style="font-size:12.5px;font-weight:800;color:#f8fafc;">${sigBadge}${escapeHtml(sk.name_th || sk.name)} ${catBadge} <span style="font-size:10.5px;color:#94a3b8;">(Lv.${row.learn_level} · ${sk.element_id || 'Neutral'} · พลัง ${sk.power > 0 ? sk.power : '—'} · PP ${sk.pp})</span></div>
             ${sk.description ? `<div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">${escapeHtml(sk.description)}</div>` : ''}
           </div>
           <button class="hud-btn btn-tutor-learn" data-skill-id="${sk.skill_id}" data-cost="${RELEARN_SKILL_COST}" ${already || !canAfford ? 'disabled' : ''} style="background:${already ? '#14532d' : '#0369a1'};border-color:${already ? '#4ade80' : '#38bdf8'};opacity:${already || !canAfford ? '0.6' : '1'};">
-            ${already ? '✅ ใช้อยู่' : `🔄 ทบทวน (${RELEARN_SKILL_COST} G)`}
+            ${already ? '✅ ใช้อยู่' : `🔄 เรียนท่า (${RELEARN_SKILL_COST} G)`}
           </button>
         </div>`;
     }).join('') || '<div style="color:#94a3b8;font-size:12px;padding:12px;">ยังไม่มีท่าเก่าให้ทบทวนสำหรับอสูรตัวนี้</div>';
@@ -2012,10 +2032,11 @@ function handleOverworldInteract() {
     }
     if (npc.npc_id === 'tutor_zen') {
       openOverworldDialog(
-        '📘 ปรมาจารย์เซน (อาจารย์สอนท่าจับอสูร)',
-        'อยากจับอสูรหายากหรืออสูรในตำนานโดยไม่เผลอตีจนหมดสติใช่ไหม? ข้าสอนวิชา「คมดาบออมมือ」(เหลือ HP อย่างน้อย 1 เสมอ) และ「เขี้ยวแบ่งวิญญาณ」(ลดไม่เกิน 50% ของ HP ปัจจุบัน) ให้อสูรในทีมเจ้าได้!',
+        '📘 ปรมาจารย์เซน (อาจารย์สอนท่า & ทบทวนสกิล)',
+        'อยากทบทวนสกิลเก่า เรียนสกิลใหม่/ท่าประจำตัวที่ปลดล็อกแล้ว หรือฝึกวิชาจับอสูรพิเศษอย่าง「คมดาบออมมือ」และ「เขี้ยวแบ่งวิญญาณ」ให้อสูรในทีมเจ้าใช่ไหม?',
         [
-          { label: '📘 เปิดสำนักสอนท่าจับอสูร', onClick: openMoveTutorModal },
+          { label: '🔄 ทบทวนท่าเก่า / เรียนสกิลใหม่ (300 G)', onClick: () => { openMoveTutorModal(); app._tutorTab = 'relearn'; renderMoveTutorModal(); } },
+          { label: '📘 ฝึกท่าจับอสูรพิเศษ (4 ท่า)', onClick: openMoveTutorModal },
           { label: 'ไว้คราวหน้า', onClick: () => {} },
         ],
       );
@@ -5715,6 +5736,14 @@ function bindGlobalEvents() {
   $('btnCloseShop').onclick = () => { app.shopOpen = false; $('shopModal').classList.remove('open'); };
   const btnCloseWs = $('btnCloseWorkshop');
   if (btnCloseWs) btnCloseWs.onclick = closeWorkshopModal;
+  const wsModal = $('townWorkshopModal');
+  if (wsModal) {
+    wsModal.onclick = (e) => {
+      if (e.target === wsModal && (app.workshopMode === 'quick_guide' || app.workshopMode === 'type_chart')) {
+        closeWorkshopModal();
+      }
+    };
+  }
   const chainBadge = $('hudChainBadge');
   if (chainBadge) chainBadge.onclick = openHuntChainInfo;
   const riftBadge = $('hudRiftBadge');

@@ -658,7 +658,7 @@ export class PokemonMenuController {
             ${sk.description ? `<div style="font-size:10.5px;color:#94a3b8;margin-top:4px;line-height:1.4;">${escapeHtml(sk.description)}</div>` : ''}
           </div>`;
       }).join('');
-      const moveManagerHtml = '';
+      const moveManagerHtml = `<div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(3,105,161,0.18);border:1px solid #0284c7;font-size:11px;color:#bae6fd;">📘 ต้องการเรียนท่าเก่า / สกิลใหม่ / ท่าประจำตัว? ไปคุยกับ <b>ปรมาจารย์เซน</b> ที่จัตุรัสเมืองชายแดนป่าสนหมอก (300 G)</div>`;
 
       // 6 Stat Bars
       const statRows = [

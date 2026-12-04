@@ -4560,5 +4560,1060 @@
                              "ignore_target_def_stages":  true
                          },
         "description":  "[ท่าประจำตัว #409] ฉีกมิติทะลุบัฟป้องกันทั้งหมด โอกาส 30% แปะสถานะ Curse"
+    },
+    {
+        "skill_id":  "buff_blood_oath",
+        "name":  "Blood Oath",
+        "name_th":  "สัตย์สาบานโลหิต",
+        "element_id":  "Dark",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "self",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "self_stat":  {
+                                               "def":  -1,
+                                               "atk":  2,
+                                               "spe":  1
+                                           }
+                         },
+        "description":  "แลกเกราะเพื่อพลังสังหาร เพิ่ม ATK +2 และ SPE +1 แต่ลด DEF -1"
+    },
+    {
+        "skill_id":  "buff_iron_resolve",
+        "name":  "Iron Resolve",
+        "name_th":  "ปณิธานเหล็กกล้า",
+        "element_id":  "Earth",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "self",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "self_stat":  {
+                                               "def":  1,
+                                               "spd":  1
+                                           }
+                         },
+        "description":  "ตั้งมั่นดั่งขุนเขา เพิ่ม DEF +1 และ SPD +1 ขั้น"
+    },
+    {
+        "skill_id":  "buff_solar_blessing",
+        "name":  "Solar Blessing",
+        "name_th":  "พรแห่งสุริยะ",
+        "element_id":  "Fire",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "self",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "self_stat":  {
+                                               "spe":  1,
+                                               "spa":  1
+                                           }
+                         },
+        "description":  "รับพรแห่งตะวัน เพิ่ม SPA +1 และ SPE +1 ขั้น"
+    },
+    {
+        "skill_id":  "buff_storm_charge",
+        "name":  "Storm Charge",
+        "name_th":  "ประจุพายุอัสนี",
+        "element_id":  "Lightning",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "self",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "self_stat":  {
+                                               "spd":  1,
+                                               "spa":  1
+                                           }
+                         },
+        "description":  "ชาร์จกระแสไฟรอบกาย เพิ่ม SPA +1 และ SPD +1 ขั้น"
+    },
+    {
+        "skill_id":  "buff_shadow_coil",
+        "name":  "Shadow Coil",
+        "name_th":  "ขดตัวในเงามืด",
+        "element_id":  "Dark",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "self",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "self_stat":  {
+                                               "def":  1,
+                                               "atk":  1
+                                           }
+                         },
+        "description":  "ซุ่มรวมพลังในเงา เพิ่ม ATK +1 และ DEF +1 ขั้น"
+    },
+    {
+        "skill_id":  "buff_frost_armor",
+        "name":  "Glacial Armor",
+        "name_th":  "เกราะเกล็ดหิมะ",
+        "element_id":  "Ice",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "self",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "self_stat":  {
+                                               "def":  2,
+                                               "spd":  1
+                                           }
+                         },
+        "description":  "ห่อหุ้มร่างด้วยผลึกหิมะหนาแน่น เพิ่ม DEF +2 และ SPD +1 ขั้น"
+    },
+    {
+        "skill_id":  "buff_tailwind_rush",
+        "name":  "Gale Tailwind",
+        "name_th":  "สายลมหนุนทัพ",
+        "element_id":  "Wind",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "ally_side",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "duration":  4,
+                             "ally_side_spe_mult":  2
+                         },
+        "description":  "เรียกลมส่งท้าย เพิ่ม SPE ของทั้งทีมฝั่งเรา 2 เท่า เป็นเวลา 4 เทิร์น"
+    },
+    {
+        "skill_id":  "buff_reflect_wall",
+        "name":  "Crystal Reflect",
+        "name_th":  "กำแพงสะท้อนกายภาพ",
+        "element_id":  "Light",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "ally_side",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "duration":  5,
+                             "physical_damage_taken_mult":  0.5
+                         },
+        "description":  "สร้างม่านผลึกลดดาเมจกายภาพที่ฝั่งเราได้รับลงครึ่งหนึ่ง (5 เทิร์น)"
+    },
+    {
+        "skill_id":  "buff_astral_barrier",
+        "name":  "Astral Barrier",
+        "name_th":  "ม่านสะท้อนเวทมนตร์",
+        "element_id":  "Light",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "ally_side",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "special_damage_taken_mult":  0.5,
+                             "duration":  5
+                         },
+        "description":  "สร้างม่านดาราลดดาเมจเวทมนตร์ที่ฝั่งเราได้รับลงครึ่งหนึ่ง (5 เทิร์น)"
+    },
+    {
+        "skill_id":  "buff_war_banner",
+        "name":  "War Banner",
+        "name_th":  "ธงปลุกใจแนวหน้า",
+        "element_id":  "Fire",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  5,
+        "target_type":  "ally",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "boost_ally_move_mult":  1.5
+                         },
+        "description":  "เฉพาะ 2v2: Priority +5 เร่งพลังท่าโจมตีของเพื่อนร่วมทีมในเทิร์นนี้แรงขึ้น 1.5 เท่า"
+    },
+    {
+        "skill_id":  "buff_chrono_twist",
+        "name":  "Chrono Twist",
+        "name_th":  "บิดเบือนลำดับความเร็ว",
+        "element_id":  "Dark",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  5,
+        "priority":  -7,
+        "target_type":  "field",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "duration":  5,
+                             "trick_room":  true
+                         },
+        "description":  "เปิดมิติ Trick Room 5 เทิร์น ทำให้ตัวที่ SPE ช้ากว่าได้ออกท่าก่อน!"
+    },
+    {
+        "skill_id":  "debuff_toxic_spikes",
+        "name":  "Venom Spikes",
+        "name_th":  "หนามพิษปูสนาม",
+        "element_id":  "Poison",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "enemy_side",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "entry_hazard":  "toxic_spikes"
+                         },
+        "description":  "วางกับดักหนามพิษฝั่งศัตรู ตัวที่สลับลงสนามใหม่จะติดสถานะ Toxic ทันที"
+    },
+    {
+        "skill_id":  "debuff_stealth_shards",
+        "name":  "Obsidian Shards",
+        "name_th":  "เศษหินออบซิเดียน",
+        "element_id":  "Earth",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "enemy_side",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "entry_hazard":  "stealth_rocks"
+                         },
+        "description":  "โปรยเศษหินแหลมฝั่งศัตรู สร้างดาเมจทุกครั้งที่ศัตรูสลับตัวลงสนาม"
+    },
+    {
+        "skill_id":  "debuff_weakness_hex",
+        "name":  "Enfeeble Hex",
+        "name_th":  "คำสาปอ่อนแรง",
+        "element_id":  "Dark",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  95,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "target_stat":  {
+                                                 "atk":  -2
+                                             }
+                         },
+        "description":  "สาปศัตรูทั้งหมดในสนาม ลด ATK -2 ขั้น"
+    },
+    {
+        "skill_id":  "debuff_dampen_aura",
+        "name":  "Dampen Aura",
+        "name_th":  "ออร่าดับมนตรา",
+        "element_id":  "Water",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  95,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "target_stat":  {
+                                                 "spa":  -2
+                                             }
+                         },
+        "description":  "สาดออร่าเย็นใส่ศัตรูทั้งหมด ลด SPA -2 ขั้น"
+    },
+    {
+        "skill_id":  "debuff_gravity_well",
+        "name":  "Gravity Well",
+        "name_th":  "หลุมแรงโน้มถ่วง",
+        "element_id":  "Earth",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "grounds_target":  true,
+                             "target_stat":  {
+                                                 "spe":  -1
+                                             }
+                         },
+        "description":  "ตรึงเป้าหมายลงพื้นดิน (Grounded) พร้อมลด SPE -1 ขั้น"
+    },
+    {
+        "skill_id":  "debuff_armor_crush",
+        "name":  "Armor Melt",
+        "name_th":  "สลายเกราะทั้งคู่",
+        "element_id":  "Fire",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  95,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "target_stat":  {
+                                                 "def":  -1,
+                                                 "spd":  -1
+                                             }
+                         },
+        "description":  "หลอมละลายการป้องกันเป้าหมาย ลดทั้ง DEF และ SPD -1 ขั้น"
+    },
+    {
+        "skill_id":  "status_curse_bind",
+        "name":  "Soul Bind",
+        "name_th":  "พันธนาการต้องสาป",
+        "element_id":  "Dark",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  90,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Curse",
+        "status_chance":  100,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+
+                         },
+        "description":  "ประทับคำสาปวิญญาณ แปะสถานะ Curse 100% ใส่เป้าหมาย"
+    },
+    {
+        "skill_id":  "status_stagger_glare",
+        "name":  "Petrify Glare",
+        "name_th":  "จ้องตาสะกดร่าง",
+        "element_id":  "Earth",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  90,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Stagger",
+        "status_chance":  100,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+
+                         },
+        "description":  "จ้องตาสะกดขวัญ แปะสถานะ Stagger 100% ใส่เป้าหมาย"
+    },
+    {
+        "skill_id":  "status_aqua_mend",
+        "name":  "Tidal Mend",
+        "name_th":  "สายน้ำฟื้นพลัง",
+        "element_id":  "Water",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "self",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "heal_fraction":  0.5
+                         },
+        "description":  "ห่อหุ้มร่างด้วยน้ำบริสุทธิ์ ฟื้นฟู HP ของผู้ใช้ 50%"
+    },
+    {
+        "skill_id":  "fire_cinder_snap",
+        "name":  "Cinder Snap",
+        "name_th":  "ประกายไฟไวแสง",
+        "element_id":  "Fire",
+        "category":  "Physical",
+        "power":  45,
+        "accuracy":  100,
+        "pp":  25,
+        "priority":  1,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true
+                         },
+        "description":  "Priority +1 พุ่งจุดประกายไฟโจมตีก่อนเสมอ"
+    },
+    {
+        "skill_id":  "fire_inferno_wheel",
+        "name":  "Flame Pivot",
+        "name_th":  "กงล้อเพลิงสลับตัว",
+        "element_id":  "Fire",
+        "category":  "Physical",
+        "power":  70,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "switch_after":  true
+                         },
+        "description":  "พุ่งชนเป็นกงล้อเพลิงแล้วสลับตัวกลับเข้าทีมทันที"
+    },
+    {
+        "skill_id":  "water_aqua_pulse",
+        "name":  "Tidal Jet",
+        "name_th":  "ลำน้ำพุ่งไวแสง",
+        "element_id":  "Water",
+        "category":  "Special",
+        "power":  45,
+        "accuracy":  100,
+        "pp":  25,
+        "priority":  1,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+
+                         },
+        "description":  "Priority +1 ยิงลำน้ำแรงดันสูงโจมตีก่อนเสมอ"
+    },
+    {
+        "skill_id":  "plant_vine_whip_snare",
+        "name":  "Razor Vine",
+        "name_th":  "เถาวัลย์รัดข้อ",
+        "element_id":  "Plant",
+        "category":  "Physical",
+        "power":  65,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "stat_chance":  100,
+                             "contact":  true,
+                             "target_stat":  {
+                                                 "spe":  -1
+                                             }
+                         },
+        "description":  "ฟาดเถาวัลย์รัดขาเป้าหมาย ลด SPE -1 ขั้นแน่นอน 100%"
+    },
+    {
+        "skill_id":  "lightning_thunder_fang",
+        "name":  "Plasma Fang",
+        "name_th":  "เขี้ยวพลาสมา",
+        "element_id":  "Lightning",
+        "category":  "Physical",
+        "power":  80,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Shock",
+        "status_chance":  20,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "bite":  true
+                         },
+        "description":  "กัดด้วยเขี้ยวไฟฟ้าแรงสูง มีโอกาส 20% ติดสถานะ Shock"
+    },
+    {
+        "skill_id":  "ice_chilling_pivot",
+        "name":  "Frost Retreat",
+        "name_th":  "ไอเย็นสลับตัว",
+        "element_id":  "Ice",
+        "category":  "Special",
+        "power":  70,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "switch_after":  true
+                         },
+        "description":  "ปล่อยลมเย็นใส่เป้าหมายแล้วสลับตัวกลับเข้าทีมทันที"
+    },
+    {
+        "skill_id":  "wind_vacuum_wave",
+        "name":  "Gale Snap",
+        "name_th":  "ลมเฉือนไวแสง",
+        "element_id":  "Wind",
+        "category":  "Special",
+        "power":  45,
+        "accuracy":  100,
+        "pp":  25,
+        "priority":  1,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+
+                         },
+        "description":  "Priority +1 เฉือนด้วยคลื่นลมความเร็วสูง โจมตีก่อนเสมอ"
+    },
+    {
+        "skill_id":  "earth_sand_fang",
+        "name":  "Quake Fang",
+        "name_th":  "เขี้ยวธรณี",
+        "element_id":  "Earth",
+        "category":  "Physical",
+        "power":  80,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Sunder",
+        "status_chance":  20,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "bite":  true
+                         },
+        "description":  "ขย้ำด้วยพลังธรณี มีโอกาส 20% แปะสถานะ Sunder"
+    },
+    {
+        "skill_id":  "poison_sludge_pivot",
+        "name":  "Venom Retreat",
+        "name_th":  "พิษพรางสลับตัว",
+        "element_id":  "Poison",
+        "category":  "Special",
+        "power":  70,
+        "accuracy":  100,
+        "pp":  20,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Toxic",
+        "status_chance":  15,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "switch_after":  true
+                         },
+        "description":  "สาดพิษแล้วสลับตัวกลับเข้าทีมทันที มีโอกาส 15% ติด Toxic"
+    },
+    {
+        "skill_id":  "dark_soul_siphon",
+        "name":  "Void Drain",
+        "name_th":  "สูบวิญญาณความมืด",
+        "element_id":  "Dark",
+        "category":  "Special",
+        "power":  80,
+        "accuracy":  100,
+        "pp":  15,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "drain_fraction":  0.5
+                         },
+        "description":  "ดูดกลืนวิญญาณศัตรู ฟื้นฟู HP ผู้ใช้ 50% ของดาเมจที่ทำได้"
+    },
+    {
+        "skill_id":  "light_flash_step",
+        "name":  "Prism Dash",
+        "name_th":  "พุ่งแสงปริซึม",
+        "element_id":  "Light",
+        "category":  "Physical",
+        "power":  45,
+        "accuracy":  100,
+        "pp":  25,
+        "priority":  1,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true
+                         },
+        "description":  "Priority +1 พุ่งจู่โจมด้วยความเร็วแสง โจมตีก่อนเสมอ"
+    },
+    {
+        "skill_id":  "neutral_fake_ambush",
+        "name":  "First Strike",
+        "name_th":  "ชิงจังหวะเปิดศึก",
+        "element_id":  null,
+        "category":  "Physical",
+        "power":  45,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  3,
+        "target_type":  "single_enemy",
+        "status_effect":  "Stagger",
+        "status_chance":  100,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "first_turn_only":  true
+                         },
+        "description":  "Priority +3 ใช้ได้เฉพาะเทิร์นแรกที่ลงสนาม! การันตีแปะ Stagger 100%"
+    },
+    {
+        "skill_id":  "neutral_soul_fang",
+        "name":  "Soul Rend",
+        "name_th":  "เขี้ยวผ่าครึ่งชีวิต",
+        "element_id":  null,
+        "category":  "Physical",
+        "power":  1,
+        "accuracy":  95,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "bite":  true,
+                             "cap_half_current_hp":  true
+                         },
+        "description":  "กัดผ่าพลังชีวิตเป้าหมาย ลด HP ปัจจุบันลงครึ่งหนึ่งทันที (เหมาะจัดการตัวถึก)"
+    },
+    {
+        "skill_id":  "neutral_rapid_clear",
+        "name":  "Cyclone Spin",
+        "name_th":  "หมุนสลายกับดัก",
+        "element_id":  null,
+        "category":  "Physical",
+        "power":  55,
+        "accuracy":  100,
+        "pp":  25,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "stat_chance":  100,
+                             "contact":  true,
+                             "self_stat":  {
+                                               "spe":  1
+                                           },
+                             "clear_hazards":  true
+                         },
+        "description":  "หมุนตัวปัดกับดักพื้นสนามทั้งหมด พร้อมเพิ่ม SPE ผู้ใช้ +1 ขั้น 100%"
+    },
+    {
+        "skill_id":  "sig_glaciapard_prism",
+        "name":  "Radiant Frostfang",
+        "name_th":  "เขี้ยวเหมันต์ประกายแสง",
+        "element_id":  "Ice",
+        "category":  "Physical",
+        "power":  100,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Frostbite",
+        "status_chance":  30,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "stat_chance":  30,
+                             "contact":  true,
+                             "bite":  true,
+                             "self_stat":  {
+                                               "spe":  1
+                                           }
+                         },
+        "description":  "[ท่าประจำตัว #355] ขย้ำด้วยเขี้ยวแสงเหมันต์ โอกาส 30% ติด Frostbite และ 30% เพิ่ม SPE +1"
+    },
+    {
+        "skill_id":  "sig_necromoth_plague",
+        "name":  "Plague Wings",
+        "name_th":  "ปีกโรคระบาดมรณะ",
+        "element_id":  "Poison",
+        "category":  "Special",
+        "power":  95,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  "Toxic",
+        "status_chance":  35,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "prevent_heal_turns":  3,
+                             "spread":  true
+                         },
+        "description":  "[ท่าประจำตัว #356] สยายปีกแพร่พิษหมู่ โอกาส 35% ติด Toxic และตัดการฮีล 3 เทิร์น"
+    },
+    {
+        "skill_id":  "sig_helio_corona",
+        "name":  "Solar Corona",
+        "name_th":  "มงกุฎสุริยเทพ",
+        "element_id":  "Fire",
+        "category":  "Special",
+        "power":  105,
+        "accuracy":  95,
+        "pp":  5,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  "Burn",
+        "status_chance":  25,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "stat_chance":  30,
+                             "self_stat":  {
+                                               "spa":  1
+                                           },
+                             "spread":  true
+                         },
+        "description":  "[ท่าประจำตัว #357] ระเบิดมงกุฎตะวันหมู่ โอกาส 25% ติด Burn และ 30% เพิ่ม SPA +1"
+    },
+    {
+        "skill_id":  "sig_ouro_devour",
+        "name":  "Ouroboros Jaw",
+        "name_th":  "กรามงูกินหาง",
+        "element_id":  "Water",
+        "category":  "Physical",
+        "power":  100,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Sunder",
+        "status_chance":  25,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "bite":  true,
+                             "drain_fraction":  0.4
+                         },
+        "description":  "[ท่าประจำตัว #358] ขย้ำดูด HP 40% พร้อมโอกาส 25% แปะสถานะ Sunder"
+    },
+    {
+        "skill_id":  "sig_fenrir_fimbul",
+        "name":  "Fimbul Fang",
+        "name_th":  "เขี้ยวเหมันต์เฟนเรียร์",
+        "element_id":  "Dark",
+        "category":  "Physical",
+        "power":  105,
+        "accuracy":  95,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Frostbite",
+        "status_chance":  30,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "bite":  true,
+                             "high_crit":  true
+                         },
+        "description":  "[ท่าประจำตัว #360] กัดด้วยเขี้ยวหมาป่าเหมันต์ คริสูงและโอกาส 30% ติด Frostbite"
+    },
+    {
+        "skill_id":  "sig_rift_voltage",
+        "name":  "Abyssal Voltage",
+        "name_th":  "กระแสไฟห้วงรอยแยก",
+        "element_id":  "Lightning",
+        "category":  "Special",
+        "power":  100,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Shock",
+        "status_chance":  30,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "switch_after":  true
+                         },
+        "description":  "[ท่าประจำตัว #361] ช็อตสายฟ้ารอยแยก โอกาส 30% ติด Shock แล้วสลับตัวกลับทีมทันที"
+    },
+    {
+        "skill_id":  "sig_gorgon_quake",
+        "name":  "Gorgon Quake",
+        "name_th":  "งาธรณีถล่ม",
+        "element_id":  "Earth",
+        "category":  "Physical",
+        "power":  105,
+        "accuracy":  95,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  "Sunder",
+        "status_chance":  30,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "spread":  true
+                         },
+        "description":  "[ท่าประจำตัว #362] แผ่นดินไหวหมู่พลังมหาศาล โอกาส 30% แปะ Sunder ใส่ศัตรู"
+    },
+    {
+        "skill_id":  "sig_abyssaloth_tide",
+        "name":  "Tidal Oblivion",
+        "name_th":  "คลื่นสมุทรอนธการ",
+        "element_id":  "Water",
+        "category":  "Special",
+        "power":  105,
+        "accuracy":  95,
+        "pp":  5,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  "Soaked",
+        "status_chance":  40,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "drain_fraction":  0.3,
+                             "spread":  true
+                         },
+        "description":  "[ท่าประจำตัว #363] คลื่นมืดกลืนสนาม ดูด HP 30% และโอกาส 40% แปะ Soaked"
+    },
+    {
+        "skill_id":  "sig_valkyr_storm",
+        "name":  "Valkyrie Dive",
+        "name_th":  "ศรสายฟ้าวาลคิรี",
+        "element_id":  "Wind",
+        "category":  "Physical",
+        "power":  100,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  1,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "contact":  true,
+                             "recoil_fraction":  0.2
+                         },
+        "description":  "[ท่าประจำตัว #364] Priority +1 พุ่งโฉบดุจสายฟ้า โจมตีก่อนเสมอ (แรงสะท้อน 20%)"
+    },
+    {
+        "skill_id":  "sig_aethel_omen",
+        "name":  "Astral Omen",
+        "name_th":  "ลางสังหรณ์ดารา",
+        "element_id":  "Light",
+        "category":  "Special",
+        "power":  100,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Blind",
+        "status_chance":  35,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "ignore_target_def_stages":  true
+                         },
+        "description":  "[ท่าประจำตัว #365] ลำแสงทำนายทะลุบัฟป้องกัน โอกาส 35% แปะ Blind"
+    },
+    {
+        "skill_id":  "sig_cerber_tri_flare",
+        "name":  "Tri-Core Flare",
+        "name_th":  "ปืนใหญ่สามหัวเซอร์เบอเมค",
+        "element_id":  "Fire",
+        "category":  "Special",
+        "power":  95,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  "Burn",
+        "status_chance":  25,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "spread":  true
+                         },
+        "description":  "[ท่าประจำตัว #379] ยิงปืนใหญ่เพลิงสามกระบอกใส่ศัตรูทั้งหมด โอกาส 25% ติด Burn"
+    },
+    {
+        "skill_id":  "sig_dreadnought_salvo",
+        "name":  "Dreadnought Salvo",
+        "name_th":  "ระดมยิงเรือประจัญบานเงา",
+        "element_id":  "Dark",
+        "category":  "Special",
+        "power":  105,
+        "accuracy":  95,
+        "pp":  5,
+        "priority":  0,
+        "target_type":  "all_enemies",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "breaks_protect":  true,
+                             "spread":  true
+                         },
+        "description":  "[ท่าประจำตัว #386] ระดมยิงทะลุ Protect ใส่ศัตรูทุกตัวในสนาม"
+    },
+    {
+        "skill_id":  "sig_excali_sacred_edge",
+        "name":  "Excalibur Soul",
+        "name_th":  "คมดาบศักดิ์สิทธิ์เอ็กซ์คาลิเบอร์",
+        "element_id":  "Light",
+        "category":  "Physical",
+        "power":  100,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "ignore_target_def_stages":  true,
+                             "contact":  true,
+                             "high_crit":  true
+                         },
+        "description":  "[ท่าประจำตัว #399] ฟันดาบวิญญาณทะลุบัฟป้องกันทั้งหมด พร้อมโอกาสคริสูง"
+    },
+    {
+        "skill_id":  "sig_kyuubi_nine_flames",
+        "name":  "Nine-Tail Astral Fire",
+        "name_th":  "เพลิงเก้าหางดารา",
+        "element_id":  "Fire",
+        "category":  "Special",
+        "power":  100,
+        "accuracy":  100,
+        "pp":  10,
+        "priority":  0,
+        "target_type":  "single_enemy",
+        "status_effect":  "Burn",
+        "status_chance":  35,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "stat_chance":  25,
+                             "self_stat":  {
+                                               "spe":  1,
+                                               "spa":  1
+                                           }
+                         },
+        "description":  "[ท่าประจำตัว #403] เพลิงศักดิ์สิทธิ์เก้าหาง โอกาส 35% ติด Burn และ 25% เพิ่ม SPA/SPE +1"
+    },
+    {
+        "skill_id":  "sig_bellseraph_requiem",
+        "name":  "Seraphic Toll",
+        "name_th":  "ระฆังสวรรค์ชำระวิญญาณ",
+        "element_id":  "Light",
+        "category":  "Status",
+        "power":  0,
+        "accuracy":  100,
+        "pp":  5,
+        "priority":  0,
+        "target_type":  "ally_party",
+        "status_effect":  null,
+        "status_chance":  0,
+        "tribe_bane":  null,
+        "is_domain":  false,
+        "battle_flags":  {
+                             "cure_party_status":  true,
+                             "ally_heal_fraction":  0.3,
+                             "self_stat":  {
+                                               "spd":  1
+                                           }
+                         },
+        "description":  "[ท่าประจำตัว #405] สั่นระฆังสวรรค์ ล้างสถานะทั้งทีม + ฮีลทั้งทีม 30% + เพิ่ม SPD +1"
     }
 ]
