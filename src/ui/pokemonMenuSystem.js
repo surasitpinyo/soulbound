@@ -26,6 +26,10 @@ import { BREED_GOLD_COST, BREED_SOUL_COST, breedMonstersIntoEgg } from '../engin
 import { getExpedition, projectMaterials } from '../engine/townProjects.js';
 import { ensureGuildBountiesState, getGuildRankInfo } from '../engine/guildBounties.js';
 import { computeTeamTribeSynergy } from '../engine/tribeSynergy.js';
+import {
+  cloudAuth, cloudSignOut, fetchCloudSaveMetaAndData, getCloudSession, getFirebaseConfig,
+  isCloudAutoSyncEnabled, isCloudConfigured, setCloudAutoSyncEnabled, setFirebaseConfig, uploadCloudSave,
+} from '../engine/cloudSave.js';
 
 export const MENU_TABS = [
   { id: 'dex',     icon: '📖', label: 'สารานุกรมอสูร', sub: 'Soul-Dex' },
@@ -1275,8 +1279,76 @@ export class PokemonMenuController {
         </div>`;
     }).join('');
 
+    const cloudConfigured = isCloudConfigured();
+    const cloudSession = getCloudSession();
+    const cloudAutoSync = isCloudAutoSyncEnabled();
+    const fbCfg = getFirebaseConfig();
+    const cloudStatusLine = this._cloudStatusMsg
+      ? `<div style="margin-top:6px;font-size:11.5px;color:${this._cloudStatusErr ? '#fca5a5' : '#86efac'};">${escapeHtml(this._cloudStatusMsg)}</div>`
+      : '';
+
+    let cloudBodyHtml = '';
+    if (!cloudConfigured) {
+      cloudBodyHtml = `
+        <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:8px;">
+          ยังไม่ได้เชื่อมต่อ Firebase Project — ใส่ค่า <b>apiKey</b> และ <b>projectId</b> จาก Firebase Console เพื่อเปิดใช้งานเซฟออนไลน์ข้ามเครื่อง
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input data-cloud-apikey="1" type="text" placeholder="Firebase apiKey" value="${escapeHtml(fbCfg.apiKey)}" style="flex:1;min-width:160px;padding:6px 8px;border-radius:6px;background:#020617;border:1px solid #334155;color:#f8fafc;font-size:11.5px;" />
+          <input data-cloud-projectid="1" type="text" placeholder="Firebase projectId" value="${escapeHtml(fbCfg.projectId)}" style="flex:1;min-width:140px;padding:6px 8px;border-radius:6px;background:#020617;border:1px solid #334155;color:#f8fafc;font-size:11.5px;" />
+          <button data-cloud-savecfg="1" style="padding:6px 12px;border-radius:7px;background:#0284c7;border:1px solid #38bdf8;color:#fff;font-weight:800;font-size:11.5px;cursor:pointer;">🔗 เชื่อมต่อ</button>
+        </div>`;
+    } else if (!cloudSession) {
+      cloudBodyHtml = `
+        <div style="font-size:11.5px;color:#94a3b8;margin-bottom:8px;">
+          เข้าสู่ระบบหรือสมัครไอดีใหม่ด้วย <b>ชื่อไอดี (อังกฤษ/ตัวเลข 3+ ตัว) + รหัสผ่าน (6+ ตัว)</b> เพื่อซิงก์เซฟข้ามเว็บและมือถือ
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input data-cloud-id="1" type="text" placeholder="ชื่อไอดี (เช่น hunter01) หรือ อีเมล" style="flex:1;min-width:155px;padding:6px 8px;border-radius:6px;background:#020617;border:1px solid #334155;color:#f8fafc;font-size:12px;" />
+          <input data-cloud-pw="1" type="password" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" style="flex:1;min-width:135px;padding:6px 8px;border-radius:6px;background:#020617;border:1px solid #334155;color:#f8fafc;font-size:12px;" />
+          <button data-cloud-login="1" style="padding:6px 11px;border-radius:7px;background:#1d4ed8;border:1px solid #60a5fa;color:#fff;font-weight:800;font-size:11.5px;cursor:pointer;">🔑 เข้าสู่ระบบ</button>
+          <button data-cloud-signup="1" style="padding:6px 11px;border-radius:7px;background:#15803d;border:1px solid #4ade80;color:#fff;font-weight:800;font-size:11.5px;cursor:pointer;">✨ สมัครไอดีใหม่</button>
+        </div>`;
+    } else {
+      const meta = this._cloudMetaCache;
+      const metaHtml = meta
+        ? `<div style="font-size:11px;color:#cbd5e1;margin-bottom:7px;padding:6px 8px;border-radius:7px;background:rgba(2,6,23,0.7);border:1px solid #1e293b;">
+            ☁️ เซฟบนคลาวด์ล่าสุด: <b style="color:#fde047;">${escapeHtml(meta.playerName)}</b> · 📍 ${escapeHtml(meta.zoneName)} · ⏱ ${formatPlaytime(meta.playtimeSeconds)} · 💰 ${Number(meta.gold).toLocaleString()} G · 📖 ${meta.caughtCount}/409
+            ${meta.updatedAt ? `<span style="color:#64748b;"> (${new Date(meta.updatedAt).toLocaleString('th-TH')})</span>` : ''}
+          </div>`
+        : '';
+      cloudBodyHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="font-size:12px;color:#e2e8f0;">
+            👤 ไอดีออนไลน์: <b style="color:#38bdf8;">${escapeHtml(cloudSession.displayId || cloudSession.email)}</b>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <label style="font-size:11.5px;color:#cbd5e1;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" data-cloud-autosync="1" ${cloudAutoSync ? 'checked' : ''} /> ซิงก์อัตโนมัติทุกครั้งที่เซฟ
+            </label>
+            <button data-cloud-logout="1" style="padding:4px 9px;border-radius:6px;background:#334155;border:1px solid #64748b;color:#f8fafc;font-size:11px;cursor:pointer;">ออกจากระบบ</button>
+          </div>
+        </div>
+        ${metaHtml}
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button data-cloud-upload="1" style="padding:6px 12px;border-radius:7px;background:#0369a1;border:1px solid #38bdf8;color:#fff;font-weight:800;font-size:12px;cursor:pointer;">☁️ อัปโหลดเซฟปัจจุบันขึ้นคลาวด์</button>
+          <button data-cloud-download="1" style="padding:6px 12px;border-radius:7px;background:#6d28d9;border:1px solid #a78bfa;color:#fff;font-weight:800;font-size:12px;cursor:pointer;">📥 ดึงเซฟจากคลาวด์มาเล่น</button>
+        </div>`;
+    }
+
+    const cloudPanelHtml = `
+      <div style="background:linear-gradient(135deg, rgba(14,26,52,0.95), rgba(15,23,42,0.95));border:1.5px solid ${cloudSession ? '#38bdf8' : '#334155'};border-radius:10px;padding:11px 12px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+          <div style="font-weight:800;font-size:13.5px;color:#38bdf8;">☁️ เซฟออนไลน์ข้ามเครื่อง (Firebase Cloud Save)</div>
+          ${cloudConfigured ? `<span style="font-size:10.5px;color:#4ade80;">● เชื่อมต่อแล้ว (${escapeHtml(fbCfg.projectId)})</span>` : `<span style="font-size:10.5px;color:#fbbf24;">○ รอใส่ Firebase Config</span>`}
+        </div>
+        ${cloudBodyHtml}
+        ${cloudStatusLine}
+      </div>`;
+
     return `
       <h2 style="font-size:16px;color:#fde047;margin-bottom:10px;">💾 บันทึกเกมและสำรองข้อมูล (Save / Load)</h2>
+      ${cloudPanelHtml}
       <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:12px;">${cards}</div>
       <div style="background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span style="font-size:12px;color:#94a3b8;">📁 สำรองไฟล์เซฟลงเครื่อง (.json) เพื่อเก็บถาวรหรือย้ายเครื่องเล่นต่อได้</span>
@@ -1921,9 +1993,120 @@ export class PokemonMenuController {
         const slot = Number(el.dataset.saveSlot);
         this.story.saveToSlot(save, slot);
         this.onToast(`💾 บันทึกเกมลงช่องที่ ${slot} เรียบร้อยแล้ว!`);
+        if (isCloudAutoSyncEnabled() && getCloudSession()) {
+          uploadCloudSave(save, this.story, this.registry)
+            .then((meta) => { this._cloudMetaCache = meta; this.onToast('☁️ ซิงก์เซฟขึ้นคลาวด์อัตโนมัติแล้ว!'); })
+            .catch(() => {});
+        }
         rerender();
       };
     });
+
+    // Firebase Cloud Save handlers
+    const saveCfgBtn = container.querySelector('[data-cloud-savecfg]');
+    if (saveCfgBtn) {
+      saveCfgBtn.onclick = () => {
+        const ak = container.querySelector('[data-cloud-apikey]')?.value || '';
+        const pid = container.querySelector('[data-cloud-projectid]')?.value || '';
+        if (!ak.trim() || !pid.trim()) {
+          this._cloudStatusErr = true;
+          this._cloudStatusMsg = 'กรุณากรอกทั้ง apiKey และ projectId ให้ครบ';
+          rerender();
+          return;
+        }
+        setFirebaseConfig(ak, pid);
+        this._cloudStatusErr = false;
+        this._cloudStatusMsg = 'เชื่อมต่อ Firebase เรียบร้อย! สมัครหรือเข้าสู่ระบบได้เลย';
+        rerender();
+      };
+    }
+    const doCloudAuth = async (mode) => {
+      const id = container.querySelector('[data-cloud-id]')?.value || '';
+      const pw = container.querySelector('[data-cloud-pw]')?.value || '';
+      this._cloudStatusErr = false;
+      this._cloudStatusMsg = mode === 'signup' ? '⏳ กำลังสมัครไอดี...' : '⏳ กำลังเข้าสู่ระบบ...';
+      rerender();
+      try {
+        const session = await cloudAuth(mode, id, pw);
+        this._cloudMetaCache = await fetchCloudSaveMetaAndData().catch(() => null);
+        this._cloudStatusErr = false;
+        this._cloudStatusMsg = `เข้าสู่ระบบ ${session.displayId} สำเร็จ!`;
+        this.onToast(`☁️ เข้าสู่ระบบ ${session.displayId} สำเร็จ!`);
+      } catch (err) {
+        this._cloudStatusErr = true;
+        this._cloudStatusMsg = err?.message || 'เข้าสู่ระบบไม่สำเร็จ';
+      }
+      rerender();
+    };
+    const loginBtn = container.querySelector('[data-cloud-login]');
+    if (loginBtn) loginBtn.onclick = () => doCloudAuth('signin');
+    const signupBtn = container.querySelector('[data-cloud-signup]');
+    if (signupBtn) signupBtn.onclick = () => doCloudAuth('signup');
+    const logoutBtn = container.querySelector('[data-cloud-logout]');
+    if (logoutBtn) logoutBtn.onclick = () => {
+      cloudSignOut();
+      this._cloudMetaCache = null;
+      this._cloudStatusErr = false;
+      this._cloudStatusMsg = 'ออกจากระบบ Cloud Save แล้ว';
+      rerender();
+    };
+    const autoSyncChk = container.querySelector('[data-cloud-autosync]');
+    if (autoSyncChk) autoSyncChk.onchange = () => {
+      setCloudAutoSyncEnabled(autoSyncChk.checked);
+      this.onToast(autoSyncChk.checked ? '☁️ เปิดซิงก์อัตโนมัติทุกครั้งที่เซฟแล้ว' : 'ปิดซิงก์อัตโนมัติแล้ว');
+    };
+    const cloudUpBtn = container.querySelector('[data-cloud-upload]');
+    if (cloudUpBtn) cloudUpBtn.onclick = async () => {
+      this._cloudStatusErr = false;
+      this._cloudStatusMsg = '⏳ กำลังอัปโหลดเซฟขึ้นคลาวด์...';
+      rerender();
+      try {
+        const meta = await uploadCloudSave(save, this.story, this.registry);
+        this._cloudMetaCache = meta;
+        this._cloudStatusErr = false;
+        this._cloudStatusMsg = '☁️ อัปโหลดเซฟขึ้นคลาวด์เรียบร้อยแล้ว!';
+        this.onToast('☁️ อัปโหลดเซฟขึ้นคลาวด์สำเร็จ!');
+      } catch (err) {
+        this._cloudStatusErr = true;
+        this._cloudStatusMsg = err?.message || 'อัปโหลดเซฟไม่สำเร็จ';
+      }
+      rerender();
+    };
+    const cloudDownBtn = container.querySelector('[data-cloud-download]');
+    if (cloudDownBtn) cloudDownBtn.onclick = async () => {
+      this._cloudStatusErr = false;
+      this._cloudStatusMsg = '⏳ กำลังดึงข้อมูลเซฟจากคลาวด์...';
+      rerender();
+      try {
+        const remote = await fetchCloudSaveMetaAndData();
+        if (!remote || !remote.saveJson) {
+          this._cloudStatusErr = true;
+          this._cloudStatusMsg = 'ยังไม่มีเซฟบนคลาวด์สำหรับไอดีนี้ (กรุณากดอัปโหลดก่อน)';
+          rerender();
+          return;
+        }
+        this._cloudMetaCache = remote;
+        const when = remote.updatedAt ? new Date(remote.updatedAt).toLocaleString('th-TH') : '-';
+        const ok = typeof confirm !== 'function' || confirm(
+          `พบเซฟบนคลาวด์:\nตัวละคร: ${remote.playerName}\nพื้นที่: ${remote.zoneName}\nเวลาเล่น: ${formatPlaytime(remote.playtimeSeconds)} · เงิน: ${Number(remote.gold).toLocaleString()} G\nอัปเดตล่าสุด: ${when}\n\nต้องการโหลดเซฟนี้มาเล่นทับเซฟปัจจุบัน (และบันทึกลงช่องที่ 1) ใช่ไหม?`
+        );
+        if (!ok) {
+          this._cloudStatusMsg = '';
+          rerender();
+          return;
+        }
+        const loaded = this.story.importSaveJson(remote.saveJson);
+        this.story.saveToSlot(loaded, 1);
+        this.onLoadSave(loaded);
+        this._cloudStatusErr = false;
+        this._cloudStatusMsg = '📥 โหลดเซฟจากคลาวด์เรียบร้อยแล้ว!';
+        this.onToast('📥 โหลดเซฟจากคลาวด์สำเร็จ!');
+      } catch (err) {
+        this._cloudStatusErr = true;
+        this._cloudStatusMsg = err?.message || 'โหลดเซฟจากคลาวด์ไม่สำเร็จ';
+      }
+      rerender();
+    };
     container.querySelectorAll('[data-load-slot]').forEach((el) => {
       el.onclick = () => {
         const loaded = this.story.loadFromSlot(Number(el.dataset.loadSlot));
