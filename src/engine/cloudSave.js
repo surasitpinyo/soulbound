@@ -15,8 +15,8 @@
 
 // Fill these in from Firebase Console -> Project Settings -> Your Apps (Web)
 export const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: '',
-  projectId: '',
+  apiKey: 'AIzaSyDay6PtFQF8qXqucbUDXrzxslyVuipqGjw',
+  projectId: 'soulbound-rpg-9ef7f',
 };
 
 const CFG_KEY = 'soulbound_firebase_cfg_v1';
