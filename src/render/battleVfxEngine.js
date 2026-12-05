@@ -4,6 +4,7 @@
 // Ultimate Power Scaling (power >= 85), Support/Buff Auras, Capture Relic Sequence & Camera Shake.
 
 import { SIGNATURE_VFX_CONFIG, drawSignatureVfx } from './signatureVfx.js';
+import { drawElementalAccent } from './elementalSkillVfx.js';
 
 export const ELEMENT_PALETTES = {
   Fire:      { core: '#fffbeb', mid: '#fb923c', dark: '#dc2626', glow: '#f97316', label: '🔥 Fire — เสาเพลิงสุริยคราส' },
@@ -335,13 +336,15 @@ export class BattleVfxEngine {
     const archetype = this.resolveSkillArchetype(meta, element);
     const key = `${meta.skillId || ''} ${meta.skillName || ''} ${meta.skillNameTh || ''}`.toLowerCase();
     const isHeal = kind === 'heal' || /(mend|bloom|heal|recover|wish|regen|restore|สมาน|ฟื้น|รักษา|เยียวยา)/.test(key);
-    const col = archetype === 'barrier' ? '#38bdf8' : (isHeal ? '#4ade80' : (kind === 'debuff' ? '#c084fc' : pal.mid));
+    const col = archetype === 'barrier' ? (ELEMENT_PALETTES[element]?.mid || '#38bdf8') : (isHeal ? '#4ade80' : (kind === 'debuff' ? '#c084fc' : pal.mid));
     this.spawnShockwave(x, y + 32, col, 96, 0.52, 0.4, 4);
     this.spawnParticles(x, y + 20, 22, ['#ffffff', col, pal.core], {
       gravity: kind === 'debuff' ? 120 : -140, biasY: kind === 'debuff' ? 40 : -80, minSpd: 30, maxSpd: 130, spreadX: 60, life: 0.65,
     });
     this.effects.push({
       type: 'support',
+      element,
+      pal,
       archetype: isHeal ? 'heal' : archetype,
       x, y,
       color: col,
@@ -480,9 +483,21 @@ export class BattleVfxEngine {
     const cols = [pal.core, pal.mid, pal.glow, pal.dark];
     const cnt = isUltimate ? 44 : 30;
 
-    // Dual layered shockwaves (aerial blast + ground ring!)
-    this.spawnShockwave(tx, ty, pal.core, 118 * scale, 0.38, 0.85, isUltimate ? 7 : 5);
-    this.spawnShockwave(tx, ty + 38, pal.mid, 128 * scale, 0.48, 0.36, 4);
+    // Preserve the two bespoke eclipses' impact mix. Other effects have
+    // shallower/richer silhouettes so the shared rings don't all look alike.
+    if (fx.kind === 'eclipse_fang' || fx.kind === 'eclipse_judgment') {
+      this.spawnShockwave(tx, ty, pal.core, 118 * scale, 0.38, 0.85, isUltimate ? 7 : 5);
+      this.spawnShockwave(tx, ty + 38, pal.mid, 128 * scale, 0.48, 0.36, 4);
+    } else if (element === 'Water' || element === 'Earth' || element === 'Poison') {
+      this.spawnShockwave(tx, ty + 20, pal.glow, (element === 'Water' ? 112 : 89) * scale, 0.34, 0.32, 3);
+      this.spawnShockwave(tx, ty + 38, pal.mid, (element === 'Poison' ? 104 : 146) * scale, 0.50, 0.27, 4);
+    } else if (element === 'Wind' || element === 'Plant') {
+      this.spawnShockwave(tx, ty + 9, pal.mid, 107 * scale, 0.34, 0.45, 2.5);
+      this.spawnShockwave(tx, ty + 34, pal.glow, 136 * scale, 0.45, 0.32, 3.5);
+    } else {
+      this.spawnShockwave(tx, ty, pal.glow, 103 * scale, 0.34, 0.66, isUltimate ? 5 : 3);
+      this.spawnShockwave(tx, ty + 35, pal.mid, 127 * scale, 0.42, 0.30, 3);
+    }
 
     if (element === 'Fire') {
       this.triggerShake(10 * scale, 0.30);
@@ -593,6 +608,13 @@ export class BattleVfxEngine {
       else if (fx.type === 'support') this._drawSupportFx(fx);
       else if (fx.type === 'shiny') this._drawShinyFx(fx);
       else if (fx.type === 'capture') this._drawCaptureFx(fx);
+
+      // Bespoke eclipse effects already carry their own tuned accents.
+      if (fx.kind === 'eclipse_fang' || fx.kind === 'eclipse_judgment') continue;
+      if (fx.type === 'element' || fx.type === 'archetype' || fx.type === 'signature' || fx.type === 'support'
+          || (fx.type === 'slash' && fx.impacted)) {
+        drawElementalAccent(ctx, fx, fx.pal || ELEMENT_PALETTES.Neutral);
+      }
     }
 
     // 3. Glowing Sparks, Diamonds & Orbs
@@ -726,6 +748,32 @@ export class BattleVfxEngine {
       ctx.quadraticCurveTo(midX, -thick * 0.48, endX, 0);
       ctx.quadraticCurveTo(midX, thick * 0.2, startX + 10, 0);
       ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  _drawTaperedArc(x, y, radius, start, end, width, core, outer) {
+    const { ctx } = this;
+    const progress = (end - start) / 1.9;
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, progress * 4) * (1 - progress ** 2);
+    for (let layer = 0; layer < 2; layer++) {
+      const half = width * (layer ? 0.17 : 0.5);
+      ctx.fillStyle = layer ? core : outer;
+      ctx.beginPath();
+      for (let i = 0; i <= 10; i++) {
+        const u = i / 10;
+        const a = start + (end - start) * u;
+        const r = radius + Math.sin(Math.PI * u) * half;
+        ctx[i === 0 ? 'moveTo' : 'lineTo'](x + Math.cos(a) * r, y + Math.sin(a) * r);
+      }
+      for (let i = 10; i >= 0; i--) {
+        const u = i / 10;
+        const a = start + (end - start) * u;
+        const r = radius - Math.sin(Math.PI * u) * half;
+        ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      }
+      ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
@@ -1025,7 +1073,15 @@ export class BattleVfxEngine {
 
   /** Render all signature Skill-Name-Driven Archetypes (Bite, Claw, Spear, Beam, Rush, Drain, Wave, Nova, Brand)! */
   _drawArchetypeFx(fx) {
-    const { archetype, pal, ax, ay, tx, ty, age, duration, scale } = fx;
+    const { archetype: route, pal, ax, ay, tx, ty, age, duration, scale } = fx;
+    // Keep the launch/impact schedule. Specific physical silhouettes win
+    // over broad element keywords ("ice", "thunder") only at draw time.
+    const key = fx.skillKey || '';
+    const genericElement = route === 'frost_bloom' || route === 'thunder_chain';
+    const archetype = !genericElement ? route
+      : /(lance|spear|javelin|dart|หอก|แหลน)/.test(key) ? 'spear'
+      : /(beam|cannon|railgun|laser|ray|ลำแสง|ปืนใหญ่)/.test(key) ? 'beam'
+      : /(fang|bite|maw|jaw|เขี้ยว|กัด|กราม)/.test(key) ? 'bite' : route;
     const t = Math.min(1, age / duration);
     const travelT = Math.min(1, age / (fx.impactAt || 0.26));
     const { ctx } = this;
@@ -1041,9 +1097,9 @@ export class BattleVfxEngine {
     if (archetype === 'bite') {
       // Twin Snapping Elemental Fangs / Jaws CHOMPING shut on target!
       const chomp = Math.min(1, age / (fx.impactAt || 0.24));
-      const snapEase = chomp < 0.7 ? (1 - chomp / 0.7) : 0;
-      const gap = 58 * scale * snapEase;
-      const alpha = t > 0.65 ? (1 - t) / 0.35 : 1;
+      const release = Math.max(0, Math.min(1, (age - fx.impactAt) / 0.28));
+      const gap = scale * (58 - 45 * chomp ** 3 + 35 * release);
+      const alpha = (0.35 + 0.65 * chomp) * (1 - release);
       ctx.globalAlpha = alpha;
       const drawJaw = (isTop) => {
         const dir = isTop ? 1 : -1;
@@ -1088,13 +1144,15 @@ export class BattleVfxEngine {
       const ang = Math.atan2(ty - ay, tx - ax);
       const count = fx.isUltimate ? 3 : 2;
       for (let i = 0; i < count; i++) {
-        const lt = Math.max(0, Math.min(1.18, (age - i * 0.06) / (fx.impactAt || 0.24)));
-        if (lt <= 0) continue;
-        const offY = (i - (count - 1) / 2) * 24;
-        const sx = ax + (tx - ax) * Math.min(1.08, lt);
-        const sy = ay + offY + (ty - ay) * Math.min(1.08, lt);
+        const phase = (age - i * 0.04) / Math.max(0.08, fx.impactAt - i * 0.04);
+        if (phase <= 0 || phase >= 1.52) continue;
+        const lt = Math.min(1, phase);
+        const travel = lt ** 1.32 + Math.min(0.1, Math.max(0, phase - 1) * 0.3);
+        const offY = (i - (count - 1) / 2) * 24 * (1 - lt * 0.72);
+        const sx = ax + (tx - ax) * travel;
+        const sy = ay + (ty - ay) * travel + offY - Math.sin(Math.PI * lt) * 15 * scale;
         ctx.save();
-        ctx.globalAlpha = lt > 1 ? Math.max(0, 1 - (lt - 1) * 5) : 1;
+        ctx.globalAlpha = Math.min(1, lt * 5) * (1 - Math.max(0, phase - 1) / 0.52);
         ctx.translate(sx, sy);
         ctx.rotate(ang);
         // Tapered glowing spear head + long trail
@@ -1119,26 +1177,34 @@ export class BattleVfxEngine {
       // Focused Continuous Energy Beam / Hydro Cannon from Caster to Target!
       const ang = Math.atan2(ty - ay, tx - ax);
       const fullLen = Math.hypot(tx - ax, ty - ay) + 40;
-      const curLen = fullLen * Math.min(1, travelT * 1.25);
-      const alpha = t > 0.68 ? (1 - t) / 0.32 : 1;
-      const bw = (36 + Math.sin(age * 45) * 6) * scale * alpha;
+      const curLen = fullLen * travelT ** 1.25;
+      const release = Math.max(0, Math.min(1, (age - fx.impactAt) / (duration - fx.impactAt)));
+      const alpha = (0.22 + 0.78 * travelT) * (1 - release) ** 0.76;
+      const bw = (30 + Math.sin(age * 38) * 4) * scale * (0.48 + 0.52 * alpha);
       ctx.save();
-      ctx.globalAlpha = alpha;
       ctx.translate(ax, ay);
       ctx.rotate(ang);
-      ctx.fillStyle = pal.dark;
-      ctx.fillRect(0, -bw * 0.65, curLen, bw * 1.3);
-      ctx.fillStyle = pal.mid;
-      ctx.fillRect(0, -bw * 0.42, curLen, bw * 0.84);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, -bw * 0.18, curLen, bw * 0.36);
-      // Orbiting energy rings along beam
-      for (let r = 0; r < 5; r++) {
-        const rx = ((age * 780 + r * 110) % Math.max(40, curLen));
-        ctx.strokeStyle = pal.core;
-        ctx.lineWidth = 2.5;
+      // The edges travel like a ribbon, then pull down to a narrow core.
+      for (let layer = 0; layer < 3; layer++) {
+        const w = bw * (layer === 0 ? 0.8 : layer === 1 ? 0.48 : 0.15);
+        const swirl = Math.sin(age * 21 + layer * 0.45) * w * 0.42;
+        ctx.globalAlpha = alpha * (layer === 0 ? 0.36 : layer === 1 ? 0.70 : 0.96);
+        ctx.fillStyle = layer === 0 ? pal.glow : layer === 1 ? pal.mid : pal.core;
         ctx.beginPath();
-        ctx.ellipse(rx, 0, 7, bw * 0.65, 0, 0, Math.PI * 2);
+        ctx.moveTo(0, -w * 0.15);
+        ctx.bezierCurveTo(curLen * 0.29, -w + swirl, curLen * 0.78, -w * 0.84 - swirl, curLen, 0);
+        ctx.bezierCurveTo(curLen * 0.78, w * 0.84 - swirl, curLen * 0.29, w + swirl, 0, w * 0.15);
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.globalAlpha = alpha * 0.72;
+      for (let r = 0; r < 5 && curLen > 20; r++) {
+        const rx = (age * 660 + r * curLen / 5) % curLen;
+        const ry = Math.sin(rx / curLen * Math.PI) * bw * 0.52;
+        ctx.strokeStyle = r % 2 ? pal.glow : pal.core;
+        ctx.lineWidth = Math.max(1, 2 * scale);
+        ctx.beginPath();
+        ctx.moveTo(rx - Math.min(18 * scale, rx), ry);
+        ctx.lineTo(rx, ry * 0.62);
         ctx.stroke();
       }
       ctx.restore();
@@ -1148,13 +1214,15 @@ export class BattleVfxEngine {
       const isDive = /(dive|โฉบ|เวหา)/.test(fx.skillKey || '');
       const sx = isDive ? tx - 140 : ax;
       const sy = isDive ? 0 : ay;
-      const cx = sx + (tx - sx) * travelT;
-      const cy = sy + (ty - sy) * travelT;
+      const burstT = travelT ** 1.58;
+      const cx = sx + (tx - sx) * burstT;
+      const cy = sy + (ty - sy) * burstT - Math.sin(Math.PI * burstT) * (isDive ? 0 : 18 * scale);
       const ang = Math.atan2(ty - sy, tx - sx);
       if (travelT < 1) {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(ang);
+        ctx.globalAlpha = Math.min(1, travelT * 5);
         ctx.fillStyle = pal.mid;
         ctx.beginPath();
         ctx.moveTo(46 * scale, 0);
@@ -1294,12 +1362,18 @@ export class BattleVfxEngine {
       const r = (24 + t * 68) * scale;
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * Math.PI * 2 + age * 2.2;
-        ctx.strokeStyle = i % 2 === 0 ? '#ffffff' : pal.mid;
-        ctx.lineWidth = 4 * scale;
+        const tipX = tx + Math.cos(a) * r;
+        const tipY = ty + Math.sin(a) * r * 0.72;
+        const bevel = (3 + (1 - t) * 9) * scale;
+        const rx = tx + Math.cos(a) * r * 0.51, ry = ty + Math.sin(a) * r * 0.36;
+        ctx.fillStyle = i % 2 === 0 ? pal.mid : pal.dark;
+        ctx.strokeStyle = pal.core; ctx.lineWidth = 1.2 * scale;
         ctx.beginPath();
         ctx.moveTo(tx, ty);
-        ctx.lineTo(tx + Math.cos(a) * r, ty + Math.sin(a) * r * 0.72);
-        ctx.stroke();
+        ctx.lineTo(rx - Math.sin(a) * bevel, ry + Math.cos(a) * bevel);
+        ctx.lineTo(tipX, tipY);
+        ctx.lineTo(rx + Math.sin(a) * bevel, ry - Math.cos(a) * bevel);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       this._drawMagicCircle(tx, ty + 30, r * 0.9, pal.glow, -age * 4, alpha, 0.42);
     } else {
@@ -1356,8 +1430,8 @@ export class BattleVfxEngine {
       ctx.globalAlpha = alpha * 0.9;
       const r = 56 + t * 14;
       ctx.strokeStyle = fx.color;
-      ctx.fillStyle = 'rgba(56,189,248,0.18)';
-      ctx.lineWidth = 3.5;
+      ctx.fillStyle = fx.color;
+      ctx.lineWidth = 2.4 + Math.sin(t * Math.PI) * 1.6;
       ctx.beginPath();
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
@@ -1366,7 +1440,9 @@ export class BattleVfxEngine {
         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
       ctx.closePath();
+      ctx.globalAlpha = alpha * 0.14;
       ctx.fill();
+      ctx.globalAlpha = alpha * 0.92;
       ctx.stroke();
       ctx.restore();
       return;
@@ -1417,8 +1493,12 @@ export class BattleVfxEngine {
       const ang = (i / 4) * Math.PI * 2 + fx.age * 5;
       const rx = fx.x + Math.cos(ang) * 42;
       const ry = fx.y + 42 - t * 88;
-      ctx.fillStyle = i % 2 === 0 ? fx.color : fx.core;
-      ctx.fillRect(rx - 2.5, ry, 5, 34);
+      ctx.strokeStyle = i % 2 === 0 ? fx.color : fx.core;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(rx - Math.cos(ang) * 12, ry + 18);
+      ctx.quadraticCurveTo(rx + Math.cos(ang) * 12, ry + 5, rx, ry - 13);
+      ctx.stroke();
     }
     ctx.restore();
   }
