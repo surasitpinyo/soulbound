@@ -5972,14 +5972,30 @@ function bindGlobalEvents() {
     });
   }
   const btnMobRun = $('btnMobileRun');
-  if (btnMobRun) {
-    btnMobRun.onclick = () => {
-      app.mobileSprint = !app.mobileSprint;
-      btnMobRun.classList.toggle('active', app.mobileSprint);
-      btnMobRun.textContent = app.mobileSprint ? '⚡ วิ่ง: เปิด' : '⚡ วิ่ง';
-      app.sound.playSfx('sfx_ui_select');
-    };
-  }
+  const btnHudRun = $('btnToggleRunHud');
+  const syncSprintButtons = () => {
+    const on = Boolean(app.mobileSprint);
+    if (btnMobRun) {
+      btnMobRun.classList.toggle('active', on);
+      btnMobRun.textContent = on ? '⚡ วิ่ง: เปิด' : '⚡ วิ่ง';
+    }
+    if (btnHudRun) {
+      btnHudRun.style.background = on ? '#854d0e' : '';
+      btnHudRun.style.borderColor = on ? '#fde047' : '';
+      btnHudRun.style.color = on ? '#fef08a' : '';
+      btnHudRun.innerHTML = on
+        ? '⚡ <span class="hud-lbl">วิ่ง: เปิด (R)</span>'
+        : '⚡ <span class="hud-lbl">วิ่ง (R)</span>';
+    }
+  };
+  const toggleSprintMode = () => {
+    app.mobileSprint = !app.mobileSprint;
+    syncSprintButtons();
+    app.sound.playSfx('sfx_ui_select');
+  };
+  if (btnMobRun) btnMobRun.onclick = toggleSprintMode;
+  if (btnHudRun) btnHudRun.onclick = toggleSprintMode;
+  syncSprintButtons();
 
   // Smooth Thumb-Slide D-Pad (supports holding & sliding thumb across Up/Down/Left/Right!)
   const dpadEl = $('owDpad');
@@ -6162,6 +6178,8 @@ function bindGlobalEvents() {
         else openMenu();
       } else if ((e.code === 'Space' || e.code === 'KeyE') && !app.menuOpen && !app.shopOpen && !app.workshopOpen && !app.worldMapOpen && !app.pvpModalOpen) {
         handleOverworldInteract();
+      } else if (e.code === 'KeyR' && !e.ctrlKey && !e.metaKey && !e.altKey && !app.menuOpen && !app.shopOpen && !app.workshopOpen && !app.worldMapOpen && !app.pvpModalOpen && !app.dialogOpen) {
+        toggleSprintMode();
       } else if (e.ctrlKey && e.code === 'KeyS') {
         e.preventDefault();
         $('btnQuickSave').click();

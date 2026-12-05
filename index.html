@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="assets/icon-512.png" type="image/png" />
   <title>SOULBOUND: พันธสัญญาอสูรบรรพกาล — 16-Bit Dark-Fantasy Monster RPG</title>
-  <link rel="stylesheet" href="src/styles/game.css?v=1.16.1" />
+  <link rel="stylesheet" href="src/styles/game.css?v=1.16.2" />
 </head>
 <body>
   <div class="app-shell">
@@ -70,6 +70,7 @@
               <span id="hudRepelBadge" class="hud-repel-badge" style="display:none;" title="เครื่องหอมกันอสูรอ่อนแอกำลังทำงาน">🛡️ <b id="hudRepelSteps">0</b></span>
             </div>
             <div class="ow-actions">
+              <button id="btnToggleRunHud" class="hud-btn" title="สลับโหมดวิ่งค้าง (คีย์ลัด R หรือค้าง Shift)">⚡ <span class="hud-lbl">วิ่ง</span></button>
               <button id="btnQuickHealOw" class="hud-btn" style="background:#14532d;border-color:#4ade80;" title="ฮีลทั้งทีมอัตโนมัติด้วยยาในกระเป๋า">❤️‍🩹 <span class="hud-lbl">ฮีลด่วน</span></button>
               <button id="btnOpenPvp" class="hud-btn" style="background:#581c87;border-color:#c084fc;" title="ลานประลอง PvP และแลกเปลี่ยนมอนสเตอร์กับเพื่อน">⚔️ <span class="hud-lbl">PvP / แลก</span></button>
               <button id="btnToggleMinimap" class="hud-btn mobile-only-btn" title="ซ่อน/แสดงแผนที่ย่อ">🧭</button>
@@ -321,6 +322,6 @@
     </div>
   </div>
 
-  <script type="module" src="src/app.js?v=1.16.1"></script>
+  <script type="module" src="src/app.js?v=1.16.2"></script>
 </body>
 </html>
