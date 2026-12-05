@@ -470,7 +470,7 @@ export class BattleVfxEngine {
     if (fx.type === 'slash') {
       const mult = fx.isHeavy ? 1.35 : 1.0;
       this.triggerShake(9 * mult, 0.24);
-      this.triggerFlash('#ffffff', fx.isHeavy ? 0.42 : 0.28);
+      this.triggerFlash('#fff0ce', fx.isHeavy ? 0.29 : 0.17);
       this.spawnShockwave(fx.tx, fx.ty, '#fde047', 110 * mult, 0.34, 0.85, 5);
       this.spawnShockwave(fx.tx, fx.ty + 34, '#fb923c', 95 * mult, 0.40, 0.38, 3);
       this.spawnParticles(fx.tx, fx.ty, fx.isHeavy ? 32 : 22, ['#ffffff', '#fde047', '#fb923c'], {
@@ -483,9 +483,12 @@ export class BattleVfxEngine {
     const cols = [pal.core, pal.mid, pal.glow, pal.dark];
     const cnt = isUltimate ? 44 : 30;
 
+    const preserveEclipse = fx.kind === 'eclipse_fang' || fx.kind === 'eclipse_judgment';
+    const flashMix = preserveEclipse ? 1 : isUltimate ? 0.76 : 0.54;
+
     // Preserve the two bespoke eclipses' impact mix. Other effects have
     // shallower/richer silhouettes so the shared rings don't all look alike.
-    if (fx.kind === 'eclipse_fang' || fx.kind === 'eclipse_judgment') {
+    if (preserveEclipse) {
       this.spawnShockwave(tx, ty, pal.core, 118 * scale, 0.38, 0.85, isUltimate ? 7 : 5);
       this.spawnShockwave(tx, ty + 38, pal.mid, 128 * scale, 0.48, 0.36, 4);
     } else if (element === 'Water' || element === 'Earth' || element === 'Poison') {
@@ -501,43 +504,43 @@ export class BattleVfxEngine {
 
     if (element === 'Fire') {
       this.triggerShake(10 * scale, 0.30);
-      this.triggerFlash('#fb923c', 0.32);
+      this.triggerFlash('#fb923c', 0.32 * flashMix);
       this.spawnParticles(tx, ty, cnt, cols, { gravity: -190, biasY: -90, spreadX: 52, spreadY: 26, maxSpd: 310 });
     } else if (element === 'Water') {
       this.triggerShake(8 * scale, 0.26);
-      this.triggerFlash('#38bdf8', 0.28);
+      this.triggerFlash('#38bdf8', 0.28 * flashMix);
       this.spawnParticles(tx, ty, cnt, cols, { gravity: 340, biasY: -130, spreadX: 56, shape: 'orb' });
     } else if (element === 'Plant') {
       this.triggerShake(7 * scale, 0.24);
-      this.triggerFlash('#4ade80', 0.22);
+      this.triggerFlash('#4ade80', 0.22 * flashMix);
       this.spawnParticles(tx, ty, cnt, cols, { gravity: 90, biasY: -70, spreadX: 64 });
     } else if (element === 'Earth') {
       this.triggerShake(15 * scale, 0.40);
-      this.triggerFlash('#f59e0b', 0.26);
+      this.triggerFlash('#f59e0b', 0.26 * flashMix);
       this.spawnParticles(tx, ty + 24, cnt + 8, ['#fef3c7', '#d97706', '#78350f', '#57534e'], { gravity: 560, biasY: -260, spreadX: 76, size: 7 });
     } else if (element === 'Wind') {
       this.triggerShake(7 * scale, 0.24);
-      this.triggerFlash('#6ee7b7', 0.22);
+      this.triggerFlash('#6ee7b7', 0.22 * flashMix);
       this.spawnParticles(tx, ty, cnt, cols, { gravity: -50, minSpd: 160, maxSpd: 360, spreadY: 54, shape: 'spark' });
     } else if (element === 'Lightning') {
       this.triggerShake(14 * scale, 0.34);
-      this.triggerFlash('#fef08a', 0.65);
+      this.triggerFlash('#fef08a', 0.65 * flashMix);
       this.spawnParticles(tx, ty, cnt + 8, ['#ffffff', '#fde047', '#38bdf8'], { gravity: 70, minSpd: 160, maxSpd: 380, shape: 'spark' });
     } else if (element === 'Ice') {
       this.triggerShake(9 * scale, 0.28);
-      this.triggerFlash('#67e8f9', 0.42);
+      this.triggerFlash('#67e8f9', 0.42 * flashMix);
       this.spawnParticles(tx, ty, cnt, cols, { gravity: 240, biasY: -120, spreadX: 54, shape: 'diamond' });
     } else if (element === 'Poison') {
       this.triggerShake(7 * scale, 0.26);
-      this.triggerFlash('#c084fc', 0.26);
+      this.triggerFlash('#c084fc', 0.26 * flashMix);
       this.spawnParticles(tx, ty, cnt, ['#e9d5ff', '#c084fc', '#4ade80', '#7e22ce'], { gravity: -90, biasY: -60, spreadX: 58, shape: 'orb' });
     } else if (element === 'Dark') {
       this.triggerShake(12 * scale, 0.34);
-      this.triggerFlash('#581c87', 0.52);
+      this.triggerFlash('#581c87', 0.52 * flashMix);
       this.spawnParticles(tx, ty, cnt + 6, ['#f5d0fe', '#a855f7', '#e11d48', '#1e1b4b'], { gravity: 0, minSpd: 120, maxSpd: 300, shape: 'spark' });
     } else if (element === 'Light') {
       this.triggerShake(10 * scale, 0.30);
-      this.triggerFlash('#ffffff', 0.58);
+      this.triggerFlash('#ffffff', 0.58 * flashMix);
       this.spawnParticles(tx, ty, cnt + 10, ['#ffffff', '#fef08a', '#fbbf24'], { gravity: -70, minSpd: 130, maxSpd: 340, shape: 'diamond' });
     }
   }
@@ -689,6 +692,16 @@ export class BattleVfxEngine {
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  // A small colored core and a soft perimeter preserve the target silhouette.
+  _drawSkillHalo(x, y, r, pal, strength) {
+    if (r <= 0 || strength <= 0) return;
+    const { ctx } = this;
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, strength) * 0.45;
+    this._drawGlowOrb(x, y, r, pal.glow, pal.mid, pal.dark);
+    ctx.restore();
   }
 
   _drawMagicCircle(x, y, r, color, rot, alpha = 0.85, tiltY = 0.42) {
@@ -1127,7 +1140,7 @@ export class BattleVfxEngine {
       };
       drawJaw(true);
       drawJaw(false);
-      if (fx.impacted) this._drawGlowOrb(tx, ty, 58 * scale * alpha, '#ffffff', pal.mid, pal.dark);
+      if (fx.impacted) this._drawSkillHalo(tx, ty, 53 * scale, pal, alpha * 0.63);
     } else if (archetype === 'claw') {
       // Triple Curved Elemental Claw / Blade Tears!
       const sp = Math.min(1, age / 0.36);
@@ -1208,7 +1221,7 @@ export class BattleVfxEngine {
         ctx.stroke();
       }
       ctx.restore();
-      if (fx.impacted) this._drawGlowOrb(tx, ty, 72 * scale * alpha, '#ffffff', pal.mid, pal.dark);
+      if (fx.impacted) this._drawSkillHalo(tx, ty, (48 + release * 14) * scale, pal, alpha);
     } else if (archetype === 'rush') {
       // High-Speed Dash Comet / Sky-Dive Impact!
       const isDive = /(dive|โฉบ|เวหา)/.test(fx.skillKey || '');
@@ -1243,7 +1256,7 @@ export class BattleVfxEngine {
         const pT = (age - fx.impactAt) / (duration - fx.impactAt);
         const alpha = Math.max(0, 1 - pT);
         ctx.globalAlpha = alpha;
-        this._drawGlowOrb(tx, ty, (86 + pT * 40) * scale, '#ffffff', pal.mid, pal.dark);
+        this._drawSkillHalo(tx, ty, (62 + pT * 32) * scale, pal, alpha);
       }
     } else if (archetype === 'drain') {
       // Strike target then SIPHON 7 glowing life orbs back to attacker!
@@ -1285,15 +1298,18 @@ export class BattleVfxEngine {
       const alpha = Math.max(0, 1 - pT * 0.92);
       ctx.globalAlpha = alpha;
       this._drawMagicCircle(tx, ty + 40, (68 + pT * 68) * scale, pal.mid, -age * 6, alpha, 0.38);
-      this._drawGlowOrb(tx, ty, (42 + Math.sin(Math.min(1, pT * 1.2) * Math.PI) * 105) * scale, '#ffffff', pal.mid, pal.dark);
+      this._drawSkillHalo(tx, ty, (44 + Math.sin(Math.min(1, pT * 1.15) * Math.PI) * 86) * scale, pal, alpha);
       // 8 radiating starburst beams
       for (let r = 0; r < 8; r++) {
         const a = (r / 8) * Math.PI * 2 + age * 2;
-        const len = (50 + pT * 115) * scale;
-        ctx.strokeStyle = r % 2 === 0 ? '#ffffff' : pal.mid;
-        ctx.lineWidth = 4 * alpha;
+        const reach = Math.max(0, Math.min(1, pT * 1.22 - (r % 3) * 0.09));
+        const len = (39 + reach * (85 + (r % 2) * 21)) * scale;
+        const start = len * (0.29 + 0.38 * reach);
+        ctx.globalAlpha = alpha * (r % 2 === 0 ? 0.85 : 0.63);
+        ctx.strokeStyle = r % 2 === 0 ? pal.core : pal.mid;
+        ctx.lineWidth = (1.5 + 2 * (1 - reach)) * scale;
         ctx.beginPath();
-        ctx.moveTo(tx, ty);
+        ctx.moveTo(tx + Math.cos(a) * start, ty + Math.sin(a) * start * 0.65);
         ctx.lineTo(tx + Math.cos(a) * len, ty + Math.sin(a) * len * 0.65);
         ctx.stroke();
       }
@@ -1354,7 +1370,7 @@ export class BattleVfxEngine {
         ctx.lineTo(tx, ty);
         ctx.stroke();
       }
-      if (fx.impacted) this._drawGlowOrb(tx, ty, 64 * scale * alpha, '#ffffff', pal.mid, pal.glow);
+      if (fx.impacted) this._drawSkillHalo(tx, ty, 63 * scale, pal, alpha * 0.82);
     } else if (archetype === 'frost_bloom') {
       // Expanding 8-Petal Crystalline Ice Lotus Bloom!
       const alpha = Math.sin(t * Math.PI);

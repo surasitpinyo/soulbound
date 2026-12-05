@@ -107,26 +107,43 @@ export function drawElementalAccent(ctx, fx, pal) {
   const scale = fx.scale || 1;
   const high = fx.isUltimate && !signature;
   const n = charging ? Math.min(4, count) : support ? Math.min(6, count) : high ? count + 1 : count;
-  const progress = 1 - (1 - u) ** 2;
-  const fade = charging ? Math.sin(u * Math.PI) * 0.68 : support ? Math.sin(u * Math.PI) * 0.72 : (1 - u) ** 1.15 * (signature ? 0.64 : 0.96);
-  if (fade <= 0) return;
   const seed = Number.isFinite(fx.seed) ? fx.seed : x * 0.075 + y * 0.035;
-  const radius = charging ? 37 - u * 25 : support ? 36 + u * 9 : 16 + progress * (spread + 16);
+  const orbit = charging || support;
+  const fastFall = element === 'Water' || element === 'Earth' || element === 'Ice';
+  const floats = element === 'Poison' || element === 'Light';
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < n; i++) {
-    const a = seed + i * TAU / n + (charging || support ? u * 1.7 : u * turn);
-    const length = radius * (0.72 + 0.11 * (i % 4)) * scale;
-    const h = support ? (fx.kind === 'debuff' ? u * 34 - 19 : -u * lift) : charging ? (1 - u) * -lift * 0.25 : -Math.sin(Math.PI * u) * lift + u * u * fall;
+    // Stagger release and fade without touching the battle's RNG or timers.
+    const variant = (i * 7 % 11) / 10;
+    const delay = orbit ? variant * 0.14 : (i % 4) * (element === 'Lightning' ? 0.03 : 0.07);
+    const progress = (u - delay) / ((1 - delay) * (0.74 + variant * 0.26));
+    if (progress <= 0 || progress >= 1) continue;
+    const q = 1 - (1 - progress) ** (element === 'Earth' ? 2.7 : 2.0);
+    const a = seed + i * TAU / n + progress * (orbit ? 1.55 : turn) + (variant - 0.5) * 0.44;
+    const distance = charging ? 38 - q * 28 : support ? 31 + q * 18 : 14 + q * (spread + 19);
+    const length = distance * (0.68 + variant * 0.40) * scale;
+    const bob = Math.sin(progress * TAU + i * 1.7);
+    let h;
+    if (charging) h = -(1 - progress) * lift * 0.22;
+    else if (support) h = fx.kind === 'debuff' ? progress * 38 - 21 : -progress * lift;
+    else if (fastFall) h = -Math.sin(Math.PI * progress) * lift + progress ** 2 * fall;
+    else if (floats) h = -q * lift * (0.68 + variant * 0.32) + bob * 6;
+    else h = -Math.sin(Math.PI * progress) * lift + progress ** 2 * fall + bob * 4;
     const px = x + Math.cos(a) * length;
-    const py = y + Math.sin(a) * length * (support ? 0.36 : 0.50) + h * scale;
-    const s = (6.4 + (i % 3) * 1.85) * scale * (charging ? 0.76 : 1 - u * 0.47);
+    const py = y + Math.sin(a) * length * (support ? 0.33 : 0.46) + h * scale;
+    const s = (4.6 + variant * 5.9) * scale * (orbit ? 0.80 : 1 - progress * 0.52);
+    const onset = Math.min(1, progress / (element === 'Lightning' ? 0.05 : 0.12));
+    const fade = orbit ? Math.sin(progress * Math.PI) ** 1.1 * (support ? 0.76 : 0.66)
+      : onset * (1 - progress) ** 1.25 * (signature ? 0.70 : 0.96);
     ctx.save();
-    ctx.globalAlpha = fade * (0.72 + (i % 3) * 0.14);
+    ctx.globalAlpha = fade * (0.71 + variant * 0.29);
     ctx.translate(Math.round(px / 2) * 2, Math.round(py / 2) * 2);
-    if (element !== 'Water' && element !== 'Poison') ctx.rotate(a + (element === 'Wind' ? Math.PI / 2 : u * turn));
-    const color = element === 'Fire' ? (u < 0.32 ? pal.glow : pal.mid) : i % 3 === 0 ? pal.core : i % 3 === 1 ? pal.glow : pal.mid;
-    mark(ctx, element, s, color, pal.core);
+    if (element !== 'Water' && element !== 'Poison') ctx.rotate(a + (element === 'Wind' ? Math.PI / 2 : progress * turn));
+    const color = element === 'Fire'
+      ? (progress < 0.26 ? pal.core : progress < 0.57 ? pal.glow : pal.mid)
+      : i % 3 === 0 && progress < 0.42 ? pal.core : i % 3 === 1 ? pal.glow : pal.mid;
+    mark(ctx, element, s, color, progress < 0.56 ? pal.core : pal.glow);
     ctx.restore();
   }
   ctx.restore();
