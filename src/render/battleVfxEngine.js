@@ -4,7 +4,9 @@
 // Ultimate Power Scaling (power >= 85), Support/Buff Auras, Capture Relic Sequence & Camera Shake.
 
 import { SIGNATURE_VFX_CONFIG, drawSignatureVfx } from './signatureVfx.js';
-import { drawElementalAccent } from './elementalSkillVfx.js';
+import { drawElementalAccent, skillVfxPower } from './elementalSkillVfx.js';
+
+const isBespokeEclipse = kind => kind === 'eclipse_fang' || kind === 'eclipse_judgment';
 
 export const ELEMENT_PALETTES = {
   Fire:      { core: '#fffbeb', mid: '#fb923c', dark: '#dc2626', glow: '#f97316', label: '🔥 Fire — เสาเพลิงสุริยคราส' },
@@ -92,22 +94,24 @@ export class BattleVfxEngine {
   playElementSkill(element, ax, ay, tx, ty, onImpact, meta = {}) {
     const pal = ELEMENT_PALETTES[element] || ELEMENT_PALETTES.Fire;
     const power = Number(meta.power || 60);
+    const vfxPower = skillVfxPower(power);
     const isUltimate = power >= 85;
     if (this.onSfx) this.onSfx(element);
 
     // Caster charge shockwave + rising sparks
-    this.spawnShockwave(ax, ay + 24, pal.mid, isUltimate ? 95 : 68, 0.34, 0.42, 4);
+    this.spawnShockwave(ax, ay + 24, pal.mid, (isUltimate ? 95 : 68) * (0.74 + 0.43 * vfxPower), 0.34, 0.42, 4);
     this.spawnParticles(ax, ay + 12, isUltimate ? 18 : 11, [pal.core, pal.mid, pal.glow], {
       gravity: -160, biasY: -60, minSpd: 40, maxSpd: 140, life: 0.42, spreadX: 44,
     });
-    if (isUltimate) this.cinematicDim = 0.44;
+    if (isUltimate) this.cinematicDim = 0.35 + 0.15 * vfxPower;
 
     this.effects.push({
       type: 'element',
+      vfxPower,
       element,
       pal,
       ax, ay, tx, ty,
-      scale: isUltimate ? 1.28 : 1.0,
+      scale: (isUltimate ? 1.28 : 1.0) * (0.80 + 0.40 * vfxPower),
       isUltimate,
       age: 0,
       duration: element === 'Lightning' || element === 'Light' ? 0.78 : 0.92,
@@ -179,14 +183,16 @@ export class BattleVfxEngine {
   /** High-impact anime twin cross-slash + shockwave for Physical / Neutral moves! */
   playPhysicalSlash(tx, ty, onImpact, meta = {}) {
     const power = Number(meta.power || 50);
+    const vfxPower = skillVfxPower(power);
     const isHeavy = power >= 75;
     if (this.onSfx) this.onSfx('Physical');
     if (isHeavy) this.cinematicDim = 0.32;
     this.effects.push({
       type: 'slash',
+      vfxPower,
       tx, ty,
       isHeavy,
-      scale: isHeavy ? 1.25 : 1.0,
+      scale: (isHeavy ? 1.25 : 1.0) * (0.84 + 0.34 * vfxPower),
       age: 0,
       duration: 0.56,
       impacted: false,
@@ -223,6 +229,8 @@ export class BattleVfxEngine {
     const sigCfg = meta.skillId ? SIGNATURE_VFX_CONFIG[meta.skillId] : null;
     const pal = (sigCfg && sigCfg.pal) || ELEMENT_PALETTES[element] || ELEMENT_PALETTES.Neutral;
     const power = Number(meta.power || 60);
+    const vfxPower = skillVfxPower(power);
+    const bespokeEclipse = isBespokeEclipse(sigCfg?.kind);
     const isSignature = Boolean(sigCfg) || String(meta.skillId || '').startsWith('domain_') || String(meta.skillId || '').startsWith('sig_');
     const isUltimate = power >= 95 || isSignature;
     const archetype = this.resolveSkillArchetype(meta, element);
@@ -230,11 +238,11 @@ export class BattleVfxEngine {
     if (this.onSfx) this.onSfx(element === 'Neutral' ? 'Physical' : element);
 
     // Caster charge shockwave + rising sparks
-    this.spawnShockwave(ax, ay + 24, pal.mid, isUltimate ? 108 : 68, 0.34, 0.42, 4);
+    this.spawnShockwave(ax, ay + 24, pal.mid, (isUltimate ? 108 : 68) * (bespokeEclipse ? 1 : 0.72 + 0.48 * vfxPower), 0.34, 0.42, 4);
     this.spawnParticles(ax, ay + 12, isUltimate ? 22 : 11, [pal.core, pal.mid, pal.glow], {
       gravity: -160, biasY: -60, minSpd: 40, maxSpd: 140, life: 0.42, spreadX: 44,
     });
-    if (isUltimate) this.cinematicDim = 0.50;
+    if (isUltimate) this.cinematicDim = bespokeEclipse ? 0.50 : 0.38 + 0.18 * vfxPower;
 
     // Dramatic Anime Cut-In Skill Name Banner for high-power / Domain / Signature moves!
     if ((isSignature || power >= 85) && (meta.skillNameTh || meta.skillName)) {
@@ -253,10 +261,11 @@ export class BattleVfxEngine {
       this.effects.push({
         type: 'signature',
         kind: sigCfg.kind,
+        vfxPower,
         element,
         pal,
         ax, ay, tx, ty,
-        scale: 1.32,
+        scale: 1.32 * (bespokeEclipse ? 1 : 0.88 + 0.25 * vfxPower),
         isUltimate: true,
         age: 0,
         duration: sigCfg.duration || 1.0,
@@ -278,12 +287,13 @@ export class BattleVfxEngine {
     };
     this.effects.push({
       type: 'archetype',
+      vfxPower,
       archetype,
       skillKey: `${meta.skillId || ''} ${meta.skillName || ''} ${meta.skillNameTh || ''}`.toLowerCase(),
       element,
       pal,
       ax, ay, tx, ty,
-      scale: isUltimate ? 1.30 : (power >= 75 ? 1.12 : 1.0),
+      scale: (isUltimate ? 1.30 : (power >= 75 ? 1.12 : 1.0)) * (0.76 + 0.49 * vfxPower),
       isUltimate,
       age: 0,
       duration: isUltimate ? 0.96 : 0.82,
@@ -468,9 +478,10 @@ export class BattleVfxEngine {
 
   _spawnImpactBurst(fx) {
     if (fx.type === 'slash') {
-      const mult = fx.isHeavy ? 1.35 : 1.0;
+      const level = fx.vfxPower ?? 0.5;
+      const mult = (fx.isHeavy ? 1.35 : 1.0) * (0.72 + 0.53 * level);
       this.triggerShake(9 * mult, 0.24);
-      this.triggerFlash('#fff0ce', fx.isHeavy ? 0.29 : 0.17);
+      this.triggerFlash(level >= 0.8 ? '#ffffff' : '#fff0ce', 0.11 + 0.30 * level);
       this.spawnShockwave(fx.tx, fx.ty, '#fde047', 110 * mult, 0.34, 0.85, 5);
       this.spawnShockwave(fx.tx, fx.ty + 34, '#fb923c', 95 * mult, 0.40, 0.38, 3);
       this.spawnParticles(fx.tx, fx.ty, fx.isHeavy ? 32 : 22, ['#ffffff', '#fde047', '#fb923c'], {
@@ -483,8 +494,9 @@ export class BattleVfxEngine {
     const cols = [pal.core, pal.mid, pal.glow, pal.dark];
     const cnt = isUltimate ? 44 : 30;
 
-    const preserveEclipse = fx.kind === 'eclipse_fang' || fx.kind === 'eclipse_judgment';
-    const flashMix = preserveEclipse ? 1 : isUltimate ? 0.76 : 0.54;
+    const preserveEclipse = isBespokeEclipse(fx.kind);
+    const level = fx.vfxPower ?? 0.5;
+    const flashMix = preserveEclipse ? 1 : 0.38 + 0.62 * level;
 
     // Preserve the two bespoke eclipses' impact mix. Other effects have
     // shallower/richer silhouettes so the shared rings don't all look alike.
@@ -500,6 +512,11 @@ export class BattleVfxEngine {
     } else {
       this.spawnShockwave(tx, ty, pal.glow, 103 * scale, 0.34, 0.66, isUltimate ? 5 : 3);
       this.spawnShockwave(tx, ty + 35, pal.mid, 127 * scale, 0.42, 0.30, 3);
+    }
+
+    // Finishers get a broad, thin after-ring, not additional full-screen flashes.
+    if (!preserveEclipse && level >= 0.8) {
+      this.spawnShockwave(tx, ty + 38, pal.core, (135 + 29 * level) * scale, 0.49, 0.25, 2.5);
     }
 
     if (element === 'Fire') {
@@ -613,7 +630,7 @@ export class BattleVfxEngine {
       else if (fx.type === 'capture') this._drawCaptureFx(fx);
 
       // Bespoke eclipse effects already carry their own tuned accents.
-      if (fx.kind === 'eclipse_fang' || fx.kind === 'eclipse_judgment') continue;
+      if (isBespokeEclipse(fx.kind)) continue;
       if (fx.type === 'element' || fx.type === 'archetype' || fx.type === 'signature' || fx.type === 'support'
           || (fx.type === 'slash' && fx.impacted)) {
         drawElementalAccent(ctx, fx, fx.pal || ELEMENT_PALETTES.Neutral);
@@ -695,12 +712,17 @@ export class BattleVfxEngine {
   }
 
   // A small colored core and a soft perimeter preserve the target silhouette.
-  _drawSkillHalo(x, y, r, pal, strength) {
+  _drawSkillHalo(x, y, r, pal, strength, powerLevel = 0.5) {
     if (r <= 0 || strength <= 0) return;
     const { ctx } = this;
+    const finisher = Math.max(0, (powerLevel - 0.55) / 0.45);
     ctx.save();
-    ctx.globalAlpha = Math.min(1, strength) * 0.45;
-    this._drawGlowOrb(x, y, r, pal.glow, pal.mid, pal.dark);
+    ctx.globalAlpha = Math.min(1, strength) * (0.28 + 0.59 * powerLevel);
+    this._drawGlowOrb(x, y, r * (0.90 + 0.26 * powerLevel), finisher > 0.55 ? pal.core : pal.glow, pal.mid, pal.dark);
+    if (finisher > 0) {
+      ctx.globalAlpha *= finisher * 0.64;
+      this._drawGlowOrb(x, y, r * 0.38, '#ffffff', pal.core, pal.mid);
+    }
     ctx.restore();
   }
 
@@ -1140,7 +1162,7 @@ export class BattleVfxEngine {
       };
       drawJaw(true);
       drawJaw(false);
-      if (fx.impacted) this._drawSkillHalo(tx, ty, 53 * scale, pal, alpha * 0.63);
+      if (fx.impacted) this._drawSkillHalo(tx, ty, 53 * scale, pal, alpha * 0.63, fx.vfxPower);
     } else if (archetype === 'claw') {
       // Triple Curved Elemental Claw / Blade Tears!
       const sp = Math.min(1, age / 0.36);
@@ -1221,7 +1243,7 @@ export class BattleVfxEngine {
         ctx.stroke();
       }
       ctx.restore();
-      if (fx.impacted) this._drawSkillHalo(tx, ty, (48 + release * 14) * scale, pal, alpha);
+      if (fx.impacted) this._drawSkillHalo(tx, ty, (48 + release * 14) * scale, pal, alpha, fx.vfxPower);
     } else if (archetype === 'rush') {
       // High-Speed Dash Comet / Sky-Dive Impact!
       const isDive = /(dive|โฉบ|เวหา)/.test(fx.skillKey || '');
@@ -1256,7 +1278,7 @@ export class BattleVfxEngine {
         const pT = (age - fx.impactAt) / (duration - fx.impactAt);
         const alpha = Math.max(0, 1 - pT);
         ctx.globalAlpha = alpha;
-        this._drawSkillHalo(tx, ty, (62 + pT * 32) * scale, pal, alpha);
+        this._drawSkillHalo(tx, ty, (62 + pT * 32) * scale, pal, alpha, fx.vfxPower);
       }
     } else if (archetype === 'drain') {
       // Strike target then SIPHON 7 glowing life orbs back to attacker!
@@ -1298,12 +1320,12 @@ export class BattleVfxEngine {
       const alpha = Math.max(0, 1 - pT * 0.92);
       ctx.globalAlpha = alpha;
       this._drawMagicCircle(tx, ty + 40, (68 + pT * 68) * scale, pal.mid, -age * 6, alpha, 0.38);
-      this._drawSkillHalo(tx, ty, (44 + Math.sin(Math.min(1, pT * 1.15) * Math.PI) * 86) * scale, pal, alpha);
+      this._drawSkillHalo(tx, ty, (44 + Math.sin(Math.min(1, pT * 1.15) * Math.PI) * 86) * scale, pal, alpha, fx.vfxPower);
       // 8 radiating starburst beams
       for (let r = 0; r < 8; r++) {
         const a = (r / 8) * Math.PI * 2 + age * 2;
         const reach = Math.max(0, Math.min(1, pT * 1.22 - (r % 3) * 0.09));
-        const len = (39 + reach * (85 + (r % 2) * 21)) * scale;
+        const len = (39 + reach * (72 + (fx.vfxPower ?? 0.5) * 47 + (r % 2) * 21)) * scale;
         const start = len * (0.29 + 0.38 * reach);
         ctx.globalAlpha = alpha * (r % 2 === 0 ? 0.85 : 0.63);
         ctx.strokeStyle = r % 2 === 0 ? pal.core : pal.mid;
@@ -1370,7 +1392,7 @@ export class BattleVfxEngine {
         ctx.lineTo(tx, ty);
         ctx.stroke();
       }
-      if (fx.impacted) this._drawSkillHalo(tx, ty, 63 * scale, pal, alpha * 0.82);
+      if (fx.impacted) this._drawSkillHalo(tx, ty, 63 * scale, pal, alpha * 0.82, fx.vfxPower);
     } else if (archetype === 'frost_bloom') {
       // Expanding 8-Petal Crystalline Ice Lotus Bloom!
       const alpha = Math.sin(t * Math.PI);

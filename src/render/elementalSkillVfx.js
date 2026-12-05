@@ -1,6 +1,13 @@
 // Local elemental accents for the battle canvas. These draw only; they never
 // own impact callbacks, timers, combat state or full-screen flashes.
 const TAU = Math.PI * 2;
+
+// Visual intensity only. Power still goes through the existing battle and
+// timing paths; Status effects without attack power retain their own cues.
+export function skillVfxPower(power) {
+  const value = Number(power);
+  return Math.max(0, Math.min(1, ((Number.isFinite(value) ? value : 60) - 30) / 100));
+}
 const PROFILE = {
   // count, spread, lift, turn, end fall
   Fire:      [10, 78, 50, 0.65, 20],
@@ -105,8 +112,11 @@ export function drawElementalAccent(ctx, fx, pal) {
   if (!Number.isFinite(x) || !Number.isFinite(y)) return;
   const signature = fx.type === 'signature';
   const scale = fx.scale || 1;
-  const high = fx.isUltimate && !signature;
-  const n = charging ? Math.min(4, count) : support ? Math.min(6, count) : high ? count + 1 : count;
+  const powerLevel = fx.vfxPower ?? 0.5;
+  const punch = 0.72 + 0.46 * powerLevel;
+  const n = charging ? Math.min(3 + Math.round(powerLevel * 2), count)
+    : support ? Math.min(6, count)
+    : Math.max(4, Math.round(count * (0.66 + powerLevel * (signature ? 0.48 : 0.65))));
   const seed = Number.isFinite(fx.seed) ? fx.seed : x * 0.075 + y * 0.035;
   const orbit = charging || support;
   const fastFall = element === 'Water' || element === 'Earth' || element === 'Ice';
@@ -122,7 +132,7 @@ export function drawElementalAccent(ctx, fx, pal) {
     const q = 1 - (1 - progress) ** (element === 'Earth' ? 2.7 : 2.0);
     const a = seed + i * TAU / n + progress * (orbit ? 1.55 : turn) + (variant - 0.5) * 0.44;
     const distance = charging ? 38 - q * 28 : support ? 31 + q * 18 : 14 + q * (spread + 19);
-    const length = distance * (0.68 + variant * 0.40) * scale;
+    const length = distance * (0.68 + variant * 0.40) * scale * (support ? 1 : punch);
     const bob = Math.sin(progress * TAU + i * 1.7);
     let h;
     if (charging) h = -(1 - progress) * lift * 0.22;
@@ -132,10 +142,10 @@ export function drawElementalAccent(ctx, fx, pal) {
     else h = -Math.sin(Math.PI * progress) * lift + progress ** 2 * fall + bob * 4;
     const px = x + Math.cos(a) * length;
     const py = y + Math.sin(a) * length * (support ? 0.33 : 0.46) + h * scale;
-    const s = (4.6 + variant * 5.9) * scale * (orbit ? 0.80 : 1 - progress * 0.52);
+    const s = (4.6 + variant * 5.9) * scale * (orbit ? 0.80 : (1 - progress * 0.52) * punch);
     const onset = Math.min(1, progress / (element === 'Lightning' ? 0.05 : 0.12));
     const fade = orbit ? Math.sin(progress * Math.PI) ** 1.1 * (support ? 0.76 : 0.66)
-      : onset * (1 - progress) ** 1.25 * (signature ? 0.70 : 0.96);
+      : onset * (1 - progress) ** 1.25 * (signature ? 0.63 + powerLevel * 0.28 : 0.66 + powerLevel * 0.34);
     ctx.save();
     ctx.globalAlpha = fade * (0.71 + variant * 0.29);
     ctx.translate(Math.round(px / 2) * 2, Math.round(py / 2) * 2);
