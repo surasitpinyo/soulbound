@@ -97,6 +97,24 @@ function drawJawPair(ctx, tx, ty, gap, s, fillCol, edgeCol, count = 5) {
   }
 }
 
+// Layered columns taper into a tip and curl with the cast, rather than
+// holding the same hard rectangular silhouette at every point in the frame.
+function drawEnergyColumn(ctx, x, top, base, width, bend, pal) {
+  if (width <= 0 || base <= top) return;
+  const h = base - top;
+  for (let i = 0; i < 3; i++) {
+    const w = width * (i === 0 ? 1 : i === 1 ? 0.65 : 0.24);
+    ctx.fillStyle = i === 0 ? pal.dark : i === 1 ? pal.mid : pal.core;
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.bezierCurveTo(x + bend + w, top + h * 0.32, x - bend + w, base - h * 0.3, x + w * 0.68, base);
+    ctx.lineTo(x - w * 0.68, base);
+    ctx.bezierCurveTo(x - bend - w, base - h * 0.3, x + bend - w, top + h * 0.32, x, top);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+
 function drawJaggedBolt(ctx, x1, y1, x2, y2, seed, jitter, width, col) {
   ctx.strokeStyle = col;
   ctx.lineWidth = width;
@@ -198,10 +216,15 @@ export function drawSignatureVfx(eng, fx) {
       for (let i = -1; i <= 1; i++) {
         const px = tx + i * 44 * scale;
         const h = (145 - Math.abs(i) * 28) * Math.sin(Math.min(1, t * 1.4) * Math.PI) * scale;
-        ctx.fillStyle = pal.mid;
-        ctx.fillRect(px - 14 * scale, ty + 36 - h, 28 * scale, h);
-        ctx.fillStyle = pal.core;
-        ctx.fillRect(px - 5 * scale, ty + 36 - h, 10 * scale, h);
+        const base = ty + 36;
+        drawEnergyColumn(ctx, px, base - h, base, 19 * scale, Math.sin(age * 12 + i) * 17 * scale, pal);
+        if (h > 28) {
+          ctx.strokeStyle = pal.glow;
+          ctx.lineWidth = 2 * scale;
+          ctx.beginPath();
+          ctx.ellipse(px, base - h * 0.2, 20 * scale, 6 * scale, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
       break;
     }
@@ -250,9 +273,7 @@ export function drawSignatureVfx(eng, fx) {
         const px = tx + (i - 1.5) * 40 * scale;
         const topY = ty - 150 + (1 - u) * -80;
         const h = 190 * Math.sin(u * Math.PI * 0.85);
-        ctx.fillStyle = pal.dark; ctx.fillRect(px - 13, topY, 26, h);
-        ctx.fillStyle = pal.mid;  ctx.fillRect(px - 7, topY, 14, h);
-        ctx.fillStyle = pal.core; ctx.fillRect(px - 3, topY, 6, h);
+        drawEnergyColumn(ctx, px, topY, topY + h, 22 * scale * Math.sin(u * Math.PI * 0.83), Math.sin(age * 19 + i) * 12 * scale, pal);
       }
       break;
     }
@@ -373,9 +394,9 @@ export function drawSignatureVfx(eng, fx) {
     case 'radiance_pillar': {
       ctx.globalAlpha = fade;
       const bw = 42 * scale * Math.sin(Math.min(1, t * 1.4) * Math.PI);
-      ctx.fillStyle = pal.mid; ctx.fillRect(tx - bw, 0, bw * 2, ty + 48);
-      ctx.fillStyle = pal.core; ctx.fillRect(tx - bw * 0.45, 0, bw * 0.9, ty + 48);
-      ctx.fillRect(tx - 88 * scale, ty - 28, 176 * scale, 16 * fade);
+      drawEnergyColumn(ctx, tx, -32 * scale, ty + 48, bw, 0, pal);
+      drawStar(ctx, tx, ty - 20, 4, 84 * scale * fade, Math.max(0.1, 8 * scale * fade), 0);
+      ctx.fillStyle = pal.core; ctx.fill();
       for (let h = 0; h < 3; h++) {
         ctx.strokeStyle = h === 0 ? pal.core : pal.glow; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.ellipse(tx, ty - 75 + h * 36, (52 - h * 10) * scale, 14, 0, 0, Math.PI * 2); ctx.stroke();
@@ -444,9 +465,16 @@ export function drawSignatureVfx(eng, fx) {
         ctx.beginPath(); ctx.ellipse(tx, ty - 14, (32 + i * 24) * scale * tr, (16 + i * 10) * scale * tr, 0, 0, Math.PI * 2); ctx.stroke();
       }
       for (let i = -2; i <= 2; i++) {
-        const h = (88 - Math.abs(i) * 14) * Math.min(1, t * 2) * scale;
-        ctx.fillStyle = pal.dark; ctx.fillRect(tx + i * 26 - 10, ty + 46 - h, 20, h);
-        ctx.strokeStyle = pal.mid; ctx.lineWidth = 2; ctx.strokeRect(tx + i * 26 - 10, ty + 46 - h, 20, h);
+        const lift = 1 - (1 - Math.min(1, Math.max(0, tr * 1.35 - Math.abs(i) * 0.14))) ** 3;
+        const h = (88 - Math.abs(i) * 14) * lift * scale;
+        const x = tx + i * 26 * scale;
+        const y = ty + 46;
+        const w = 12 * scale;
+        ctx.fillStyle = pal.dark; ctx.strokeStyle = pal.mid; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x - w, y); ctx.lineTo(x - w * 0.76, y - h * 0.62);
+        ctx.lineTo(x + i * 3, y - h); ctx.lineTo(x + w * 0.68, y - h * 0.46);
+        ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill(); ctx.stroke();
       }
       break;
     }
@@ -456,8 +484,11 @@ export function drawSignatureVfx(eng, fx) {
       ctx.globalAlpha = fade;
       eng._drawMagicCircle(tx, ty + 44, 96 * scale, pal.glow, age * 6, fade, 0.34);
       const w = 52 * scale * Math.sin(Math.min(1, t * 1.4) * Math.PI);
-      ctx.fillStyle = pal.mid; ctx.fillRect(tx - w, ty - 160, w * 2, 206);
-      ctx.fillStyle = pal.core; ctx.fillRect(tx - w * 0.4, ty - 160, w * 0.8, 206);
+      const base = ty + 46;
+      for (let i = -1; i <= 1; i++) {
+        const crest = (145 + (i === 0 ? 61 : 0)) * scale * Math.min(1, tr * 1.2);
+        drawEnergyColumn(ctx, tx + i * w * 0.7, base - crest, base, w * (i === 0 ? 0.78 : 0.44), Math.sin(age * 12 + i * 1.8) * w * 0.4, pal);
+      }
       break;
     }
 
@@ -483,7 +514,7 @@ export function drawSignatureVfx(eng, fx) {
         eng._drawMagicCircle(tx, ty, (42 + i * 22) * scale, col, age * (i % 2 === 0 ? 4 : -4), fade * 0.85, 0.72);
       });
       const bw = 38 * scale * Math.sin(Math.min(1, t * 1.35) * Math.PI);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(tx - bw, 0, bw * 2, ty + 55);
+      drawEnergyColumn(ctx, tx, -28 * scale, ty + 55, bw, Math.sin(age * 7) * 6 * scale, pal);
       drawStar(ctx, tx, ty, 8, (92 * scale * fade), (28 * scale * fade), age * 3);
       ctx.fillStyle = pal.mid; ctx.fill();
       break;
@@ -1047,7 +1078,7 @@ export function drawSignatureVfx(eng, fx) {
       ctx.fillStyle = pal.glow; ctx.fillRect(tx - 38 * scale, sy - 96 * scale, 76 * scale, 12 * scale);
       ctx.fillRect(tx - 6 * scale, sy - 124 * scale, 12 * scale, 30 * scale);
       if (fx.impacted) {
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(tx - 12 * scale * fade, 0, 24 * scale * fade, ty + 64);
+        drawEnergyColumn(ctx, tx, -20 * scale, ty + 64, 19 * scale * fade, 0, pal);
       }
       break;
     }
