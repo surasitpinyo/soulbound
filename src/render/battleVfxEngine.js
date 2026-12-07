@@ -96,7 +96,7 @@ export class BattleVfxEngine {
     const power = Number(meta.power || 60);
     const vfxPower = skillVfxPower(power);
     const isUltimate = power >= 85;
-    if (this.onSfx) this.onSfx(element);
+    if (meta.playCastSound !== false) this.onSfx?.(element);
 
     // Caster charge shockwave + rising sparks
     this.spawnShockwave(ax, ay + 24, pal.mid, (isUltimate ? 95 : 68) * (0.74 + 0.43 * vfxPower), 0.34, 0.42, 4);
@@ -235,7 +235,9 @@ export class BattleVfxEngine {
     const isUltimate = power >= 95 || isSignature;
     const archetype = this.resolveSkillArchetype(meta, element);
 
-    if (this.onSfx) this.onSfx(element === 'Neutral' ? 'Physical' : element);
+    if (meta.playCastSound !== false && archetype !== 'element_default') {
+      this.onSfx?.(element === 'Neutral' ? 'Physical' : element);
+    }
 
     // Caster charge shockwave + rising sparks
     this.spawnShockwave(ax, ay + 24, pal.mid, (isUltimate ? 108 : 68) * (bespokeEclipse ? 1 : 0.72 + 0.48 * vfxPower), 0.34, 0.42, 4);
