@@ -322,128 +322,118 @@ export function awakenMonsterStar(save, mon, registry, progression) {
  * layer = 'back' (drawn behind monster) | 'front' (drawn in front of monster)
  */
 export function renderAwakenStarAura(ctx, cx, baseY, drawW, drawH, stars, t, layer = 'back') {
-  const s = Math.max(0, Math.min(MAX_AWAKEN_STARS, Number(stars || 0)));
-  if (s <= 0) return;
-  const meta = STAR_AURA_META[s];
-  if (!meta) return;
-
-  const rx = Math.max(38, drawW * 0.44);
-  const ry = Math.max(12, rx * 0.27);
-  const bodyCy = baseY - drawH * 0.46;
-  const pulse = 0.85 + 0.15 * Math.sin(t * (2.5 + s * 0.6));
+  const s = Math.floor(Math.max(0, Math.min(MAX_AWAKEN_STARS, Number(stars) || 0)));
+  if (!s || drawW <= 0 || drawH <= 0) return;
+  const ink = [
+    null, ['#237cc6','#5ddcff','#d9faff'], ['#138455','#4be6a3','#d5ffae'],
+    ['#7138cb','#d184ff','#ffd4f6'], ['#b55412','#ffb94d','#fff3b6'],
+    ['#7050da','#86d9ff','#ffefae','#e7a2ff'],
+  ][s];
+  const tau = Math.PI * 2;
+  const u = Math.min(drawW, drawH) / 180;
+  const opacity = ctx.globalAlpha;
+  const pulse = .90 + .10 * Math.sin(t * 2.1);
 
   ctx.save();
+  ctx.translate(cx, baseY);
+  ctx.scale(u, u);
+  ctx.setLineDash([]);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  function ellipse(x,y,rx,ry,rot,start,end,color,width,alpha) {
+    ctx.globalAlpha = opacity * alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath(); ctx.ellipse(x,y,rx,ry,rot,start,end); ctx.stroke();
+  }
+  function gem(x,y,r,color,alpha,rot=0) {
+    ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+    ctx.globalAlpha = opacity * alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(r*.48,0); ctx.lineTo(0,r);
+    ctx.lineTo(-r*.48,0); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function glow(y,rx,ry,alpha) {
+    ctx.save(); ctx.translate(0,y); ctx.scale(1,ry/rx);
+    const g=ctx.createRadialGradient(0,0,0,0,0,rx);
+    g.addColorStop(0,ink[1]+'65'); g.addColorStop(.54,ink[0]+'38'); g.addColorStop(1,ink[0]+'00');
+    ctx.globalAlpha=opacity*alpha; ctx.fillStyle=g;
+    ctx.fillRect(-rx,-rx,2*rx,2*rx); ctx.restore();
+  }
+  function sweep(rx,ry,y,rot,a,span,color,weight,alpha) {
+    // Thin, tapered comet trail with a crisp bright head.
+    for(let k=0;k<8;k++) {
+      const i=k/8;
+      ellipse(0,y,rx,ry,rot,a+span*i,a+span*(k+1)/8+.008,color,
+        weight*(.30+.70*i),alpha*i*i);
+    }
+    const q=a+span, x=rx*Math.cos(q), z=ry*Math.sin(q);
+    gem(x*Math.cos(rot)-z*Math.sin(rot),y+x*Math.sin(rot)+z*Math.cos(rot),weight*1.55,ink[2],alpha,.45);
+  }
+  const r = 66 + s * 4;
+  const ry = 12 + s * 1.45;
   if (layer === 'back') {
-    // 1. Radiant ground aura glow
-    const grad = ctx.createRadialGradient(cx, baseY, 4, cx, baseY, rx * (1.05 + s * 0.08));
-    grad.addColorStop(0, meta.glow);
-    grad.addColorStop(0.65, s >= 4 ? 'rgba(251,191,36,0.20)' : 'rgba(56,189,248,0.12)');
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.ellipse(cx, baseY, rx * (1.1 + s * 0.08), ry * (1.25 + s * 0.08), 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 2. Ground rune ring(s) — upgrades from 1 ring (★1) -> 2 rings (★2-3) -> triple celestial rings (★4-5)
-    ctx.strokeStyle = meta.primary;
-    ctx.lineWidth = s >= 4 ? 2.4 : 1.7;
-    ctx.globalAlpha = 0.65 * pulse;
-    ctx.beginPath();
-    ctx.ellipse(cx, baseY, rx, ry, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    if (s >= 2) {
-      ctx.strokeStyle = meta.secondary;
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([7, 5]);
-      ctx.lineDashOffset = -t * (24 + s * 6);
-      ctx.beginPath();
-      ctx.ellipse(cx, baseY, rx * 1.18, ry * 1.18, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // 3. ★3+ Arcane / Solar Flame Halo behind body
-    if (s >= 3) {
-      const haloR = Math.max(drawW, drawH) * (s === 5 ? 0.56 : s === 4 ? 0.48 : 0.42);
-      const bodyGrad = ctx.createRadialGradient(cx, bodyCy, haloR * 0.15, cx, bodyCy, haloR);
-      if (s === 5) {
-        const hue = (t * 70) % 360;
-        bodyGrad.addColorStop(0, 'rgba(255,255,255,0.42)');
-        bodyGrad.addColorStop(0.45, `hsla(${hue}, 95%, 68%, 0.34)`);
-        bodyGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      } else {
-        bodyGrad.addColorStop(0, meta.glow);
-        bodyGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    glow(-1,r+13,ry*2.25,pulse);
+    ellipse(0,0,r,ry,0,0,tau,ink[0],5,.28);
+    ellipse(0,0,r,ry,0,0,tau,ink[1],1.05,.51);
+    if (s>=2) ellipse(0,0,r-7,ry-3,0,0,tau,ink[2],.6,.33);
+    sweep(r,ry,0,0,t*.9+2,1.5,ink[1],2.4,.8);
+    if(s>=2) sweep(r-7,ry-3,0,0,-t*.63,1.2,ink[2],1.7,.75);
+    if(s>=3) glow(-54,87,79,pulse*.90);
+    if(s===2 || s===3) {
+      // A flowing leaf (★2) or lick of flame (★3) on either flank.
+      for (const side of [-1,1]) {
+        const h=s===2?48:91, d=side*(2+Math.sin(t*2.4+side)*3);
+        const g=ctx.createLinearGradient(0,0,0,-h);
+        g.addColorStop(0,ink[0]+'00'); g.addColorStop(.36,ink[1]+'af');
+        g.addColorStop(.72,ink[2]+'ae'); g.addColorStop(1,ink[1]+'00');
+        ctx.save(); ctx.scale(side,1); ctx.globalAlpha=opacity*.86;
+        ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(44,-1);
+        ctx.bezierCurveTo(80,-h*.20,91+d,-h*.58,67+d,-h);
+        ctx.bezierCurveTo(100+d,-h*.60,85,-h*.32,54,-2);
+        ctx.closePath(); ctx.fill(); ctx.restore();
       }
-      ctx.globalAlpha = 0.85 * pulse;
-      ctx.fillStyle = bodyGrad;
-      ctx.beginPath();
-      ctx.arc(cx, bodyCy, haloR, 0, Math.PI * 2);
-      ctx.fill();
     }
-
-    // 4. ★4-★5 Rotating Sacred Halo Ring behind monster
-    if (s >= 4) {
-      const ringR = Math.max(drawW, drawH) * (s === 5 ? 0.46 : 0.39);
-      ctx.save();
-      ctx.translate(cx, bodyCy);
-      ctx.rotate(t * (s === 5 ? 0.9 : 0.55));
-      ctx.strokeStyle = s === 5 ? '#fef08a' : meta.primary;
-      ctx.lineWidth = s === 5 ? 2.4 : 1.8;
-      ctx.globalAlpha = 0.72 * pulse;
-      ctx.beginPath();
-      ctx.arc(0, 0, ringR, 0, Math.PI * 2);
-      ctx.stroke();
-      // Rune spokes
-      const spokes = s === 5 ? 8 : 6;
-      for (let i = 0; i < spokes; i++) {
-        const ang = (Math.PI * 2 * i) / spokes;
-        ctx.beginPath();
-        ctx.moveTo(Math.cos(ang) * (ringR - 6), Math.sin(ang) * (ringR - 6));
-        ctx.lineTo(Math.cos(ang) * (ringR + 8), Math.sin(ang) * (ringR + 8));
-        ctx.stroke();
+    if(s===4) {
+      glow(-59,99,87,.80*pulse);
+      const y=-61,R=72;
+      ellipse(0,y,R,R,0,0,tau,ink[0],7,.23);
+      ellipse(0,y,R,R,0,0,tau,ink[1],1.65,.86);
+      ellipse(0,y,R-6,R-6,0,0,tau,ink[2],.7,.48);
+      for(let i=0;i<12;i++) {
+        const q=t*.22+tau*i/12;
+        gem(Math.cos(q)*(R+7),y+Math.sin(q)*(R+7),i%3===0?7:3,ink[i%3===0?2:1],.86,q+Math.PI/2);
       }
-      ctx.restore();
     }
-
-    // 5. ★5 Celestial Shimmering Light Pillar
-    if (s >= 5) {
-      const pilW = drawW * 0.72;
-      const pilGrad = ctx.createLinearGradient(cx, baseY, cx, baseY - drawH * 1.25);
-      pilGrad.addColorStop(0, 'rgba(254,240,138,0.28)');
-      pilGrad.addColorStop(0.5, 'rgba(103,232,249,0.16)');
-      pilGrad.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = pilGrad;
-      ctx.fillRect(cx - pilW / 2, baseY - drawH * 1.25, pilW, drawH * 1.25);
-    }
-  } else {
-    // FRONT LAYER: rising glowing motes, energy wisps & orbiting stars
-    const count = 4 + s * 3;
-    for (let i = 0; i < count; i++) {
-      const phase = ((t * (0.55 + s * 0.14) + i / count) % 1);
-      const angle = (i * 2.39996) + t * (1.2 + s * 0.25);
-      const px = cx + Math.cos(angle) * rx * (0.85 - phase * 0.35);
-      const py = baseY - phase * (drawH * (0.95 + s * 0.08));
-      const alpha = Math.sin(phase * Math.PI) * (0.55 + s * 0.08);
-      const size = (s >= 4 ? 3.2 : 2.2) * (1 - phase * 0.35);
-
-      ctx.globalAlpha = Math.max(0, alpha);
-      ctx.fillStyle = (s === 5 && i % 3 === 0) ? '#ffffff' : (i % 2 === 0 ? meta.primary : meta.secondary);
-      if (s >= 4 && i % 2 === 0) {
-        // 4-point diamond star spark
-        ctx.beginPath();
-        ctx.moveTo(px, py - size * 1.6);
-        ctx.lineTo(px + size * 0.65, py);
-        ctx.lineTo(px, py + size * 1.6);
-        ctx.lineTo(px - size * 0.65, py);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.arc(px, py, size, 0, Math.PI * 2);
-        ctx.fill();
+    if(s===5) {
+      const y=-62;
+      glow(y,105,87,pulse);
+      ellipse(0,y,80,80,0,0,tau,ink[0],1,.42);
+      for(let i=0;i<2;i++) {
+        const rot=(i?1:-1)*.67 + Math.sin(t*.55)*.16;
+        const c=i?ink[3]:ink[1];
+        ellipse(0,y,93,61,rot,0,tau,c,4,.15);
+        ellipse(0,y,93,61,rot,0,tau,c,1,.55);
+        sweep(93,61,y,rot,(i?-1:1)*t*.42+i*2.55,2.15,c,3.2,.91);
       }
+      for(let i=0;i<6;i++) {
+        const a=t*.14+i*tau/6;
+        gem(Math.cos(a)*82,y+Math.sin(a)*82, i%3===0?6:3.5,ink[2],.82,a+Math.PI/2);
+      }
+    }
+  } else if(layer === 'front') {
+    // Front details stay at the feet and sides. No full-sprite overlay.
+    ellipse(0,0,r,ry,0,.15,Math.PI-.15,ink[2],s>=4?1.25:.75,.56*pulse);
+    const count=4+s*2;
+    for(let i=0;i<count;i++) {
+      const phase=((t*(.32+s*.033)+i*.6180339)%1+1)%1;
+      const side=i%2?-1:1;
+      const x=side*(r*(.58+((i*13)%7)*.056)+Math.sin(t*1.65+i)*10);
+      const y=4-phase*(25+s*15);
+      const a=Math.sin(Math.PI*phase)**1.35*.84;
+      const d=(1.4+(i%3)*.6+s*.17)*(1-.33*phase);
+      gem(x,y,d*1.8,i%3===0?ink[2]:ink[1],a,i%4===0?.45:0);
     }
   }
   ctx.restore();
