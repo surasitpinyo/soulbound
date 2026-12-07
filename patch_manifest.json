@@ -1,9 +1,9 @@
 {
-  "version": "1.16.14",
-  "buildTime": "2026-12-07T15:27:04Z",
-  "notes": "ปรับเสียง UI 6 แบบ และเสียงโจมตี 14 แบบให้แหลมน้อยลง แยกเสียงตามธาตุและแรงปะทะ โดยคงเพลงเดิม",
-  "fileCount": 1706,
-  "totalBytes": 112563654,
+  "version": "1.16.15",
+  "buildTime": "2026-12-07T15:55:15Z",
+  "notes": "เพิ่มอนิเมชันตราพันธสัญญาเรียกคู่หูตอนเปิดฉากสู้ รองรับศึกเดี่ยว ศึกคู่ และโหมดลดการเคลื่อนไหว",
+  "fileCount": 1707,
+  "totalBytes": 112569532,
   "files": {
     "assets/audio/battle/bgm_battle_boss.ogg": {
       "sha256": "1030494fdf5fe9f174ff26a9eefb3703dcbe46131e1b09d12f6e71a885a2ca0a",
@@ -6654,7 +6654,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "8edf6aff0ed26fa59a4825e90022c005b7681ad6b0e52b2f313811510277540a",
+      "sha256": "39de9bc9e7e5eaf41666dcc464c2106cf74478357bc912bea9789029378f7bb0",
       "size": 23254
     },
     "manifest.json": {
@@ -6666,8 +6666,8 @@
       "size": 73317
     },
     "src/app.js": {
-      "sha256": "3a7e6d713fac2ab32821deb3b535a4b3f9002839c2eb3ee92894f8d20c24caca",
-      "size": 349729
+      "sha256": "c15d20a18a5391a610353f28d96416df427de891e071925dbc832ffd5064a3be",
+      "size": 351183
     },
     "src/audio/handheldSfx.js": {
       "sha256": "cf56fa9e87ce6bc9e0ac6b0acc235260405cd02b69713ce82247890022324636",
@@ -6804,6 +6804,10 @@
     "src/render/overworldRenderer.js": {
       "sha256": "bf3c2622c76e725cf173daadb135d4734b1c7891bf43f5208f6f3e209f7e58af",
       "size": 62767
+    },
+    "src/render/pactSummon.js": {
+      "sha256": "b58104105704d369c00a3d16560bd2f9451f6f4dedcd9f38dda93d1e8bc2bba4",
+      "size": 4424
     },
     "src/render/pixelSpriteEngine.js": {
       "sha256": "f7db753c44f50ad13aa82bc1b1dd5666f7e4fc6fe555f580fc51d3052706e702",

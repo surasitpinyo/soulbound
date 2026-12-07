@@ -61,6 +61,7 @@ import { SoundEngine } from './audio/soundEngine.js?v=1.16.14';
 import { OverworldRenderer, getTransparentMonsterCanvas, getPropFootprint } from './render/overworldRenderer.js';
 import { renderBattleArena, preloadBattleArenaBg } from './render/battleArenaRenderer.js';
 import { getBattleIdleCanvas } from './render/battleIdleRenderer.js';
+import { PACT_SUMMON_SECONDS, PACT_SUMMON_STAGGER, pactSummonPose, drawPactSummon } from './render/pactSummon.js';
 import { BattleVfxEngine } from './render/battleVfxEngine.js?v=1.16.14';
 import { BattleTurnDirector } from './render/battleTurnDirector.js';
 import { playEvolutionCutscene } from './render/evolutionCutscene.js';
@@ -129,7 +130,7 @@ const app = {
   battleSubMenu: 'root', // 'root' | 'moves' | 'capture' | 'items' | 'switch'
   battleBusy: false,
   battlePendingActions: [],
-  battleAnim: { playerLunge: 0, enemyLunge: 0, playerFlash: 0, enemyFlash: 0, introProgress: 1 },
+  battleAnim: { playerLunge: 0, enemyLunge: 0, playerFlash: 0, enemyFlash: 0, introProgress: 1, summonAge: Infinity },
   keys: {},
   codes: {},
   pad: { up: false, down: false, left: false, right: false },
@@ -4266,6 +4267,10 @@ async function enterBattleScreen(introLine) {
     ? (firstEnemy ? `Lv.${firstEnemy.level} · ${firstEnemy.tribe} · ${eRarity}${firstEnemy.is_shiny ? ' · ✨ SHINY!' : ''}` : '')
     : `รูปแบบการต่อสู้ ${bs.format.toUpperCase()} · เตรียมทีมอสูรให้พร้อม!`;
 
+  // The partner stays hidden behind the iris until the pact seal is visible.
+  const summonDuration = PACT_SUMMON_SECONDS + PACT_SUMMON_STAGGER * Math.max(0, bs.active.player.length - 1);
+  const reduceSummonMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  app.battleAnim.summonAge = reduceSummonMotion ? Infinity : -1;
   // Play dramatic 16-bit RPG battle transition cutscene!
   await playBattleIntroCutscene({
     isWild: bs.isWild,
@@ -4311,6 +4316,9 @@ async function enterBattleScreen(introLine) {
     },
   });
 
+  const summonStarted = performance.now();
+  if (!reduceSummonMotion) app.battleAnim.summonAge = 0;
+
   if (bs.leaveTowerRequested) {
     await finishBattle(bs);
     return;
@@ -4319,6 +4327,11 @@ async function enterBattleScreen(introLine) {
     await app.director.playTurnEvents(bs.events);
     bs.events = [];
     if (!bs.leaveTowerRequested) await app.director.say(introLine, 550, app.director._abortToken);
+    if (!reduceSummonMotion && !bs.leaveTowerRequested) {
+      const remaining = summonDuration * 1000 / app.director.getSpeedMult() - (performance.now() - summonStarted);
+      if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+      app.battleAnim.summonAge = Infinity;
+    }
   } catch (err) {
     console.error('Battle intro error:', err);
   } finally {
@@ -5477,6 +5490,10 @@ function renderBattleCanvasFrame(dt, t) {
   app.battleAnim.enemyFlash = Math.max(0, app.battleAnim.enemyFlash - bdt * 4);
   app.battleAnim.introProgress = Math.min(1, (app.battleAnim.introProgress ?? 1) + bdt / 0.58);
   const introSlide = Math.pow(1 - app.battleAnim.introProgress, 3); // Smooth cubic ease-out!
+  if (app.battleAnim.summonAge >= 0 && Number.isFinite(app.battleAnim.summonAge)) {
+    app.battleAnim.summonAge += bdt;
+  }
+
 
   // Smoothly interpolate staged HP bars, glowing EXP bars & post-0-HP faint drop animations!
   let hudDirty = false;
@@ -5584,13 +5601,20 @@ function renderBattleCanvasFrame(dt, t) {
     const vis = app.battleVisual && app.battleVisual.byUid.get(mon.uid);
     if (vis ? vis.fainted : mon.hp <= 0) return;
     const fProg = vis && vis.fainting ? vis.faintProgress : 0;
-    const useRestPose = introSlide > 0 || vis?.fainting || app.battleAnim.playerLunge > 0 || app.battleAnim.playerFlash > 0;
+    const summon = pactSummonPose(app.battleAnim.summonAge, slot);
+    const useRestPose = summon.active || vis?.fainting || app.battleAnim.playerLunge > 0 || app.battleAnim.playerFlash > 0;
     const idle = getBattleIdleCanvas(mon, useRestPose ? 0 : t * 1000);
     const sprite = idle ?? getTransparentMonsterCanvas(mon.species_id, mon.stage, mon.is_shiny).canvas;
-    if (!sprite) return;
     const basePos = getBattleSlotCoords('player', slot, isDoubles);
-    const px = basePos.x + app.battleAnim.playerLunge * 28 - introSlide * 240;
-    const py = basePos.y + (fProg > 0 ? fProg * 72 : idle ? 0 : Math.sin(t * 3.2 + 1 + slot) * 4);
+    const px = basePos.x + app.battleAnim.playerLunge * 28;
+    const py = basePos.y + (fProg > 0 ? fProg * 72 : idle || summon.active ? 0 : Math.sin(t * 3.2 + 1 + slot) * 4);
+    const baseSz = isDoubles ? 166 : 184;
+    const monScale = getBattleMonsterScale(mon, isDoubles);
+    const sprSz = Math.round(baseSz * monScale);
+    const footLift = Math.round((sprSz - baseSz) * 0.16);
+    const feet = sprSz * 0.36 - footLift;
+    const primaryElement = mon.elements?.[0];
+    if (summon.active) drawPactSummon(ctx, px, py + feet, sprSz, summon, primaryElement, 'back');
     ctx.save();
     // Highlight the currently commanded ally in 2v2!
     if (isDoubles && !app.battleBusy && activeCommandSlot === slot && fProg === 0) {
@@ -5601,25 +5625,23 @@ function renderBattleCanvasFrame(dt, t) {
       ctx.ellipse(px, py + 58, ringR, ringR * 0.32, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
-    ctx.translate(px, py);
-    ctx.scale(-1, 1);
-    let alpha = Math.max(0, 1 - fProg);
+    ctx.translate(px, py + feet - summon.lift);
+    ctx.scale(-summon.scale, summon.scale);
+    ctx.translate(0, -feet);
+    let alpha = Math.max(0, 1 - fProg) * summon.alpha;
     if (fProg === 0 && app.battleAnim.playerFlash > 0 && Math.floor(t * 30) % 2 === 0) alpha *= 0.35;
     ctx.globalAlpha = alpha;
-    const baseSz = isDoubles ? 166 : 184;
-    const monScale = getBattleMonsterScale(mon, isDoubles);
-    const sprSz = Math.round(baseSz * monScale);
-    const footLift = Math.round((sprSz - baseSz) * 0.16);
     const stars = getAwakenStars(mon.instance || mon);
     if (stars > 0 && fProg === 0) {
       renderAwakenStarAura(ctx, 0, sprSz * 0.36 - footLift, sprSz, sprSz, stars, t, 'back');
     }
     if (idle) ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(sprite, -sprSz / 2, -sprSz / 2 - footLift, sprSz, sprSz);
+    if (sprite && alpha > 0) ctx.drawImage(sprite, -sprSz / 2, -sprSz / 2 - footLift, sprSz, sprSz);
     if (stars > 0 && fProg === 0) {
       renderAwakenStarAura(ctx, 0, sprSz * 0.36 - footLift, sprSz, sprSz, stars, t, 'front');
     }
     ctx.restore();
+    if (summon.active) drawPactSummon(ctx, px, py + feet, sprSz, summon, primaryElement, 'front');
   });
 
   // 4. 60 FPS Battle VFX Foreground Overlay (correct BattleVfxEngine method!)
