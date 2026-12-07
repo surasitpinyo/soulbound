@@ -1,9 +1,9 @@
 {
-  "version": "1.16.10",
-  "buildTime": "2026-12-07T12:42:22Z",
-  "notes": "ปรับเอฟเฟกต์ออร่าปลุกพลังดาว 1–5 ดาวในฉากต่อสู้ ไม่เปลี่ยนค่าสเตตัส",
-  "fileCount": 1656,
-  "totalBytes": 102754316,
+  "version": "1.16.11",
+  "buildTime": "2026-12-07T12:56:35Z",
+  "notes": "เพิ่มบทสนทนาภาษาไทยตามเนื้อเรื่องและบทบาท NPC ทั้ง 75 จุดใน 24 แผนที่",
+  "fileCount": 1657,
+  "totalBytes": 102819774,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": {
       "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb",
@@ -6206,8 +6206,8 @@
       "size": 58921
     },
     "data/dialogue.json": {
-      "sha256": "3bbfd689014eb088d9974dc31c0115d72e9e26cc3ce43ee401a6bef6f750101d",
-      "size": 113928
+      "sha256": "20d9b4af516fa78e6d4a840425131b20b4c75e50e74b6a8c9c37797600653cc8",
+      "size": 176490
     },
     "data/evolutions.json": {
       "sha256": "478428f0329d95a32f80fd442645d00f650d2e76623ec8842fc723b472926241",
@@ -6462,7 +6462,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "bd9f99a6078afaa7c9c78aa671a03b28c1fc9f4cb0350856e928e0e8dac871ce",
+      "sha256": "1a29e7cf96f0084e851553c4e472ac83ffd26fbe34d3b0e693abf31788f6f379",
       "size": 23254
     },
     "manifest.json": {
@@ -6474,8 +6474,8 @@
       "size": 73317
     },
     "src/app.js": {
-      "sha256": "2c97ea16b478c83b4aced1b97589ee01c8877e04d08c92205c10f5556e1a4016",
-      "size": 345674
+      "sha256": "9fa8d73da23ba512b3ffd97ebd8ca10bba75c2234d0f075257813fc81fa2dd58",
+      "size": 347036
     },
     "src/audio/soundEngine.js": {
       "sha256": "9ddea4baa8f103faefda3731d9d39f4c38f1cfcaad5217f8dead51ced03f2a06",
@@ -6520,6 +6520,10 @@
     "src/engine/lunarEvents.js": {
       "sha256": "14a9af3e9191da2c315eb980cecd134979c47968405dfdb906bdd985ca26f1df",
       "size": 3915
+    },
+    "src/engine/npcConversations.js": {
+      "sha256": "83dcd91ff985a133e41ff99b1ef2f97ca77d34977745f07980896a22eb5e03c0",
+      "size": 1378
     },
     "src/engine/progressionEngine.js": {
       "sha256": "388090d4816ebada1e3d92e67d8d53c792ad95943054c819c6d8e74008c7e584",
@@ -6614,8 +6618,8 @@
       "size": 55506
     },
     "src/styles/game.css": {
-      "sha256": "f7c57c28bb0cc969fc662b013a736a639f5dc50def6c27477820adf521da4522",
-      "size": 29948
+      "sha256": "40bc87b5261a47c0b59fba85e82c927274ad277fcfdf680c7bec7faa610c9257",
+      "size": 30104
     },
     "src/ui/pokemonMenuSystem.js": {
       "sha256": "d5babdfd8a05deb53fd8b12e8977dac235208366ce9c1cbb87011c4ddf3a0aaa",

@@ -208,16 +208,17 @@ html, body {
   width: min(820px, 92%); background: rgba(8,13,26,0.96);
   border: 2px solid #eab308; border-radius: 12px; padding: 14px 18px;
   display: none; z-index: 25; box-shadow: 0 14px 40px rgba(0,0,0,0.85);
+  max-height: 72%; overflow-y: auto; overscroll-behavior: contain;
 }
 .ow-dialog.open { display: block; }
 .ow-dialog-spk { color: #fde047; font-weight: 900; font-size: 13.5px; margin-bottom: 5px; }
-.ow-dialog-txt { color: #f8fafc; font-size: 14px; line-height: 1.55; }
+.ow-dialog-txt { color: #f8fafc; font-size: 14px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
 .ow-dialog-choices { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 .ow-dialog-choices button {
   padding: 7px 14px; border-radius: 8px; background: #1e293b; border: 1.5px solid #60a5fa;
   color: #f8fafc; font-weight: 700; cursor: pointer; font-size: 12.5px;
 }
-.ow-dialog-choices button:hover { background: #1d4ed8; border-color: #fde047; }
+.ow-dialog-choices button:hover, .ow-dialog-choices button:focus-visible { background: #1d4ed8; border-color: #fde047; }
 
 /* ================= BATTLE SCREEN ================= */
 #battleScreen { background: #050812; }

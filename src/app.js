@@ -13,6 +13,7 @@
 
 import { createSoulboundCore } from './engine/index.js';
 import { questBattleIds, questTimeMatches } from './engine/storyEngine.js';
+import { buildNpcDialog, getNpcConversation } from './engine/npcConversations.js';
 import { recordAchievementBattle } from './engine/achievements.js';
 import {
   TOWER_SIZE, TOWER_ZONE_ID, buildEndlessFloorConfig, buildEndlessTowerBattle, buildTowerBattle,
@@ -680,6 +681,14 @@ function openOverworldDialog(speaker, text, choices = null) {
     chBox.appendChild(ok);
   }
   $('owDialog').classList.add('open');
+  $('owDialog').scrollTop = 0;
+}
+
+function openNpcDialog(npc, speaker, notice, choices = null) {
+  const conversation = getNpcConversation(
+    app.core.registry.raw.dialogue, app.save.world.current_zone_id, npc, app.save,
+  );
+  buildNpcDialog(conversation, speaker, notice, choices, openOverworldDialog)();
 }
 
 function closeOverworldDialog() {
@@ -831,12 +840,13 @@ function markRescueSafe(questId, treatment = false) {
   return true;
 }
 
-function openRescueVictim(questId) {
+function openRescueVictim(npc) {
+  const questId = npc.rescue_quest_id;
   const { registry, story } = app.core;
   const quest = registry.questsById.get(questId);
   const rescue = quest.completion.rescue;
   if (!story.canRescue(app.save, quest)) {
-    openOverworldDialog(rescue.name, app.save.quests.story_flags[rescue.safe_flag]
+    openNpcDialog(npc, rescue.name, app.save.quests.story_flags[rescue.safe_flag]
       ? 'อสูรตัวนี้ปลอดภัยแล้ว' : 'รับเควสกู้ภัยของอสูรตัวนี้ที่กระดานสำรวจในเมืองชายแดน');
     return;
   }
@@ -844,10 +854,10 @@ function openRescueVictim(questId) {
   const medicine = registry.itemsById.get(rescue.treatment_item).name_th;
   const choices = [{ label: rescue.battle_label, onClick: () => startRescueBattle(quest) }];
   if (stock) choices.push({ label: rescue.treatment_label, onClick: () => {
-    if (markRescueSafe(questId, true)) openOverworldDialog(rescue.name, 'ช่วยอสูรสำเร็จแล้ว กลับไปรายงานที่กระดานสำรวจ');
+    if (markRescueSafe(questId, true)) openNpcDialog(npc, rescue.name, 'ช่วยอสูรสำเร็จแล้ว กลับไปรายงานที่กระดานสำรวจ');
   } });
   choices.push({ label: 'กลับมาใหม่', onClick: () => {} });
-  openOverworldDialog(rescue.name, `${rescue.hint} · ทางรักษาใช้ ${medicine} ×1 (มี ${stock})`, choices);
+  openNpcDialog(npc, rescue.name, `${rescue.hint} · ทางรักษาใช้ ${medicine} ×1 (มี ${stock})`, choices);
 }
 
 function getMonsterDisplayName(monster) {
@@ -2044,7 +2054,7 @@ function handleOverworldInteract() {
   if (hit.type === 'npc') {
     const npc = hit.npc;
     if (npc.rescue_quest_id) {
-      openRescueVictim(npc.rescue_quest_id);
+      openRescueVictim(npc);
       return;
     }
     const curZid = app.save.world.current_zone_id;
@@ -2052,6 +2062,7 @@ function handleOverworldInteract() {
     const doneSet = new Set(app.save.quests.completed_quest_ids || []);
     const story = app.core.story;
     const allQuests = Array.from(app.core.registry.questsById.values());
+    const hasConversation = Boolean(getNpcConversation(app.core.registry.raw.dialogue, curZid, npc, app.save));
 
     // Find active quests or newly acceptable bounty quests linked to this NPC!
     const activeForNpc = allQuests.filter((q) =>
@@ -2073,11 +2084,11 @@ function handleOverworldInteract() {
       const time = encounter?.time_of_day;
       const fallbackLevel = app.core.registry.zonesById.get(curZid)?.max_level ?? 50;
       if (!questTimeMatches({ time_requirement: time }, app.save.world.in_game_minutes)) {
-        openOverworldDialog(st?.name || npc.label, `อสูรตนนี้จะปรากฏในช่วง ${QUEST_HOURS[time].label}`, waitForQuestTime(time));
+        openNpcDialog(npc, st?.name || npc.label, `อสูรตนนี้จะปรากฏในช่วง ${QUEST_HOURS[time].label}`, waitForQuestTime(time));
         return;
       }
       const hint = legendaryBattleHint(sp, encounter?.min_level ?? fallbackLevel, encounter?.max_level ?? fallbackLevel);
-      openOverworldDialog(`★ ${st ? st.name : npc.species_id}`, `พลังออร่าบรรพกาลแผ่ซ่านรอบตัว! พร้อมเข้าท้าสู้และทำพันธสัญญาจับหรือไม่?${hint}`, [
+      openNpcDialog(npc, `★ ${st ? st.name : npc.species_id}`, `พลังออร่าบรรพกาลแผ่ซ่านรอบตัว! พร้อมเข้าท้าสู้และทำพันธสัญญาจับหรือไม่?${hint}`, [
         {
           label: '⚔️ เข้าปะทะอสูรตำนาน!',
           onClick: () => {
@@ -2102,7 +2113,7 @@ function handleOverworldInteract() {
       const blocked = linked.find((q) => (q.quest_type === 'main' || q.auto_start) && !doneSet.has(q.quest_id) && !activeSet.has(q.quest_id));
       const wrongTime = linked.find((q) => !questTimeMatches(q, app.save.world.in_game_minutes));
       if (blocked || wrongTime) {
-        openOverworldDialog(def?.name_th || npc.label, blocked
+        openNpcDialog(npc, def?.name_th || npc.label, blocked
           ? 'ผ่านภารกิจก่อนหน้าตามบันทึกเรื่องราวก่อนเข้าท้าประลอง'
           : `กลับมาท้าประลองในช่วงเวลา ${QUEST_HOURS[wrongTime.time_requirement].label}`,
           blocked ? null : waitForQuestTime(wrongTime.time_requirement));
@@ -2128,11 +2139,11 @@ function handleOverworldInteract() {
         choices.push({ label: 'เลือกชะตาแห่งวัลโดเรีย', onClick: openEndingChoice });
       }
       choices.push({ label: 'ขอเตรียมตัวก่อน', onClick: () => {} });
-      openOverworldDialog(
-        `⚔️ ${def ? def.name_th : npc.label}${qNote}`,
+      openNpcDialog(
+        npc, `⚔️ ${def ? def.name_th : npc.label}${qNote}`,
         (alreadyWon
-          ? `เจ้าเคยเอาชนะข้ามาแล้ว! อยากดวลซ้ำฝึกฝีมือไหม? (รางวัลเงิน Rematch 35%)`
-          : `${def?.strategy_note || 'เตรียมรับมือพลังของทีมข้าให้ดี!'} [รูปแบบ ${def?.battle_format || '1v1'}]`) + hint,
+          ? (hasConversation ? 'ประลองซ้ำเพื่อฝึกฝีมือได้ (รางวัลเงิน 35%)' : 'เจ้าเคยเอาชนะข้ามาแล้ว! อยากดวลซ้ำฝึกฝีมือไหม? (รางวัลเงิน Rematch 35%)')
+          : `${def?.strategy_note || (hasConversation ? '' : 'เตรียมรับมือพลังของทีมข้าให้ดี! ')} [รูปแบบ ${def?.battle_format || '1v1'}]`) + hint,
         choices
       );
       return;
@@ -2140,8 +2151,8 @@ function handleOverworldInteract() {
 
     // 3. Shopkeeper / Quest Giver / Story NPC — Build Unified Choices (Quests + Heal + Shop)!
     const choices = [];
-    const npcName = npc.label || (app.core.registry.charactersById.get(npc.npc_id)?.name) || npc.npc_id;
-    let greeting = 'ยินดีต้อนรับนักผูกวิญญาณ! มีอะไรให้ข้าช่วยหรือไม่?';
+    const npcName = app.core.registry.charactersById.get(npc.npc_id)?.name || npc.name || npc.label || npc.npc_id;
+    let greeting = hasConversation ? '' : 'ยินดีต้อนรับนักผูกวิญญาณ! มีอะไรให้ข้าช่วยหรือไม่?';
 
     // Handle active non-battle quests on this NPC
     for (const q of activeForNpc) {
@@ -2200,8 +2211,8 @@ function handleOverworldInteract() {
       });
     }
     if (npc.npc_id === 'tutor_zen') {
-      openOverworldDialog(
-        '📘 ปรมาจารย์เซน (อาจารย์สอนท่า & ทบทวนสกิล)',
+      openNpcDialog(
+        npc, '📘 ปรมาจารย์เซน (อาจารย์สอนท่า & ทบทวนสกิล)',
         'อยากทบทวนสกิลเก่า เรียนสกิลใหม่/ท่าประจำตัวที่ปลดล็อกแล้ว หรือฝึกวิชาจับอสูรพิเศษอย่าง「คมดาบออมมือ」และ「เขี้ยวแบ่งวิญญาณ」ให้อสูรในทีมเจ้าใช่ไหม?',
         [
           { label: '🔄 ทบทวนท่าเก่า / เรียนสกิลใหม่ (300 G)', onClick: () => { openMoveTutorModal(); app._tutorTab = 'relearn'; renderMoveTutorModal(); } },
@@ -2256,12 +2267,12 @@ function handleOverworldInteract() {
     if (npc.npc_id === 'maren' || npc.npc_id === 'liliana') {
       if (npc.npc_id === 'maren') {
         tryCompleteQuest('mq_a1_04_maren');
-        if (activeForNpc.length === 0) greeting = 'ยินดีต้อนรับจ้า! อยากให้ป้าช่วยรักษาทีมอสูรให้ฟรี หรืออยากเลือกซื้อสมุนไพรดีล่ะ?';
+        if (!hasConversation && activeForNpc.length === 0) greeting = 'ยินดีต้อนรับจ้า! อยากให้ป้าช่วยรักษาทีมอสูรให้ฟรี หรืออยากเลือกซื้อสมุนไพรดีล่ะ?';
       } else if (activeForNpc.length === 0) {
-        const curMain = allQuests.find((q) => activeSet.has(q.quest_id));
+        const curMain = allQuests.find((q) => q.quest_type === 'main' && activeSet.has(q.quest_id));
         greeting = curMain
           ? `เป้าหมายตอนนี้คือ "${curMain.title}" — ${curMain.objective} (กดปุ่มนำทางในเมนูภารกิจได้เลย!)`
-          : 'สายลมแห่ง Valdoria กำลังเปลี่ยนทิศ พักรักษาอสูรกับข้าก่อนออกเดินทางต่อไหม?';
+          : (hasConversation ? '' : 'สายลมแห่ง Valdoria กำลังเปลี่ยนทิศ พักรักษาอสูรกับข้าก่อนออกเดินทางต่อไหม?');
       }
       choices.push({
         label: '💚 รักษาทีมอสูรเต็ม 100% (ฟรี)',
@@ -2273,7 +2284,7 @@ function handleOverworldInteract() {
       choices.push({ label: '🛒 เปิดร้านค้า', onClick: () => openShopModal(npc.shop_id) });
     }
 
-    if (choices.length === 0) {
+    if (!hasConversation && choices.length === 0) {
       const curMain = allQuests.find((q) => activeSet.has(q.quest_id));
       greeting = curMain
         ? `เป้าหมายถัดไปของเจ้าคือ "${curMain.title}" — ${curMain.objective} ขอให้โชคดีในการเดินทาง!`
@@ -2284,8 +2295,8 @@ function handleOverworldInteract() {
     }
 
     const dynamicRemark = getTownNpcDynamicRemark(npc.npc_id, app.save);
-    const finalGreeting = dynamicRemark ? `${greeting}\n\n${dynamicRemark}` : greeting;
-    openOverworldDialog(`💬 ${npcName}`, finalGreeting, choices);
+    const finalGreeting = [greeting, dynamicRemark].filter(Boolean).join('\n\n');
+    openNpcDialog(npc, `💬 ${npcName}`, finalGreeting, choices);
     return;
   }
 }
@@ -6164,6 +6175,14 @@ function bindGlobalEvents() {
       }
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(e.code)) e.preventDefault();
       if (e.code === 'Tab') {
+        if (app.dialogOpen) {
+          const buttons = Array.from($('owDialogChoices').querySelectorAll('button'));
+          const i = buttons.indexOf(document.activeElement);
+          const next = i < 0 ? (e.shiftKey ? buttons.length - 1 : 0)
+            : (i + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+          buttons[next]?.focus();
+          return;
+        }
         if (!app.menuOpen && !app.shopOpen && !app.workshopOpen && !app.dialogOpen && !app.pvpModalOpen) {
           if (app.worldMapOpen) closeWorldMapModal();
           else openWorldMapModal();
@@ -6177,7 +6196,11 @@ function bindGlobalEvents() {
         else if (app.menuOpen) closeMenu();
         else openMenu();
       } else if ((e.code === 'Space' || e.code === 'KeyE') && !app.menuOpen && !app.shopOpen && !app.workshopOpen && !app.worldMapOpen && !app.pvpModalOpen) {
-        handleOverworldInteract();
+        if (app.dialogOpen && e.code === 'Space' && $('owDialogChoices').contains(document.activeElement)) {
+          document.activeElement.click();
+        } else {
+          handleOverworldInteract();
+        }
       } else if (e.code === 'KeyR' && !e.ctrlKey && !e.metaKey && !e.altKey && !app.menuOpen && !app.shopOpen && !app.workshopOpen && !app.worldMapOpen && !app.pvpModalOpen && !app.dialogOpen) {
         toggleSprintMode();
       } else if (e.ctrlKey && e.code === 'KeyS') {
