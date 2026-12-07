@@ -1,9 +1,9 @@
 {
-  "version": "1.16.13",
-  "buildTime": "2026-12-07T14:37:50Z",
-  "notes": "ปรับชุดเสียง Handheld: เพลงแมพ 39 เพลง เพลงต่อสู้ 6 แบบ เพลงหน้าหลักและฉลองชัย พร้อมเอฟเฟกต์ต้นฉบับ 28 เสียง",
+  "version": "1.16.14",
+  "buildTime": "2026-12-07T15:27:04Z",
+  "notes": "ปรับเสียง UI 6 แบบ และเสียงโจมตี 14 แบบให้แหลมน้อยลง แยกเสียงตามธาตุและแรงปะทะ โดยคงเพลงเดิม",
   "fileCount": 1706,
-  "totalBytes": 112381768,
+  "totalBytes": 112563654,
   "files": {
     "assets/audio/battle/bgm_battle_boss.ogg": {
       "sha256": "1030494fdf5fe9f174ff26a9eefb3703dcbe46131e1b09d12f6e71a885a2ca0a",
@@ -194,8 +194,8 @@
       "size": 130677
     },
     "assets/audio/sfx/handheld-bank.wav": {
-      "sha256": "878957a9bcf377a6a479e073aad54bae869c6a8957528ce3e1449e6bd9802e1d",
-      "size": 424268
+      "sha256": "e61a697e55d240560df20727ef2044592b3f4d2aacf3b779c41fdaba75599d00",
+      "size": 602300
     },
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": {
       "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb",
@@ -6654,7 +6654,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "a77d2a5db4cc815f0e80a5596ab04974bf307f6d28e19d59cfa3734741e8fc56",
+      "sha256": "8edf6aff0ed26fa59a4825e90022c005b7681ad6b0e52b2f313811510277540a",
       "size": 23254
     },
     "manifest.json": {
@@ -6666,16 +6666,16 @@
       "size": 73317
     },
     "src/app.js": {
-      "sha256": "39f516d280726557150e0a194e4d874b544adf90ed95d25a8cbad781016abaf7",
-      "size": 348170
+      "sha256": "3a7e6d713fac2ab32821deb3b535a4b3f9002839c2eb3ee92894f8d20c24caca",
+      "size": 349729
     },
     "src/audio/handheldSfx.js": {
-      "sha256": "9f10ac50aedc6ee63b5d04cee5afeec1dcd3d7a2ab0a3ec27ac66fc7bc141d62",
-      "size": 1511
+      "sha256": "cf56fa9e87ce6bc9e0ac6b0acc235260405cd02b69713ce82247890022324636",
+      "size": 1998
     },
     "src/audio/soundEngine.js": {
-      "sha256": "3477de81ad45660a0996468d437910d7dbdb130f2b0eb5757f85233403baf875",
-      "size": 20833
+      "sha256": "465c66e9cad571270e57318f0998693780a747dc22155073f64f6bf6d595d998",
+      "size": 22371
     },
     "src/engine/achievements.js": {
       "sha256": "1a8213982d55673adc08c07d8d42c6fc4c9978699496867fd169149700bc451e",
@@ -6786,8 +6786,8 @@
       "size": 19098
     },
     "src/render/battleVfxEngine.js": {
-      "sha256": "271122c48f8456b77aeaf227e2e37c54be915e2c2a2383e1171d5085719db118",
-      "size": 73951
+      "sha256": "09f9522d6413ff20d4347098bdff08219b951c192cf319df21967c94abdc585e",
+      "size": 74040
     },
     "src/render/dragonIdleTiming.js": {
       "sha256": "2add9e2ca1e310f016cddd424184611d8a0f0d6c63322e661aeec4b42730d6b4",
@@ -6818,8 +6818,8 @@
       "size": 30104
     },
     "src/ui/pokemonMenuSystem.js": {
-      "sha256": "d5babdfd8a05deb53fd8b12e8977dac235208366ce9c1cbb87011c4ddf3a0aaa",
-      "size": 160980
+      "sha256": "c506bdf62dbc7ef6e876d23e869fe71220b7b2dbb1c0bc6b3e63565572675471",
+      "size": 161161
     },
     "src/ui/uiComponents.js": {
       "sha256": "eaa93a219e946b50e618b796d7614e815b49857d0d60302654550fa267ad2847",

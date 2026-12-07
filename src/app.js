@@ -57,14 +57,14 @@ import {
   TradeRoomClient, packMonsterForTrade, unpackTradedMonster,
   ensureOriginUid, validateTradeOffer, validateIncomingTrade, recordSentOriginUid, unrecordSentOriginUid,
 } from './engine/tradeSystem.js';
-import { SoundEngine } from './audio/soundEngine.js?v=1.16.13';
+import { SoundEngine } from './audio/soundEngine.js?v=1.16.14';
 import { OverworldRenderer, getTransparentMonsterCanvas, getPropFootprint } from './render/overworldRenderer.js';
 import { renderBattleArena, preloadBattleArenaBg } from './render/battleArenaRenderer.js';
 import { getBattleIdleCanvas } from './render/battleIdleRenderer.js';
-import { BattleVfxEngine } from './render/battleVfxEngine.js';
+import { BattleVfxEngine } from './render/battleVfxEngine.js?v=1.16.14';
 import { BattleTurnDirector } from './render/battleTurnDirector.js';
 import { playEvolutionCutscene } from './render/evolutionCutscene.js';
-import { PokemonMenuController, formatPlaytime } from './ui/pokemonMenuSystem.js';
+import { PokemonMenuController, formatPlaytime } from './ui/pokemonMenuSystem.js?v=1.16.14';
 import { MinimapAndWorldMap } from './ui/worldMapWidget.js';
 import { renderBattleHudPlate, renderMoveButton, renderTypeBadges, renderTribeBadge, renderRarityBadge, renderStatusBadge, ELEMENT_META, STATUS_META, escapeHtml } from './ui/uiComponents.js';
 
@@ -270,6 +270,7 @@ async function boot() {
       progression: app.core.progression,
       story: app.core.story,
       getSave: () => app.save,
+      onTabChange: () => app.sound.playSfx('sfx_ui_select'),
       onSaveChanged: () => { refreshOverworldHud(); },
       onSaveAchievement: (save) => app.core.story.saveToSlot(save, app.activeSaveSlot),
       onLoadSave: async (loaded) => {
@@ -329,7 +330,7 @@ async function boot() {
       },
       onToast: showToast,
     });
-    app.menuCtrl.onClose = closeMenu;
+    app.menuCtrl.onClose = () => closeMenu(true);
 
     refreshTitleScreen();
     renderTitleShowcaseSprites();
@@ -415,7 +416,7 @@ function renderTitleShowcaseSprites() {
 // 2. NEW GAME (STARTER SELECTION) & CONTINUE / LOAD SLOT
 // =========================================================================
 function openStarterModal() {
-  app.sound.playSfx('sfx_ui_confirm');
+  app.sound.playSfx('sfx_ui_open');
   const grid = $('starterGrid');
   grid.innerHTML = '';
 
@@ -454,6 +455,7 @@ function openStarterModal() {
 }
 
 async function startNewGame() {
+  app.sound.playSfx('sfx_ui_confirm');
   const name = ($('playerNameInput').value || 'Soul-Binder').trim();
   const save = app.core.story.createNewSave(name);
   save.player.gold = 600;
@@ -490,7 +492,7 @@ async function startNewGame() {
 }
 
 function openLoadSlotModal() {
-  app.sound.playSfx('sfx_ui_select');
+  app.sound.playSfx('sfx_ui_open');
   const slots = app.core.story.listSaveSlots();
   const list = $('loadSlotList');
   list.innerHTML = slots.map((s) => {
@@ -663,6 +665,7 @@ function refreshOverworldHud() {
 
 function openOverworldDialog(speaker, text, choices = null) {
   app.dialogOpen = true;
+  app.sound.playSfx('sfx_ui_dialog');
   $('owDialogSpk').textContent = speaker;
   $('owDialogTxt').textContent = text;
   const chBox = $('owDialogChoices');
@@ -677,7 +680,7 @@ function openOverworldDialog(speaker, text, choices = null) {
   } else {
     const ok = document.createElement('button');
     ok.textContent = 'ตกลง (Space / E)';
-    ok.onclick = closeOverworldDialog;
+    ok.onclick = () => closeOverworldDialog(true);
     chBox.appendChild(ok);
   }
   $('owDialog').classList.add('open');
@@ -691,7 +694,8 @@ function openNpcDialog(npc, speaker, notice, choices = null) {
   buildNpcDialog(conversation, speaker, notice, choices, openOverworldDialog)();
 }
 
-function closeOverworldDialog() {
+function closeOverworldDialog(withSound = false) {
+  if (withSound && app.dialogOpen) app.sound.playSfx('sfx_ui_back');
   app.dialogOpen = false;
   $('owDialog').classList.remove('open');
 }
@@ -951,6 +955,7 @@ function openGuildBountyBoard() {
   if (!app.save) return;
   ensureGuildBountiesState(app.save, app.core.registry);
   app.workshopMode = 'guild_bounty';
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   renderGuildBountyBoard();
   $('townWorkshopModal').classList.add('open');
@@ -1060,6 +1065,7 @@ function openPartnerBondMenu() {
 
 function openQuickGuideModal() {
   app.workshopMode = 'quick_guide';
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   $('workshopTitle').textContent = '📖 คู่มือผู้ผูกวิญญาณฉบับสมบูรณ์ (SOULBOUND v1.11)';
   $('workshopResources').textContent = '409 สายพันธุ์ · 39 แมพ · 263 สกิล';
@@ -1111,6 +1117,7 @@ function openTypeChartModal(selectedEl = null) {
   const tc = app.core?.registry?.raw?.typeChart;
   if (!tc || !tc.elements || !tc.matrix) return;
   app.workshopMode = 'type_chart';
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   renderTypeChartModal(selectedEl || tc.elements[0]);
   const modal = $('townWorkshopModal');
@@ -1223,6 +1230,7 @@ function openTrainingYard() {
 
 function openEvDrillModal() {
   if (!app.save || !(app.save.party || []).length) return;
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   app.workshopMode = 'ev_drill';
   app._evDrillMonUid = app.save.party[0].uid;
@@ -1294,6 +1302,7 @@ function renderEvDrillModal() {
 
 function openTownProsperityModal() {
   if (!app.save) return;
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   app.workshopMode = 'town_prosperity';
   renderTownProsperityModal();
@@ -1345,7 +1354,8 @@ function renderTownProsperityModal() {
   }
 }
 
-function closeWorkshopModal() {
+function closeWorkshopModal(withSound = false) {
+  if (withSound && app.workshopOpen) app.sound.playSfx('sfx_ui_back');
   app.workshopOpen = false;
   app.workshopMode = null;
   const modal = $('townWorkshopModal');
@@ -1358,6 +1368,7 @@ function openApothecaryModal() {
     openOverworldDialog('⚗️ โรงปรุงยาขั้นสูงของป้ามาเรน', 'โรงปรุงยาขั้นสูงยังปิดซ่อม คุยกับป้ามาเรนเพื่อรับเควสฟื้นฟูเมือง (ใช้ไม้สนหมอก ×3 และหินฐาน ×2)');
     return;
   }
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   app.workshopMode = 'apothecary';
   renderWorkshopModal();
@@ -1372,6 +1383,7 @@ function openSoulForgeModal() {
   if (!app.forgeSelectedUid || !(app.save.party || []).some((m) => m.uid === app.forgeSelectedUid)) {
     app.forgeSelectedUid = app.save.party?.[0]?.uid || null;
   }
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   app.workshopMode = 'soul_forge';
   renderWorkshopModal();
@@ -1563,6 +1575,7 @@ function openSkillScrollForgeModal() {
     openOverworldDialog('📜 แท่นหลอมคัมภีร์สกิล', 'ต้องมีอสูรในทีมอย่างน้อย 1 ตัวก่อนจึงจะหลอมและสอนคัมภีร์สกิลได้!');
     return;
   }
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   app.workshopMode = 'skill_scrolls';
   app._scrollMonUid = app.save.party[0].uid;
@@ -1697,6 +1710,7 @@ function openMoveTutorModal() {
     openOverworldDialog('📘 ปรมาจารย์เซน', 'ต้องมีอสูรในทีมอย่างน้อย 1 ตัวก่อนจึงจะฝึกหรือทบทวนท่าได้!');
     return;
   }
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   app.workshopMode = 'move_tutor';
   app._tutorTab = 'special'; // 'special' | 'relearn'
@@ -1852,6 +1866,7 @@ function renderMoveTutorModal() {
 
 function openSoulEggHatchery() {
   if (!app.save) return;
+  if (!app.workshopOpen) app.sound.playSfx('sfx_ui_open');
   app.workshopOpen = true;
   app.workshopMode = 'egg_hatchery';
   renderSoulEggHatchery();
@@ -2307,8 +2322,15 @@ function openShopModal(shopId) {
   app.activeShop = shop;
   app.shopMode = 'buy';
   app.shopOpen = true;
+  app.sound.playSfx('sfx_ui_open');
   renderShopModal();
   $('shopModal').classList.add('open');
+}
+
+function closeShopModal() {
+  if (app.shopOpen) app.sound.playSfx('sfx_ui_back');
+  app.shopOpen = false;
+  $('shopModal').classList.remove('open');
 }
 
 function renderShopModal() {
@@ -2432,12 +2454,13 @@ function openWorldMapModal() {
   if (!app.save || !app.minimap) return;
   app.worldMapOpen = true;
   app.minimap.selectedZoneId = app.save.world.current_zone_id;
-  app.sound.playSfx('sfx_ui_select');
+  app.sound.playSfx('sfx_ui_open');
   refreshWorldMapDetail(app.save.world.current_zone_id);
   $('worldMapModal').classList.add('open');
 }
 
-function closeWorldMapModal() {
+function closeWorldMapModal(withSound = false) {
+  if (withSound && app.worldMapOpen) app.sound.playSfx('sfx_ui_back');
   app.worldMapOpen = false;
   $('worldMapModal').classList.remove('open');
 }
@@ -2496,12 +2519,13 @@ function openMenu(tab = null) {
   if (!app.save || app.screen !== 'overworld') return;
   if (tab) app.menuCtrl.activeTab = tab;
   app.menuOpen = true;
-  app.sound.playSfx('sfx_ui_select');
+  app.sound.playSfx('sfx_ui_open');
   app.menuCtrl.renderInto($('menuMount'));
   $('menuOverlay').classList.add('open');
 }
 
-function closeMenu() {
+function closeMenu(withSound = false) {
+  if (withSound && app.menuOpen) app.sound.playSfx('sfx_ui_back');
   app.menuOpen = false;
   $('menuOverlay').classList.remove('open');
   refreshOverworldHud();
@@ -2676,13 +2700,17 @@ function buildDirectorHooks() {
       }
       if (fromPlayer) app.battleAnim.playerLunge = 1;
       else app.battleAnim.enemyLunge = 1;
+      app.sound.playAttackCast(ev.element_id);
       app.vfx.playSkillAnimation(ev.element_id || 'Neutral', ax, ay, tx, ty, () => {
         if (fromPlayer) app.battleAnim.enemyFlash = 1;
         else app.battleAnim.playerFlash = 1;
         app.vfx.triggerShake(ev.power >= 100 ? 13 : (ev.power >= 80 ? 10 : 8), 0.26);
-      }, meta);
+      }, { ...meta, playCastSound: false });
     },
     onDamage: (ev, durationMs) => {
+      if (ev.damage > 0 && app.core.registry.skillsById.has(ev.source)) {
+        app.sound.playAttackImpact(ev.effectiveness, ev.crit);
+      }
       // Only fires AFTER skill animation finishes! Smoothly drains HP while monster stays visible!
       const vis = resolveVisualEntry(ev);
       if (vis) {
@@ -5856,8 +5884,14 @@ function bindGlobalEvents() {
     if (loaded) await enterGameWithSave(loaded, app.mostRecentSlot);
   };
   $('btnNewGame').onclick = openStarterModal;
+  const closeTitleModal = (id) => {
+    if (!$(id).classList.contains('open')) return false;
+    app.sound.playSfx('sfx_ui_back');
+    $(id).classList.remove('open');
+    return true;
+  };
   $('btnLoadSlot').onclick = openLoadSlotModal;
-  $('btnCloseLoadSlot').onclick = () => $('loadSlotModal').classList.remove('open');
+  $('btnCloseLoadSlot').onclick = () => closeTitleModal('loadSlotModal');
 
   // === OTA Patch Update System (GitHub Pages + Android Overlay) ===
   initPatchSystem();
@@ -5911,7 +5945,7 @@ function bindGlobalEvents() {
       titleImpIn.value = '';
     };
   }
-  $('btnCancelStarter').onclick = () => $('starterModal').classList.remove('open');
+  $('btnCancelStarter').onclick = () => closeTitleModal('starterModal');
   $('btnConfirmStarter').onclick = startNewGame;
 
   // Overworld HUD & Minimap / World Map buttons
@@ -5931,12 +5965,12 @@ function bindGlobalEvents() {
   $('btnLeaveTower').onclick = leaveTower;
   const bCanvas = $('battleCanvas');
   if (bCanvas) bCanvas.onclick = () => { if (app.battleInspectorOpen) closeBattleInspector(); };
-  $('btnOpenMenu').onclick = () => (app.menuOpen ? closeMenu() : openMenu());
+  $('btnOpenMenu').onclick = () => (app.menuOpen ? closeMenu(true) : openMenu());
   const btnPvp = $('btnOpenPvp');
   if (btnPvp) btnPvp.onclick = () => (app.pvpModalOpen ? closePvpModal() : openPvpModal());
   const btnClosePvp = $('btnClosePvp');
   if (btnClosePvp) btnClosePvp.onclick = () => closePvpModal();
-  $('btnOpenWorldMap').onclick = () => (app.worldMapOpen ? closeWorldMapModal() : openWorldMapModal());
+  $('btnOpenWorldMap').onclick = () => (app.worldMapOpen ? closeWorldMapModal(true) : openWorldMapModal());
   $('hudZoneBtn').onclick = () => openWorldMapModal();
   const gBadge = $('hudGroundBadge');
   if (gBadge) gBadge.onclick = () => {
@@ -5964,7 +5998,7 @@ function bindGlobalEvents() {
     refreshQuestGuideHud();
     showToast(wasHunt ? 'ปิดการนำทางตามหามอนสเตอร์แล้ว' : 'ปิดการนำทางภารกิจแล้ว');
   };
-  $('btnCloseWorldMap').onclick = () => closeWorldMapModal();
+  $('btnCloseWorldMap').onclick = () => closeWorldMapModal(true);
   $('worldMapCanvas').onclick = (e) => {
     if (!app.minimap) return;
     const picked = app.minimap.pickZoneAt($('worldMapCanvas'), e.clientX, e.clientY);
@@ -6074,16 +6108,15 @@ function bindGlobalEvents() {
   // Android Hardware/Gesture Back Button Bridge (called by native Kotlin WebView)
   window.soulboundHandleBack = () => {
     if ($('patchModal') && $('patchModal').classList.contains('open')) { $('patchModal').classList.remove('open'); return true; }
-    if ($('starterModal').classList.contains('open')) { $('starterModal').classList.remove('open'); return true; }
-    if ($('loadSlotModal').classList.contains('open')) { $('loadSlotModal').classList.remove('open'); return true; }
+    if (closeTitleModal('starterModal') || closeTitleModal('loadSlotModal')) return true;
     if (app._closeMoveLearnModal) { app._closeMoveLearnModal(); return true; }
     if (app.victoryModalOpen && app._closeVictoryModal) { app._closeVictoryModal(); return true; }
     if (app.pvpModalOpen) { closePvpModal(); return true; }
-    if (app.worldMapOpen) { closeWorldMapModal(); return true; }
-    if (app.workshopOpen) { closeWorkshopModal(); return true; }
-    if (app.shopOpen) { app.shopOpen = false; $('shopModal').classList.remove('open'); return true; }
-    if (app.dialogOpen) { closeOverworldDialog(); return true; }
-    if (app.menuOpen) { closeMenu(); return true; }
+    if (app.worldMapOpen) { closeWorldMapModal(true); return true; }
+    if (app.workshopOpen) { closeWorkshopModal(true); return true; }
+    if (app.shopOpen) { closeShopModal(); return true; }
+    if (app.dialogOpen) { closeOverworldDialog(true); return true; }
+    if (app.menuOpen) { closeMenu(true); return true; }
     if (app.screen === 'battle') {
       if (app.battleInspectorOpen) { closeBattleInspector(); return true; }
       if (app.battleSubMenu === 'target') {
@@ -6100,11 +6133,16 @@ function bindGlobalEvents() {
   };
 
   // Shop & Workshop Modal buttons
-  $('btnShopBuyTab').onclick = () => { app.shopMode = 'buy'; renderShopModal(); };
-  $('btnShopSellTab').onclick = () => { app.shopMode = 'sell'; renderShopModal(); };
-  $('btnCloseShop').onclick = () => { app.shopOpen = false; $('shopModal').classList.remove('open'); };
+  const switchShopTab = (mode) => {
+    if (app.shopMode !== mode) app.sound.playSfx('sfx_ui_select');
+    app.shopMode = mode;
+    renderShopModal();
+  };
+  $('btnShopBuyTab').onclick = () => switchShopTab('buy');
+  $('btnShopSellTab').onclick = () => switchShopTab('sell');
+  $('btnCloseShop').onclick = closeShopModal;
   const btnCloseWs = $('btnCloseWorkshop');
-  if (btnCloseWs) btnCloseWs.onclick = closeWorkshopModal;
+  if (btnCloseWs) btnCloseWs.onclick = () => closeWorkshopModal(true);
   const wsModal = $('townWorkshopModal');
   if (wsModal) {
     wsModal.onclick = (e) => {
@@ -6202,16 +6240,16 @@ function bindGlobalEvents() {
           return;
         }
         if (!app.menuOpen && !app.shopOpen && !app.workshopOpen && !app.dialogOpen && !app.pvpModalOpen) {
-          if (app.worldMapOpen) closeWorldMapModal();
+          if (app.worldMapOpen) closeWorldMapModal(true);
           else openWorldMapModal();
         }
       } else if (e.code === 'Escape' || e.code === 'KeyM') {
         if (app.pvpModalOpen) closePvpModal();
-        else if (app.worldMapOpen) closeWorldMapModal();
-        else if (app.workshopOpen) closeWorkshopModal();
-        else if (app.shopOpen) { app.shopOpen = false; $('shopModal').classList.remove('open'); }
-        else if (app.dialogOpen) closeOverworldDialog();
-        else if (app.menuOpen) closeMenu();
+        else if (app.worldMapOpen) closeWorldMapModal(true);
+        else if (app.workshopOpen) closeWorkshopModal(true);
+        else if (app.shopOpen) closeShopModal();
+        else if (app.dialogOpen) closeOverworldDialog(true);
+        else if (app.menuOpen) closeMenu(true);
         else openMenu();
       } else if ((e.code === 'Space' || e.code === 'KeyE') && !app.menuOpen && !app.shopOpen && !app.workshopOpen && !app.worldMapOpen && !app.pvpModalOpen) {
         if (app.dialogOpen && e.code === 'Space' && $('owDialogChoices').contains(document.activeElement)) {

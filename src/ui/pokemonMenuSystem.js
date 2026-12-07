@@ -72,6 +72,7 @@ export class PokemonMenuController {
     this.progression = deps.progression;
     this.story = deps.story;
     this.getSave = deps.getSave;
+    this.onTabChange = deps.onTabChange || (() => {});
     this.onSaveChanged = deps.onSaveChanged || (() => {});
     this.onSaveAchievement = deps.onSaveAchievement || (() => {});
     this.onLoadSave = deps.onLoadSave || (() => {});
@@ -1486,7 +1487,12 @@ export class PokemonMenuController {
     const rerender = () => this.renderInto(container);
 
     container.querySelectorAll('[data-menu-tab]').forEach((el) => {
-      el.onclick = () => { this.activeTab = el.dataset.menuTab; this.renderInto(container, { resetScroll: true }); };
+      el.onclick = () => {
+        const changed = this.activeTab !== el.dataset.menuTab;
+        this.activeTab = el.dataset.menuTab;
+        this.renderInto(container, { resetScroll: true });
+        if (changed) this.onTabChange();
+      };
     });
     const closeBtn = container.querySelector('[data-menu-close]');
     if (closeBtn) closeBtn.onclick = () => { if (this.onClose) this.onClose(); };

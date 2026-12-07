@@ -1,7 +1,7 @@
 // SOULBOUND — Component C5: Rich 3-Voice 16-Bit Dark-Fantasy Web Audio Synth Engine
 // 17 Distinct Biome-Matched BGM Compositions (Lead + Harmony/Arp + Bass + Percussion) + Full Gameplay/Battle SFX!
 
-import { HANDHELD_SFX } from './handheldSfx.js';
+import { HANDHELD_SFX } from './handheldSfx.js?v=1.16.14';
 
 const AUDIO_VERSION = new URL(import.meta.url).searchParams.get('v');
 
@@ -147,6 +147,16 @@ export class SoundEngine {
       .catch(() => { /* Procedural sounds below still work offline. */ });
   }
 
+  playAttackCast(element) {
+    const id = `sfx_elem_${String(element || 'neutral').toLowerCase()}`;
+    this.playSfx(Object.hasOwn(HANDHELD_SFX, id) ? id : 'sfx_elem_neutral');
+  }
+
+  playAttackImpact(effectiveness, critical) {
+    this.playSfx(critical || effectiveness >= 2 ? 'sfx_hit_super'
+      : effectiveness > 0 && effectiveness < 1 ? 'sfx_hit_resist' : 'sfx_hit_normal');
+  }
+
   playSfx(sfxId) {
     if (this.muted || this.paused) return;
     this.ensureCtx();
@@ -162,12 +172,19 @@ export class SoundEngine {
     }
     switch (sfxId) {
       case 'sfx_ui_select':
-        this.playTone(660, 0.05, 'square', 0, 0.14); break;
+        this.playTone(435, 0.058, 'sine', 0, 0.09, 'sfx', 365); break;
       case 'sfx_ui_confirm':
-        this.playTone(587, 0.06, 'square', 0, 0.18);
-        this.playTone(880, 0.09, 'square', 0.05, 0.20); break;
+        this.playTone(349, 0.075, 'sine', 0, 0.11);
+        this.playTone(523, 0.118, 'sine', 0.043, 0.15); break;
       case 'sfx_ui_cancel':
-        this.playTone(440, 0.08, 'triangle', 0, 0.2, 'sfx', 240); break;
+        this.playTone(257, 0.12, 'triangle', 0, 0.13, 'sfx', 184); break;
+      case 'sfx_ui_open':
+        this.playTone(204, 0.09, 'sine', 0, 0.06, 'sfx', 410);
+        this.playTone(370, 0.095, 'sine', 0.04, 0.11); break;
+      case 'sfx_ui_back':
+        this.playTone(383, 0.09, 'sine', 0, 0.10, 'sfx', 267); break;
+      case 'sfx_ui_dialog':
+        this.playTone(574, 0.075, 'sine', 0, 0.08, 'sfx', 473); break;
       case 'sfx_step_grass':
         this.playNoise(0.055, 0, 0.12, 1600); break;
       case 'sfx_ledge_jump':
@@ -201,26 +218,40 @@ export class SoundEngine {
         });
         break;
       case 'sfx_hit_normal':
-        this.playNoise(0.09, 0, 0.24, 400);
-        this.playTone(180, 0.10, 'sawtooth', 0, 0.22, 'sfx', 70); break;
+        this.playTone(187, 0.11, 'triangle', 0, 0.21, 'sfx', 101); break;
       case 'sfx_hit_super':
-        this.playNoise(0.14, 0, 0.32, 300);
-        this.playTone(260, 0.16, 'sawtooth', 0, 0.28, 'sfx', 55);
-        this.playTone(880, 0.10, 'square', 0.03, 0.20, 'sfx', 440); break;
+        this.playTone(157, 0.21, 'triangle', 0, 0.28, 'sfx', 67);
+        this.playTone(283, 0.16, 'sine', 0.021, 0.12, 'sfx', 132); break;
       case 'sfx_hit_resist':
-        this.playTone(160, 0.09, 'triangle', 0, 0.18, 'sfx', 110); break;
+        this.playTone(363, 0.09, 'sine', 0, 0.15, 'sfx', 238); break;
+      case 'sfx_elem_neutral':
+        this.playTone(263, 0.07, 'sine', 0, 0.09, 'sfx', 193); break;
       case 'sfx_elem_fire':
-        this.playNoise(0.24, 0, 0.24, 350);
-        this.playTone(190, 0.22, 'sawtooth', 0, 0.18, 'sfx', 95); break;
+        this.playTone(232, 0.17, 'triangle', 0, 0.16, 'sfx', 124); break;
       case 'sfx_elem_water':
-        this.playNoise(0.22, 0, 0.18, 1200);
-        this.playTone(420, 0.20, 'sine', 0, 0.20, 'sfx', 760); break;
+        this.playTone(604, 0.13, 'sine', 0, 0.13, 'sfx', 256);
+        this.playTone(382, 0.12, 'sine', 0.052, 0.10, 'sfx', 181); break;
+      case 'sfx_elem_plant':
+        this.playTone(312, 0.083, 'sine', 0, 0.105, 'sfx', 239);
+        this.playTone(432, 0.068, 'sine', 0.065, 0.095, 'sfx', 312); break;
+      case 'sfx_elem_earth':
+        this.playTone(171, 0.174, 'triangle', 0, 0.18, 'sfx', 79); break;
+      case 'sfx_elem_wind':
+        this.playTone(255, 0.14, 'sine', 0, 0.11, 'sfx', 419); break;
       case 'sfx_elem_lightning':
-        this.playNoise(0.16, 0, 0.22, 2400);
-        [1400, 900, 1650, 750].forEach((f, i) => this.playTone(f, 0.05, 'sawtooth', i * 0.035, 0.18)); break;
+        this.playTone(459, 0.075, 'triangle', 0, 0.13, 'sfx', 188);
+        this.playTone(337, 0.091, 'triangle', 0.063, 0.11, 'sfx', 174); break;
+      case 'sfx_elem_ice':
+        this.playTone(532, 0.168, 'sine', 0, 0.13, 'sfx', 526);
+        this.playTone(721, 0.145, 'sine', 0.033, 0.075, 'sfx', 707); break;
+      case 'sfx_elem_poison':
+        this.playTone(250, 0.128, 'sine', 0, 0.12, 'sfx', 202);
+        this.playTone(448, 0.085, 'sine', 0.044, 0.09, 'sfx', 276); break;
       case 'sfx_elem_dark':
-        this.playTone(220, 0.26, 'sawtooth', 0, 0.20, 'sfx', 82);
-        this.playTone(233, 0.26, 'triangle', 0.04, 0.16, 'sfx', 78); break;
+        this.playTone(241, 0.203, 'sine', 0, 0.15, 'sfx', 105); break;
+      case 'sfx_elem_light':
+        this.playTone(398, 0.187, 'sine', 0, 0.13, 'sfx', 393);
+        this.playTone(587, 0.162, 'sine', 0.041, 0.10, 'sfx', 585); break;
       case 'sfx_pact_throw':
         this.playTone(360, 0.22, 'sine', 0, 0.20, 'sfx', 920); break;
       case 'sfx_pact_break':
