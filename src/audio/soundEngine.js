@@ -12,6 +12,8 @@ export class SoundEngine {
     this.paused = false;
     this.currentBgmId = null;
     this.bgmTimer = null;
+    this.zoneMusicRequest = null;
+    this.zoneMusic = null;
     this.stepIdx = 0;
     this._noiseBuffer = null;
   }
@@ -195,7 +197,61 @@ export class SoundEngine {
   // =========================================================================
   stopBgm() {
     if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+    this.zoneMusicRequest?.abort();
+    this.zoneMusicRequest = null;
+    if (this.zoneMusic) {
+      const { source, fade } = this.zoneMusic;
+      this.zoneMusic = null;
+      const t = this.ctx.currentTime;
+      if (this.ctx.state === 'running') {
+        fade.gain.cancelScheduledValues(t);
+        fade.gain.setValueAtTime(fade.gain.value, t);
+        fade.gain.linearRampToValueAtTime(0, t + 0.11);
+        source.stop(t + 0.12);
+      } else {
+        source.stop();
+      }
+    }
     this.currentBgmId = null;
+  }
+
+  async playZoneBgm(zoneId, fallbackId) {
+    this.ensureCtx();
+    const trackId = `map:${zoneId}`;
+    if (this.currentBgmId === trackId) return;
+    this.stopBgm();
+    this.currentBgmId = trackId;
+    const request = new AbortController();
+    this.zoneMusicRequest = request;
+    try {
+      const url = new URL(`../../assets/audio/overworld/${zoneId}.ogg`, import.meta.url);
+      const res = await fetch(url, { signal: request.signal });
+      if (!res.ok) throw new Error(`Music HTTP ${res.status}`);
+      const buffer = await this.ctx.decodeAudioData(await res.arrayBuffer());
+      if (this.zoneMusicRequest !== request) return;
+
+      const source = this.ctx.createBufferSource();
+      const fade = this.ctx.createGain();
+      const t = this.ctx.currentTime;
+      source.buffer = buffer;
+      source.loop = true;
+      source.loopEnd = buffer.duration;
+      source.connect(fade);
+      fade.connect(this.bgmGain);
+      source.onended = () => { source.disconnect(); fade.disconnect(); };
+      fade.gain.setValueAtTime(0, t);
+      fade.gain.linearRampToValueAtTime(1, t + 0.18);
+      source.start(t);
+      this.zoneMusic = { source, fade };
+    } catch {
+      if (this.zoneMusicRequest === request) {
+        // Preserve music even if the asset isn't cached or this device can't decode Ogg.
+        this.playBgm(fallbackId);
+        this.currentBgmId = trackId;
+      }
+    } finally {
+      if (this.zoneMusicRequest === request) this.zoneMusicRequest = null;
+    }
   }
 
   playBgm(trackId) {
