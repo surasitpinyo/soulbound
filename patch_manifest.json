@@ -1,9 +1,9 @@
 {
-  "version": "1.16.15",
-  "buildTime": "2026-12-07T15:55:15Z",
-  "notes": "เพิ่มอนิเมชันตราพันธสัญญาเรียกคู่หูตอนเปิดฉากสู้ รองรับศึกเดี่ยว ศึกคู่ และโหมดลดการเคลื่อนไหว",
+  "version": "1.16.16",
+  "buildTime": "2026-12-07T23:57:30Z",
+  "notes": "ปรับจุดลงวาร์ป 7 จุด ทิศผังโลกซิลเวอร์–ป่าศักดิ์สิทธิ์ และข้อความนำทางเมื่อยังเข้าไม่ได้ ไม่เปลี่ยนเส้นเชื่อม",
   "fileCount": 1707,
-  "totalBytes": 112569532,
+  "totalBytes": 112570152,
   "files": {
     "assets/audio/battle/bgm_battle_boss.ogg": {
       "sha256": "1030494fdf5fe9f174ff26a9eefb3703dcbe46131e1b09d12f6e71a885a2ca0a",
@@ -6438,7 +6438,7 @@
       "size": 11467
     },
     "data/maps/zone_ancients_necropolis.json": {
-      "sha256": "4a06ffa493c0c3a4bb2a08b26d219fd27969124639b44329da5c8b7c8a6dcdbc",
+      "sha256": "8c69ce627e5a38ee93ac1af231ddad65a36923d4db7ebc1772a1c03a027df24d",
       "size": 13513
     },
     "data/maps/zone_astral_observatory.json": {
@@ -6462,7 +6462,7 @@
       "size": 11669
     },
     "data/maps/zone_covenant_tower.json": {
-      "sha256": "cf99e15ad30664bb9458c0470cc59c517fa2523e8ab92eed8a0dc968c6588843",
+      "sha256": "0e62306e5b7ef0f14db89a4c4693f95e592000940e6a25c1e01ee3554cd04168",
       "size": 3468
     },
     "data/maps/zone_deep_coral_trench.json": {
@@ -6498,7 +6498,7 @@
       "size": 157363
     },
     "data/maps/zone_iron_highlands.json": {
-      "sha256": "0138b71933e91382b47217b407315abcffde99ffcdaada96e8ff109c8a3fa1c9",
+      "sha256": "148dd9546e2c90adaf0e39974302b44c5c0af77eebb5f3505c0ff655ad4526f9",
       "size": 20434
     },
     "data/maps/zone_luminous_spore_glade.json": {
@@ -6506,7 +6506,7 @@
       "size": 125659
     },
     "data/maps/zone_mistwood_depths.json": {
-      "sha256": "2072966677bf9f3ccfee530d45d4305f9d5363b98775932140abfcbfc73fc059",
+      "sha256": "faee99de266fdf186e0e5616d8ca795f86601af90d0880e1759fe8b9f1f1ab77",
       "size": 85313
     },
     "data/maps/zone_mistwood_meadow.json": {
@@ -6518,7 +6518,7 @@
       "size": 14642
     },
     "data/maps/zone_monolith_3_spire.json": {
-      "sha256": "c96dbfacd6f9dd9e5b38cb8bb564058b4b31f73a4fae8eb6bdf74bf98d8e63ea",
+      "sha256": "2ab5f62372c6b38b8a5b384d40d4af7c5056d1d57038244b6f9be024e297c744",
       "size": 76256
     },
     "data/maps/zone_nocturne_mire.json": {
@@ -6534,7 +6534,7 @@
       "size": 164132
     },
     "data/maps/zone_sacred_covenant_woods.json": {
-      "sha256": "f800532d08d455d5ec228be2abc48c8f59d687a4a9924656b7470c485bb0340a",
+      "sha256": "4d923b19c62e2e58c81e9720f1b4df6e98b3b64f7eac9afe5953764b92739e16",
       "size": 17125
     },
     "data/maps/zone_scorpion_oasis_canyon.json": {
@@ -6550,7 +6550,7 @@
       "size": 14387
     },
     "data/maps/zone_solar_plains.json": {
-      "sha256": "5bba1866715f764eef915b7957ea7eb3e4dba1661ab7fbbfd25d3498f8ed770d",
+      "sha256": "80c0a4aa0c514f1f5bf10629c679537a71731e8dfbf8c24d4681e055a8f8acbc",
       "size": 17023
     },
     "data/maps/zone_sunbaked_mesa.json": {
@@ -6654,7 +6654,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "39de9bc9e7e5eaf41666dcc464c2106cf74478357bc912bea9789029378f7bb0",
+      "sha256": "ce741572b7a61319804345cd6191985b2982ea83583e0667674fd71275760d74",
       "size": 23254
     },
     "manifest.json": {
@@ -6666,8 +6666,8 @@
       "size": 73317
     },
     "src/app.js": {
-      "sha256": "c15d20a18a5391a610353f28d96416df427de891e071925dbc832ffd5064a3be",
-      "size": 351183
+      "sha256": "2cbe80e3994fd8722db712f8bda6ebb24fa267afc08209d3df0da37beacec8c2",
+      "size": 351193
     },
     "src/audio/handheldSfx.js": {
       "sha256": "cf56fa9e87ce6bc9e0ac6b0acc235260405cd02b69713ce82247890022324636",
@@ -6830,8 +6830,8 @@
       "size": 19898
     },
     "src/ui/worldMapWidget.js": {
-      "sha256": "2f83c71069d1fb6194cc3ee1624e7dd14e4de834516793db409e3a31bf9464c4",
-      "size": 48511
+      "sha256": "0c914ea7ab641cc4c4486ed4c8adde90a4d121cfa39b643506f29c13f588c134",
+      "size": 49121
     }
   }
 }
