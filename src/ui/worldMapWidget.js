@@ -24,7 +24,7 @@ export const WORLD_MAP_LAYOUT = {
   zone_abyssal_caverns:          { x: 23, y: 46, short: 'ถ้ำทะเลลึก',          act: 3 },
 
   // === ACT 1: Mistwood & Silver River (Center-Left) ===
-  zone_silver_river:             { x: 31, y: 38, short: 'แม่น้ำเงิน',          act: 1 },
+  zone_silver_river:             { x: 31, y: 43, short: 'แม่น้ำเงิน',          act: 1 },
   zone_silver_falls_basin:       { x: 29, y: 68, short: 'แอ่งน้ำตกเงิน',       act: 1 },
   zone_border_town:              { x: 36, y: 54, short: 'เมืองชายแดน',         act: 1 },
   zone_covenant_tower:           { x: 36, y: 68, short: 'หอคอยพันธสัญญา',     act: 1 },
@@ -331,16 +331,31 @@ export class MinimapAndWorldMap {
     const targetZ = this.registry.zonesById.get(targetZid);
     const targetZoneName = targetZ ? targetZ.name_th : targetZid;
     const pathIds = this.findZonePath(curZid, targetZid, saveState);
+    if (!pathIds.length) return null;
     const routeNames = pathIds.map((id) => this.registry.zonesById.get(id)?.name_th || id);
     const title = `ตามหา: ${huntTarget.speciesName || `#${huntTarget.speciesId}`}`;
 
     if (curZid !== targetZid) {
-      const nextZid = pathIds.length >= 2 ? pathIds[1] : targetZid;
+      const nextZid = pathIds[1];
       const nextZ = this.registry.zonesById.get(nextZid);
       const nextName = nextZ ? nextZ.name_th : nextZid;
       const warp = (currentMap.warps || []).find((w) => w.to_zone_id === nextZid);
-      const tx = warp ? Math.round((warp.x1 + (warp.x2 ?? warp.x1)) / 2) : Math.round(currentMap.width / 2);
-      const ty = warp ? Math.round((warp.y1 + (warp.y2 ?? warp.y1)) / 2) : Math.round(currentMap.height / 2);
+      if (!warp) return null;
+      const tx = Math.round((warp.x1 + warp.x2) / 2);
+      const ty = Math.round((warp.y1 + warp.y2) / 2);
+      let blocked = null;
+      for (const id of pathIds.slice(1)) {
+        const access = this.world?.checkZoneAccess(saveState, id);
+        if (access && !access.allowed) {
+          blocked = {
+            name: this.registry.zonesById.get(id)?.name_th || id,
+            hint: access.waitFor === 'Midnight'
+              ? 'เปิดเวลา 00:00–00:59'
+              : access.title || 'ยังไม่ผ่านเงื่อนไขเข้าแมพ',
+          };
+          break;
+        }
+      }
       const dist = Math.round(Math.hypot(tx - player.x, ty - player.y));
       return {
         huntSpeciesId: huntTarget.speciesId,
@@ -355,7 +370,9 @@ export class MinimapAndWorldMap {
         kind: 'warp',
         dist,
         label: nextName,
-        stepText: `ไปทาง ${nextName} → เป้าหมาย: ${targetZoneName} (${huntTarget.methodLabel || '🌿'} Lv.${huntTarget.minLevel}–${huntTarget.maxLevel}) (ห่าง ~${dist} ก้าว)`,
+        stepText: blocked
+          ? `🔒 เส้นทางผ่าน ${blocked.name} ซึ่งยังเข้าไม่ได้: ${blocked.hint}`
+          : `ไปทาง ${nextName} → เป้าหมาย: ${targetZoneName} (${huntTarget.methodLabel || '🌿'} Lv.${huntTarget.minLevel}–${huntTarget.maxLevel}) (ห่าง ~${dist} ก้าว)`,
       };
     }
 

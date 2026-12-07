@@ -66,7 +66,7 @@ import { BattleVfxEngine } from './render/battleVfxEngine.js?v=1.16.14';
 import { BattleTurnDirector } from './render/battleTurnDirector.js';
 import { playEvolutionCutscene } from './render/evolutionCutscene.js';
 import { PokemonMenuController, formatPlaytime } from './ui/pokemonMenuSystem.js?v=1.16.14';
-import { MinimapAndWorldMap } from './ui/worldMapWidget.js';
+import { MinimapAndWorldMap } from './ui/worldMapWidget.js?v=1.16.16';
 import { renderBattleHudPlate, renderMoveButton, renderTypeBadges, renderTribeBadge, renderRarityBadge, renderStatusBadge, ELEMENT_META, STATUS_META, escapeHtml } from './ui/uiComponents.js';
 
 const STARTER_IDS = ['001', '002', '003'];
