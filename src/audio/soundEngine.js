@@ -1,6 +1,25 @@
 // SOULBOUND — Component C5: Rich 3-Voice 16-Bit Dark-Fantasy Web Audio Synth Engine
 // 17 Distinct Biome-Matched BGM Compositions (Lead + Harmony/Arp + Bass + Percussion) + Full Gameplay/Battle SFX!
 
+import { HANDHELD_SFX } from './handheldSfx.js';
+
+const AUDIO_VERSION = new URL(import.meta.url).searchParams.get('v');
+
+function audioAsset(path) {
+  const url = new URL(`../../assets/audio/${path}`, import.meta.url);
+  if (AUDIO_VERSION) url.searchParams.set('v', AUDIO_VERSION);
+  return url;
+}
+
+const RECORDED_BATTLE_FALLBACKS = Object.freeze({
+  bgm_battle_wild: 'bgm_battle_wild',
+  bgm_battle_trainer: 'bgm_battle_trainer',
+  bgm_battle_champion: 'bgm_battle_champion',
+  bgm_battle_boss: 'bgm_battle_final',
+  bgm_battle_final: 'bgm_battle_final',
+  bgm_battle_pvp: 'bgm_battle_trainer',
+});
+
 export class SoundEngine {
   constructor() {
     this.ctx = null;
@@ -12,10 +31,12 @@ export class SoundEngine {
     this.paused = false;
     this.currentBgmId = null;
     this.bgmTimer = null;
-    this.zoneMusicRequest = null;
-    this.zoneMusic = null;
+    this.musicRequest = null;
+    this.recordedMusic = null;
     this.stepIdx = 0;
     this._noiseBuffer = null;
+    this._sfxBank = null;
+    this._sfxRequested = false;
   }
 
   ensureCtx() {
@@ -114,8 +135,31 @@ export class SoundEngine {
   // =========================================================================
   // FULL GAMEPLAY, STATUS, ELEMENTAL & BATTLE SFX
   // =========================================================================
+  preloadSfx() {
+    if (!this.ctx || this._sfxRequested) return;
+    this._sfxRequested = true;
+    const url = audioAsset('sfx/handheld-bank.wav');
+    fetch(url).then((res) => {
+      if (!res.ok) throw new Error(`SFX HTTP ${res.status}`);
+      return res.arrayBuffer();
+    }).then((bytes) => this.ctx.decodeAudioData(bytes))
+      .then((buffer) => { this._sfxBank = buffer; })
+      .catch(() => { /* Procedural sounds below still work offline. */ });
+  }
+
   playSfx(sfxId) {
+    if (this.muted || this.paused) return;
     this.ensureCtx();
+    this.preloadSfx();
+    const cue = Object.hasOwn(HANDHELD_SFX, sfxId) ? HANDHELD_SFX[sfxId] : null;
+    if (this._sfxBank && cue && this.ctx.state === 'running') {
+      const source = this.ctx.createBufferSource();
+      source.buffer = this._sfxBank;
+      source.connect(this.sfxGain);
+      source.onended = () => source.disconnect();
+      source.start(0, cue[0], cue[1]);
+      return;
+    }
     switch (sfxId) {
       case 'sfx_ui_select':
         this.playTone(660, 0.05, 'square', 0, 0.14); break;
@@ -146,6 +190,7 @@ export class SoundEngine {
         [440, 554, 659, 880].forEach((f, i) => this.playTone(f, 0.10, 'triangle', i * 0.05, 0.18)); break;
       case 'sfx_debuff':
         [622, 523, 440, 349].forEach((f, i) => this.playTone(f, 0.10, 'triangle', i * 0.05, 0.18)); break;
+      case 'sfx_battle_enter':
       case 'sfx_alert_exclaim':
         this.playTone(988, 0.06, 'square', 0, 0.26);
         this.playTone(1318, 0.16, 'square', 0.06, 0.28); break;
@@ -178,6 +223,9 @@ export class SoundEngine {
         this.playTone(233, 0.26, 'triangle', 0.04, 0.16, 'sfx', 78); break;
       case 'sfx_pact_throw':
         this.playTone(360, 0.22, 'sine', 0, 0.20, 'sfx', 920); break;
+      case 'sfx_pact_break':
+        this.playNoise(0.10, 0, 0.13, 1650);
+        this.playTone(560, 0.12, 'triangle', 0, 0.15, 'sfx', 170); break;
       case 'sfx_pact_shake':
         this.playTone(320, 0.08, 'triangle', 0, 0.18, 'sfx', 420);
         this.playTone(290, 0.08, 'triangle', 0.12, 0.16, 'sfx', 380); break;
@@ -197,11 +245,11 @@ export class SoundEngine {
   // =========================================================================
   stopBgm() {
     if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
-    this.zoneMusicRequest?.abort();
-    this.zoneMusicRequest = null;
-    if (this.zoneMusic) {
-      const { source, fade } = this.zoneMusic;
-      this.zoneMusic = null;
+    this.musicRequest?.abort();
+    this.musicRequest = null;
+    if (this.recordedMusic) {
+      const { source, fade } = this.recordedMusic;
+      this.recordedMusic = null;
       const t = this.ctx.currentTime;
       if (this.ctx.state === 'running') {
         fade.gain.cancelScheduledValues(t);
@@ -215,46 +263,67 @@ export class SoundEngine {
     this.currentBgmId = null;
   }
 
-  async playZoneBgm(zoneId, fallbackId) {
+  playZoneBgm(zoneId, fallbackId) {
+    return this.playRecordedBgm(`map:${zoneId}`, `overworld/${zoneId}.ogg`, fallbackId);
+  }
+
+  playBgm(trackId) {
+    if (trackId === 'bgm_title' || trackId === 'bgm_victory_fanfare') {
+      const loop = trackId === 'bgm_title';
+      return this.playRecordedBgm(`extra:${trackId}`, `extra/${trackId}.ogg`, loop ? null : trackId, loop);
+    }
+    if (Object.hasOwn(RECORDED_BATTLE_FALLBACKS, trackId)) {
+      return this.playRecordedBgm(`battle:${trackId}`, `battle/${trackId}.ogg`, RECORDED_BATTLE_FALLBACKS[trackId]);
+    }
+    return this.playLegacyBgm(trackId);
+  }
+
+  async playRecordedBgm(trackId, path, fallbackId, loop = true) {
     this.ensureCtx();
-    const trackId = `map:${zoneId}`;
+    this.preloadSfx();
     if (this.currentBgmId === trackId) return;
     this.stopBgm();
     this.currentBgmId = trackId;
     const request = new AbortController();
-    this.zoneMusicRequest = request;
+    this.musicRequest = request;
     try {
-      const url = new URL(`../../assets/audio/overworld/${zoneId}.ogg`, import.meta.url);
+      const url = audioAsset(path);
       const res = await fetch(url, { signal: request.signal });
       if (!res.ok) throw new Error(`Music HTTP ${res.status}`);
       const buffer = await this.ctx.decodeAudioData(await res.arrayBuffer());
-      if (this.zoneMusicRequest !== request) return;
+      if (this.musicRequest !== request) return;
 
       const source = this.ctx.createBufferSource();
       const fade = this.ctx.createGain();
       const t = this.ctx.currentTime;
       source.buffer = buffer;
-      source.loop = true;
+      source.loop = loop;
       source.loopEnd = buffer.duration;
       source.connect(fade);
       fade.connect(this.bgmGain);
-      source.onended = () => { source.disconnect(); fade.disconnect(); };
+      source.onended = () => {
+        source.disconnect(); fade.disconnect();
+        if (this.recordedMusic?.source === source) {
+          this.recordedMusic = null;
+          this.currentBgmId = null;
+        }
+      };
       fade.gain.setValueAtTime(0, t);
       fade.gain.linearRampToValueAtTime(1, t + 0.18);
       source.start(t);
-      this.zoneMusic = { source, fade };
+      this.recordedMusic = { source, fade };
     } catch {
-      if (this.zoneMusicRequest === request) {
+      if (this.musicRequest === request) {
         // Preserve music even if the asset isn't cached or this device can't decode Ogg.
-        this.playBgm(fallbackId);
+        if (fallbackId) this.playLegacyBgm(fallbackId);
         this.currentBgmId = trackId;
       }
     } finally {
-      if (this.zoneMusicRequest === request) this.zoneMusicRequest = null;
+      if (this.musicRequest === request) this.musicRequest = null;
     }
   }
 
-  playBgm(trackId) {
+  playLegacyBgm(trackId) {
     this.ensureCtx();
     if (this.currentBgmId === trackId) return;
     this.stopBgm();

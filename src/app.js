@@ -57,7 +57,7 @@ import {
   TradeRoomClient, packMonsterForTrade, unpackTradedMonster,
   ensureOriginUid, validateTradeOffer, validateIncomingTrade, recordSentOriginUid, unrecordSentOriginUid,
 } from './engine/tradeSystem.js';
-import { SoundEngine } from './audio/soundEngine.js?v=1.16.12';
+import { SoundEngine } from './audio/soundEngine.js?v=1.16.13';
 import { OverworldRenderer, getTransparentMonsterCanvas, getPropFootprint } from './render/overworldRenderer.js';
 import { renderBattleArena, preloadBattleArenaBg } from './render/battleArenaRenderer.js';
 import { getBattleIdleCanvas } from './render/battleIdleRenderer.js';
@@ -2803,8 +2803,12 @@ function buildDirectorHooks() {
     },
     onShinyIntro: (ev) => { app.vfx.playShinyIntro(ev.side === 'enemy' ? 750 : 280, ev.side === 'enemy' ? 185 : 320); },
     onCapture: (ev, step) => {
-      if (step === 'throw') app.vfx.playCaptureSequence(280, 320, 750, 185, () => {});
-      if (step === 'caught') app.sound.playSfx('sfx_level_up');
+      if (step === 'throw') {
+        app.sound.playSfx('sfx_pact_throw');
+        app.vfx.playCaptureSequence(280, 320, 750, 185, () => {});
+      } else if (step === 'shake') app.sound.playSfx('sfx_pact_shake');
+      else if (step === 'caught') app.sound.playSfx('sfx_pact_sealed');
+      else if (step === 'break') app.sound.playSfx('sfx_pact_break');
     },
     onSfx: (id) => app.sound.playSfx(id),
   };
@@ -2853,7 +2857,8 @@ function startWildBattle(wild) {
       isRiftAlpha: Boolean(wild.is_rift_alpha),
     },
   });
-  app.sound.playBgm('bgm_battle_wild');
+  app.sound.playBgm(wild.method === 'static_legendary' || wild.is_rift_alpha
+    ? 'bgm_battle_boss' : 'bgm_battle_wild');
   const isFishing = String(wild.method || '').startsWith('fishing');
   app.battleState.isRareWild = Boolean(wild.is_rare);
   const intro = wild.is_rift_alpha
@@ -3384,7 +3389,7 @@ function startPvpBattle({ format = '1v1', levelRule = 'flat50', opponentName = '
       npcDef: { battle_type: 'pvp', name_th: title },
     },
   });
-  app.sound.playBgm('bgm_battle_boss');
+  app.sound.playBgm('bgm_battle_pvp');
   enterBattleScreen(title);
 }
 
@@ -3989,11 +3994,12 @@ function startTrainerBattle(battleId, isRematch = false) {
     battleMeta: { npcDef: built.def, isRematch, expShare: app.save.settings.exp_share !== false, crestBonuses: getEffectivePveBonuses() },
   });
   const bType = String(built.def.battle_type || '').toLowerCase();
-  const battleBgm = (bType === 'raid_boss' || bType === 'story_boss' || bType === 'final_boss')
+  const raid = ['raid_boss', 'story_boss', 'legendary_trial', 'mythical_boss', 'boss'].includes(bType);
+  const champion = ['champion', 'elite_four', 'warden', 'warden_boss', 'gym_leader', 'rival', 'postgame_boss'].includes(bType);
+  const battleBgm = bType === 'final_boss' || built.def.battle_id === 'battle_epilogue_rift_sovereign'
     ? 'bgm_battle_final'
-    : (['champion', 'elite_four', 'warden', 'warden_boss', 'gym_leader', 'rival', 'boss'].includes(bType)
-      ? 'bgm_battle_champion'
-      : 'bgm_battle_trainer');
+    : raid ? 'bgm_battle_boss'
+      : champion ? 'bgm_battle_champion' : 'bgm_battle_trainer';
   app.sound.playBgm(battleBgm);
   enterBattleScreen(`⚔️ เข้าปะทะ ${built.def.name_th}!`);
 }
@@ -4067,7 +4073,7 @@ function playBattleIntroCutscene({ isWild = true, isBoss = false, rareTier = nul
         ? '#4c0519'
         : (isBoss ? '#450a1e' : '#172554'));
 
-    app.sound.playSfx(isSpecialRare ? 'sfx_shiny_sparkle' : 'sfx_ui_confirm');
+    app.sound.playSfx(isSpecialRare ? 'sfx_shiny_sparkle' : 'sfx_battle_enter');
 
     const step = (now) => {
       const elapsed = now - start;
@@ -5712,12 +5718,15 @@ function mainLoop(now) {
             : null;
           openOverworldDialog(access.title || '⚠️ พื้นที่นี้อันตรายเกินไป!', access.reason, choices);
         } else {
+          app.sound.playSfx('sfx_warp_door');
           transitionToZone(evt.warp.to_zone_id, evt.warp.to_x, evt.warp.to_y, evt.warp.to_facing || null);
         }
       } else if (evt && evt.type === 'wild_encounter') {
         if (evt.repelExpired) showToast('💨 ฤทธิ์ธูปไล่อสูรหมดลงแล้ว');
         startWildBattle(evt.encounter);
       } else if (evt && evt.type === 'step_complete' && canControl) {
+        const { x, y } = app.core.world.player;
+        if (app.core.world.getTileDef(x, y)?.flags?.includes('rustle_fx')) app.sound.playSfx('sfx_step_grass');
         refreshGroundBadge();
         if (evt.eggReady) {
           clearInputState();
@@ -5830,6 +5839,15 @@ function mainLoop(now) {
 }
 
 function bindGlobalEvents() {
+  // Browsers require a user gesture before title audio can start.
+  const unlockTitleAudio = () => {
+    if (app.screen !== 'title') return;
+    window.removeEventListener('pointerdown', unlockTitleAudio, true);
+    window.removeEventListener('keydown', unlockTitleAudio, true);
+    app.sound.playBgm('bgm_title');
+  };
+  window.addEventListener('pointerdown', unlockTitleAudio, true);
+  window.addEventListener('keydown', unlockTitleAudio, true);
   // Title buttons
   $('btnContinue').onclick = async () => {
     if (app.mostRecentSlot == null) return;
