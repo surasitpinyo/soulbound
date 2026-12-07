@@ -1,165 +1,201 @@
 {
-  "version": "1.16.12",
-  "buildTime": "2026-12-07T14:08:45Z",
-  "notes": "เพิ่มเพลงบรรเลงต้นฉบับแบบวนลูปประจำฉากเดินสำรวจครบ 39 แผนที่ คงเพลงต่อสู้และเสียงเอฟเฟกต์เดิม",
-  "fileCount": 1696,
-  "totalBytes": 114811802,
+  "version": "1.16.13",
+  "buildTime": "2026-12-07T14:37:50Z",
+  "notes": "ปรับชุดเสียง Handheld: เพลงแมพ 39 เพลง เพลงต่อสู้ 6 แบบ เพลงหน้าหลักและฉลองชัย พร้อมเอฟเฟกต์ต้นฉบับ 28 เสียง",
+  "fileCount": 1706,
+  "totalBytes": 112381768,
   "files": {
+    "assets/audio/battle/bgm_battle_boss.ogg": {
+      "sha256": "1030494fdf5fe9f174ff26a9eefb3703dcbe46131e1b09d12f6e71a885a2ca0a",
+      "size": 215589
+    },
+    "assets/audio/battle/bgm_battle_champion.ogg": {
+      "sha256": "ebdb8f1ab8dad6257f716602fa38538184502c9edb6e2f913f24bbfb332f470e",
+      "size": 208016
+    },
+    "assets/audio/battle/bgm_battle_final.ogg": {
+      "sha256": "cacfd33d288bc7fc57cbc296a100ab78fc900fe1f71ab9367b6590bed8251374",
+      "size": 209273
+    },
+    "assets/audio/battle/bgm_battle_pvp.ogg": {
+      "sha256": "3f320938051d721269a9966656087c833f6715683333ad61302eabd89476b5e1",
+      "size": 201919
+    },
+    "assets/audio/battle/bgm_battle_trainer.ogg": {
+      "sha256": "695b2ffd69af7b1af01752f0693bacc4a0a6153c65124da500b8a597ced4e544",
+      "size": 208185
+    },
+    "assets/audio/battle/bgm_battle_wild.ogg": {
+      "sha256": "e6714b48dd4cd00088aa5094abed7f016adceabce9720e33b3be9294cb2ef2f7",
+      "size": 218097
+    },
+    "assets/audio/extra/bgm_title.ogg": {
+      "sha256": "46cdc59c33b06330b24ea1d96e8484e7acce02f625be8cb98ebb2f367cefa9ac",
+      "size": 146591
+    },
+    "assets/audio/extra/bgm_victory_fanfare.ogg": {
+      "sha256": "27ba435d53907ce1e1b315cc29af55eda4ed57d45dae5c6676f43f4267bb0ba7",
+      "size": 20388
+    },
     "assets/audio/overworld/zone_abyssal_caverns.ogg": {
-      "sha256": "fa7ed41d875fa3071173be562f22575db28862e6c0b1135f0d65505db403aff4",
-      "size": 352723
+      "sha256": "bf8debe7cf466343023ee8e1cb0a64398bd79be5ebeacb84d6b475678af270bb",
+      "size": 240006
     },
     "assets/audio/overworld/zone_abyssal_spire_rim.ogg": {
-      "sha256": "be5095d165b393a9e2ac18c7d2287ea3d04713f5b366f2dca2d43bb361e81198",
-      "size": 332119
+      "sha256": "13a69c8e6ba5d5f00426e2890d5f8ee6ab49de025891fde526c4424ca862d212",
+      "size": 215609
     },
     "assets/audio/overworld/zone_ancients_necropolis.ogg": {
-      "sha256": "f953928fceab840621bd0458b8b1389a58d08c8c170239b2da97f15602979931",
-      "size": 375452
+      "sha256": "dd292f71fdf5575a3f0a24d14bcd415620e4ca1ed506ae75d805668d3d843404",
+      "size": 235857
     },
     "assets/audio/overworld/zone_astral_observatory.ogg": {
-      "sha256": "013beb3a77fa31dd67a0f418f058f37f1cef4eaf6bee9f1ba2ddf4a886bac652",
-      "size": 325072
+      "sha256": "8684c165f685154df43dee4b4ef0cd5584ad31608a09e2965235cf8147244d4e",
+      "size": 195904
     },
     "assets/audio/overworld/zone_border_town.ogg": {
-      "sha256": "02d55a41e04bcee7c72f98ed69ad224e4da8f82dd701a59cba4308366dc5a818",
-      "size": 252048
+      "sha256": "5ebe2aead72c0d2810e3b2c2b8a84195788a67e6ced451b882d0da1298aff7e4",
+      "size": 170902
     },
     "assets/audio/overworld/zone_catacomb_crypts.ogg": {
-      "sha256": "26225c8fc5da0921bff347a4ef630fb42b649320ab430254dd808d8f4092cc28",
-      "size": 393212
+      "sha256": "799a159dfd89b5d3990f0fcd3f78cdd0e98f18d503f8a9c8c5688658cfbff563",
+      "size": 252228
     },
     "assets/audio/overworld/zone_clockwork_foundry.ogg": {
-      "sha256": "90d02115bee1c00893ab3ffda9f9476b5fcf1b562021a3864a568e0a0020245e",
-      "size": 271237
+      "sha256": "bc45969df7a0e690e23a218e1dbac161a4158ead50d950cfc42c714452894637",
+      "size": 193464
     },
     "assets/audio/overworld/zone_core_chasm.ogg": {
-      "sha256": "b8dbeee52438de6f531d65281f4fa428b0e0c73011e6cff8a3a3287e14f21d46",
-      "size": 292858
+      "sha256": "fed579dfa29bab49579d592ae3b46f5a097906bb9757ac8a4c7546a45d414975",
+      "size": 201511
     },
     "assets/audio/overworld/zone_covenant_tower.ogg": {
-      "sha256": "07dd59e44ad9ab75549408a55e0e4a8bb8bc3705d5bfcebd4c430fdcb2c59f9c",
-      "size": 355108
+      "sha256": "66fb7559fe50cb9aaa583c4a9cb370a0885e91abbc14a79b98ebca70f062d3bb",
+      "size": 224539
     },
     "assets/audio/overworld/zone_deep_coral_trench.ogg": {
-      "sha256": "627e9d66e8f7400619fb1309507c1dc25701696125581ccd42db3d63217a4999",
-      "size": 392712
+      "sha256": "5e4a9e138fe13962a15855fd2ae150bc29babc96c4be75d3bc63ed1afd39c156",
+      "size": 232747
     },
     "assets/audio/overworld/zone_dimensional_rift_depths.ogg": {
-      "sha256": "a37f5836150a2cadd070bf3671decc12758615709c6b5c43aaaead1f39bf7b5b",
-      "size": 337464
+      "sha256": "05563a29e5cd17e078bfeafcbdab8b665e75502ef7391b42a01ab38c4665aa2b",
+      "size": 221078
     },
     "assets/audio/overworld/zone_eclipse_willow_fen.ogg": {
-      "sha256": "8d5114bd180dd83a62db45082ecfdcc985a82e3bbf8cbc9a1c8fb13a983c38c6",
-      "size": 252084
+      "sha256": "d1dc91b429532653266e8935b50f679aec0a5ff54f09a29b4224f48fe8d67003",
+      "size": 192858
     },
     "assets/audio/overworld/zone_emerald_canopy_ridge.ogg": {
-      "sha256": "b5f3c41d913aa62297216cd3eece56e16b0f2d06d276f104b9b8cc43b7951e87",
-      "size": 226666
+      "sha256": "f4f2d67dcd46ced9cc04c7de62514b10fa93810a7808f13db8926c757028158f",
+      "size": 139957
     },
     "assets/audio/overworld/zone_forgotten_moon_tower.ogg": {
-      "sha256": "cbd884919a550bac182f8d27503920c9b1137ef4964a1e14c9e1dda00489347d",
-      "size": 297597
+      "sha256": "5e2a67bf571c00559153739aebd7095bfcb2550eb5ff6f2835e21e9a8abf3e05",
+      "size": 187641
     },
     "assets/audio/overworld/zone_frost_pillar_valley.ogg": {
-      "sha256": "3add3bee113b9a7027093a61f461cd3da379539e9df195fadf12f98a5f5378a6",
-      "size": 301236
+      "sha256": "657e0acdeac73902b16a1100c77742b620c6b9e5ee526235e887725cf2e4664c",
+      "size": 172911
     },
     "assets/audio/overworld/zone_glacier_crystal_shelf.ogg": {
-      "sha256": "707b3a4c0b7d05a2c2acc994e47ea1c1f56cb444116b8a3984d227a2a683e57b",
-      "size": 281476
+      "sha256": "9b33de8e5c9b8e26c2e5bb0b33b144a0748c46019ae5b9fe28e670f125ce958c",
+      "size": 158670
     },
     "assets/audio/overworld/zone_iron_caldera.ogg": {
-      "sha256": "85c05537abc1b84abe5528a7caff499f10e9644859ce2916b4f9630cdca033a4",
-      "size": 300949
+      "sha256": "8f70f1876663e4f142ebad97e8c841e82bb25c4bf197371463f65221522f58dd",
+      "size": 214283
     },
     "assets/audio/overworld/zone_iron_highlands.ogg": {
-      "sha256": "bbac2f476894b2422472e01b3a09ad06c8cecf7a057b1dac8b13b4beef7cdd41",
-      "size": 312446
+      "sha256": "fb6bc56a44fe7f90209e048b9a45d5c895a51b61350766f5b315dbc1abe54b49",
+      "size": 203756
     },
     "assets/audio/overworld/zone_luminous_spore_glade.ogg": {
-      "sha256": "1bcb4afd64b5c49308d9740c96afec1e4559ddd8357f245821198734db72e0a7",
-      "size": 365587
+      "sha256": "1d4564fce71f796f0d363a7c06fdae68ec3ec686d8b252e522f0a24908ddb088",
+      "size": 210221
     },
     "assets/audio/overworld/zone_mistwood_depths.ogg": {
-      "sha256": "1097e2c3a07d488b8d5ab59b1557209649d5a421f7be3feea453c67e6b0b762a",
-      "size": 339926
+      "sha256": "c9d510d6f38e6f4fc3f482d007fbd771609f98109edc16fa99b2ca639001a715",
+      "size": 245299
     },
     "assets/audio/overworld/zone_mistwood_meadow.ogg": {
-      "sha256": "a68e218f4248ce80e17352d087e4b5bafb2b8bf1581920d2f8e83a0aa870051d",
-      "size": 233834
+      "sha256": "dbdc7f10790b09439d0978a1daf07ccaa6e1509c7f46bd5fe26476eaa2f6bc51",
+      "size": 150019
     },
     "assets/audio/overworld/zone_mistwood_outskirts.ogg": {
-      "sha256": "737c363b0e4b64f0e33f98c919ea51012e91e8c5d79299d2f5f7a1be08d8775a",
-      "size": 304797
+      "sha256": "bf04cce841c3bb1c574b42cacb78ae0036233060de66dc96c3d613d28289cd9d",
+      "size": 189002
     },
     "assets/audio/overworld/zone_monolith_3_spire.ogg": {
-      "sha256": "fd7db5eec1c1142155e28251ade8298122b9504eb29d8d40d4696777ef32655b",
-      "size": 341627
+      "sha256": "c48fcfd95634b29e763f05093a800dfa1b670138b22bc76d6f2df4216b54362b",
+      "size": 219964
     },
     "assets/audio/overworld/zone_nocturne_mire.ogg": {
-      "sha256": "7746afdb1189965a995485fcffd12d8eb549c1298ea9cdf14d80eee0f7d4c3b3",
-      "size": 312537
+      "sha256": "0962a865e941117da21d54ba39ac90839fedc59392e6ec6b15957e4cb539c8a0",
+      "size": 233575
     },
     "assets/audio/overworld/zone_obsidian_desert.ogg": {
-      "sha256": "7e5b53d2e1b14bf9b9cc79430abadb1febe024a05a4fc279beb66b655e7ff19f",
-      "size": 343664
+      "sha256": "7e93330b5e319da6dbe53fd8516d6cc97242c9969a18664fc65d8b85bf12176e",
+      "size": 218744
     },
     "assets/audio/overworld/zone_primordial_highlands.ogg": {
-      "sha256": "0947e5dc4f2240800693e633ac9ab56cd21dc9eb00d59b028e4e593bbd4d72c7",
-      "size": 292113
+      "sha256": "e948a18bbf0951f0497d4e2ca4bd17d700743fd832dbedda360bd68b685eedec",
+      "size": 187958
     },
     "assets/audio/overworld/zone_sacred_covenant_woods.ogg": {
-      "sha256": "2fe62f0fca5dc648b12090f4ad078aa329203c1920f896af3e0263defdf936e0",
-      "size": 282000
+      "sha256": "4a4d29bc3ea19bf9dbf6d0b8cbf70d7e5c11a5b104b34b9db24779952c437c91",
+      "size": 175358
     },
     "assets/audio/overworld/zone_scorpion_oasis_canyon.ogg": {
-      "sha256": "0fb503a581fd874d95c80bb6bed6f85ef455cd858e53627b7c492cba9493754f",
-      "size": 306670
+      "sha256": "ac251866d7d7aed6aad2ea99f33b81c0b338e0a79328a6ec80d02622a33674e8",
+      "size": 199150
     },
     "assets/audio/overworld/zone_silver_falls_basin.ogg": {
-      "sha256": "84eadd82c3ec7f6a5598d04eb6ef24cd18d5333d3f8588edd73100b2105247d5",
-      "size": 300828
+      "sha256": "72e918cf0c4625dd85fa124957bbd36635d5429f151d3537d2f1bdae6ac7f919",
+      "size": 186275
     },
     "assets/audio/overworld/zone_silver_river.ogg": {
-      "sha256": "64d6c723f4fad1e90a6b850ed8ab307bc8fd0b2f0cd4927d59d56552fe54c9fc",
-      "size": 246194
+      "sha256": "0530aeb070005eaf8f57b495df7cc49454e31065da486890f5a79d19ff829442",
+      "size": 157339
     },
     "assets/audio/overworld/zone_solar_plains.ogg": {
-      "sha256": "71e8ad35881c8f3df4b78c43b9991d08d36328a161f9996bfeb89621b79d1642",
-      "size": 292157
+      "sha256": "448f73dfd3edb42ad914ffba0906f38075f8c9d51f3b530ceb0122157c93a3df",
+      "size": 191826
     },
     "assets/audio/overworld/zone_sunbaked_mesa.ogg": {
-      "sha256": "c2e00fcd54f2b80a2e9cea5e682da169e2e98cf13ff3c2afb5b087517f0073e5",
-      "size": 308747
+      "sha256": "aa78d90354756c172ef26ab45fe562ee135d7763e0d5cc8fce6a5267eaf34d62",
+      "size": 205690
     },
     "assets/audio/overworld/zone_sunfire_sanctum.ogg": {
-      "sha256": "73a2c6536f8aed84eb10a9a9beda0ac0cd409108858a099a50e16d059abc17c4",
-      "size": 351671
+      "sha256": "cd5dfbaf7640ee2d912fbf49c2e5a8451f447cd9cc92b2554fe87c37842d3935",
+      "size": 220423
     },
     "assets/audio/overworld/zone_sunken_kelp_grotto.ogg": {
-      "sha256": "7b10e6b39ee5fbb54a38c62e615fb286c13276b6778406410a66ae283f3460ac",
-      "size": 278258
+      "sha256": "7137bb0bbcf508e5fbde9b73f49d262aa455b5386126778db5fafe202db92fe5",
+      "size": 175666
     },
     "assets/audio/overworld/zone_uncharted_wilds.ogg": {
-      "sha256": "fbaa4e034201d85c59f5305a5a0bffe322cd67d2ef47355c997ac2633511877e",
-      "size": 318367
+      "sha256": "eb412b037a9cddbf4d4ece8f99c5354736a00e47161218d9ea3f39bc6e8e9a93",
+      "size": 187844
     },
     "assets/audio/overworld/zone_valdoria_safari_isle.ogg": {
-      "sha256": "234b0f93291501db3008bbe80505ba1975635f694d9a13be5f021f9b2aae4339",
-      "size": 303376
+      "sha256": "8d9fa73df449da6a13c61bc4b8413414325a74bc0fa2e7a4bd39a9db8d292e22",
+      "size": 180321
     },
     "assets/audio/overworld/zone_western_port.ogg": {
-      "sha256": "536a725bcbb2beac49d700648b58917e509a64ae5e6e81c2ca1b0c2c07dc798b",
-      "size": 242029
+      "sha256": "6a851cdfeadc9a56eed551cae00b91d07d868c653ccb6eab8e3720cf0f3436b8",
+      "size": 162838
     },
     "assets/audio/overworld/zone_whispering_bramble.ogg": {
-      "sha256": "68927f8d97e6dbdc46eb8be34b2812289032e7783d0289b78a76f6a8206a7014",
-      "size": 365924
+      "sha256": "61d6a1da0a89eef2b51438ec86663a560f4e6d13ad9cda1748bc31a9497c6712",
+      "size": 220391
     },
     "assets/audio/overworld/zone_zephyr_sun_cliffs.ogg": {
-      "sha256": "1a02514decd40d9973fd6320a648a85720bbaf0bf9865c685d922319b0324474",
-      "size": 207198
+      "sha256": "c36acd9f0d688a01e3eae3cfa5af481ff144c7422bf02773b1b321021caf616d",
+      "size": 130677
+    },
+    "assets/audio/sfx/handheld-bank.wav": {
+      "sha256": "878957a9bcf377a6a479e073aad54bae869c6a8957528ce3e1449e6bd9802e1d",
+      "size": 424268
     },
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": {
       "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb",
@@ -6618,7 +6654,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "867921652868f28489f149683d5173bda47f8cd330fc97e6187043b1135cfce9",
+      "sha256": "a77d2a5db4cc815f0e80a5596ab04974bf307f6d28e19d59cfa3734741e8fc56",
       "size": 23254
     },
     "manifest.json": {
@@ -6630,12 +6666,16 @@
       "size": 73317
     },
     "src/app.js": {
-      "sha256": "0e4efb659039fa5b2028b9067052a1ce64a5b0790f38d709f57d094174e3efd9",
-      "size": 347058
+      "sha256": "39f516d280726557150e0a194e4d874b544adf90ed95d25a8cbad781016abaf7",
+      "size": 348170
+    },
+    "src/audio/handheldSfx.js": {
+      "sha256": "9f10ac50aedc6ee63b5d04cee5afeec1dcd3d7a2ab0a3ec27ac66fc7bc141d62",
+      "size": 1511
     },
     "src/audio/soundEngine.js": {
-      "sha256": "bf2e6bc0da672314b9d3d1910bdf7da98d4988f4d5923fd17fca67ba66630b03",
-      "size": 18354
+      "sha256": "3477de81ad45660a0996468d437910d7dbdb130f2b0eb5757f85233403baf875",
+      "size": 20833
     },
     "src/engine/achievements.js": {
       "sha256": "1a8213982d55673adc08c07d8d42c6fc4c9978699496867fd169149700bc451e",
