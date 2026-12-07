@@ -1,9 +1,9 @@
 {
-  "version": "1.16.8",
-  "buildTime": "2026-12-07T10:09:41Z",
-  "notes": "ปรับสไปรต์เผ่า Cursed ครบ 186 ร่าง (ไม่รวม Legendary)",
+  "version": "1.16.9",
+  "buildTime": "2026-12-07T11:39:00Z",
+  "notes": "รีเวิร์คสไปรต์ Construct 42 ร่าง และ Spirit 37 ร่าง (รวม Onishogun ฉบับแก้ดาบ)",
   "fileCount": 1656,
-  "totalBytes": 103917046,
+  "totalBytes": 102754397,
   "files": {
     "assets/backgrounds/battle/bg_abyssal_rift.jpg": {
       "sha256": "55be7a3ca961dcd1a11529043264d10dea82f0fefb512037e300bd4df90635bb",
@@ -5794,172 +5794,172 @@
       "size": 49619
     },
     "assets/sprites/monsters/372_s1_front.png": {
-      "sha256": "4e5b644bfbd094c10895963bdf4098aac2623076843a57915aa22de5d4502852",
-      "size": 39374
+      "sha256": "7906dfb9c5ae9697703506f5da199a174c3b3304ebb2cc827b3b2bc61d7ab610",
+      "size": 28105
     },
     "assets/sprites/monsters/372_s2_front.png": {
-      "sha256": "c885c5879f41224d78334ea0dec2845d958fb7a8ab165a93b6fc17550f60f00e",
-      "size": 43947
+      "sha256": "8b17f57759ff6854c5d517dd091075e8a3cf79d2d6f215cea71dac7848e44bbd",
+      "size": 30885
     },
     "assets/sprites/monsters/373_s1_front.png": {
-      "sha256": "d65389dbab6ed1c181de9fbd8dc75fc031d5d41498434022391d86a78bd07041",
-      "size": 31462
+      "sha256": "42811607e32a223b763b6798c86f07233784bc7dda6a9f618fc3ac9d9a72bfba",
+      "size": 23691
     },
     "assets/sprites/monsters/373_s2_front.png": {
-      "sha256": "053a981a4dc760eaf02e44f2f5b60b1ddca5b6357b1c78f7f7cb4fd0966f6455",
-      "size": 41922
+      "sha256": "2f6f1266b805cead20ea4df37b578e7a739d19b12ade12fe015e56a65ada9959",
+      "size": 27953
     },
     "assets/sprites/monsters/374_s1_front.png": {
-      "sha256": "71a65d775cca064f08125de861699a136b903c22d0b603558b29fa7213a44cad",
-      "size": 51178
+      "sha256": "896d124d066e95889784ccad9005415db623c8d7bc9708267e357369a581145b",
+      "size": 32172
     },
     "assets/sprites/monsters/374_s2_front.png": {
-      "sha256": "650c88d14a2fc8bedc748e070facc1334b9e4edf5e71fcc81615245baa1e2178",
-      "size": 56848
+      "sha256": "4d16278c6fe2936715a93da59142f0425fe46804227d5195c437b9e75a7165b0",
+      "size": 27504
     },
     "assets/sprites/monsters/375_s1_front.png": {
-      "sha256": "bdda5fc3900057f9e27cc58e7d8039027c6088409116a5a1e5e511adbef241df",
-      "size": 33454
+      "sha256": "201af3c785cc9ccef49f2268e3702fc14783d807ee758bdddd76007355df7702",
+      "size": 22271
     },
     "assets/sprites/monsters/375_s2_front.png": {
-      "sha256": "ec71a31b05f828554e579714ffbfadf7bb5e1f897eda948384c6f10a956ade80",
-      "size": 40967
+      "sha256": "1a46d3691dde8d8d8f4f81de5d65faf74734adc5d0ecd2535559442de270fd56",
+      "size": 29532
     },
     "assets/sprites/monsters/376_s1_front.png": {
-      "sha256": "6168f8c6f9dabf8feac4fc8947ec870c5c4b0639a9e701d95d61431db4dd36af",
-      "size": 27553
+      "sha256": "877f3e1a5a5dd9abe9f0ea7a18b3bef7c230b56a6d54d6ac8508b86cfc597efd",
+      "size": 24044
     },
     "assets/sprites/monsters/376_s2_front.png": {
-      "sha256": "e2d20e4c9a1a3f0512596b01be6b3f62481785397d2d2707fcae639dce47910c",
-      "size": 43872
+      "sha256": "4b15659362c0acbf8bbe8494f50be6181f54bd7ac0a626b3715a71f3de056a3e",
+      "size": 35291
     },
     "assets/sprites/monsters/377_s1_front.png": {
-      "sha256": "8e8312b32ea3043d0d2d4903cd2d28346379794d4329ee4e1957fa36d2ccfe99",
-      "size": 21661
+      "sha256": "29ffbd04fd9a8ff9f76349f77ecb868c94d8730bc0dce8d8c22bad1306562f51",
+      "size": 17778
     },
     "assets/sprites/monsters/377_s2_front.png": {
-      "sha256": "300f8a1fcfc484a7ff229caf41e57be59d5c89bc7db9f5e083a76f119126d2bc",
-      "size": 46593
+      "sha256": "e1cd95538f48c496076de7ee47452af191e54c7e0425e3c2996da5d28411d233",
+      "size": 29875
     },
     "assets/sprites/monsters/377_s3_front.png": {
-      "sha256": "8c393fe2b22d40a9a9f129cb0fd6f886a8f0c27ff095d3e6789ce4ad9cdbdd6f",
-      "size": 50384
+      "sha256": "c685e234b445cbe5c342de61027f499fc21afa61dc582fb6956da1a026222e33",
+      "size": 36842
     },
     "assets/sprites/monsters/378_s1_front.png": {
-      "sha256": "8c1892e0fa1f2ef308767c66c9c8e2b51b5937cd2e76bb2fd3995f825e2a0cdd",
-      "size": 21925
+      "sha256": "bc8db9d659e501d7b439770ad17d42ef3fe92e021f0ef55aa5fdf8f150b23037",
+      "size": 21141
     },
     "assets/sprites/monsters/378_s2_front.png": {
-      "sha256": "12f6eb723e94feba573c73b23d875bbd394966e932ca7037740c9a1d53c57e13",
-      "size": 41023
+      "sha256": "6e94ed67ff9c9aa45fd0934b60313ea58a877ce7fee24edff82fc8d332491e82",
+      "size": 32617
     },
     "assets/sprites/monsters/379_s1_front.png": {
-      "sha256": "922fce2a64bf8a4d73dc4dceacc79ab8c5cd3e7a9e6cd43283e6b74e75be7689",
-      "size": 23654
+      "sha256": "9f22410742afbb32d7e49eaf0412263fb7fa85b2a17297816b3b78581d6089a6",
+      "size": 25222
     },
     "assets/sprites/monsters/379_s2_front.png": {
-      "sha256": "0cad6af669750ab1ad4aa3c0bee8cdc457d61889505373068f1f7beb0704b95a",
-      "size": 38365
+      "sha256": "93726568e72f8e42c13f39e903a68df05e06686d233c8566002d4d68468d7a91",
+      "size": 31944
     },
     "assets/sprites/monsters/379_s3_front.png": {
-      "sha256": "f17b6e65a8048df4cc3b546c6ad95c42e70957801585dc6f407e98a9bef61723",
-      "size": 52421
+      "sha256": "8e3450234483ab6746f6760b0d95722443b2226d7ca3544f41aaafe24e4faf0c",
+      "size": 45174
     },
     "assets/sprites/monsters/380_s1_front.png": {
-      "sha256": "96ed48110407c6a6ca0e3011b9b93920903701745e8a5b23530c8efb37a555c6",
-      "size": 18960
+      "sha256": "fcdf6a50cdb884d1cafbef0de08da58cf31785b8d2fc6a6d0de0ef3a8f637bcc",
+      "size": 23487
     },
     "assets/sprites/monsters/380_s2_front.png": {
-      "sha256": "b722e15c2b20d0f3a8bd4247e34bbfdbd260890d4ed5ede9b4c3dbda2b78adf9",
-      "size": 40824
+      "sha256": "2e37f9d4c77eca828ee27c360fd51e52b3ea53adc1b6708dc6b30c0537fe72e1",
+      "size": 28379
     },
     "assets/sprites/monsters/380_s3_front.png": {
-      "sha256": "5092a7e5241453ff675eb427e4324b351286a5e56bed717eb0c49cf9f4b2a711",
-      "size": 51336
+      "sha256": "dcea6d3ebf7752fc408474f67d6a4339d8847ef216ce9f550d9f341abf10c644",
+      "size": 41654
     },
     "assets/sprites/monsters/381_s1_front.png": {
-      "sha256": "a0aab08e4a6191bf3db87e95084481884f49bd8409cfce4dc068d8576922ff0a",
-      "size": 19272
+      "sha256": "580896190f70bd605c9b4efa948fb5441599874616b43ca16de0217827a09a40",
+      "size": 20578
     },
     "assets/sprites/monsters/381_s2_front.png": {
-      "sha256": "41cdff2e95553f8afc7c3eebbfc8729550fd889fbc741f02bf4b42c863c02fb5",
-      "size": 40165
+      "sha256": "074a961295ac5c875fa9423cdf4b1409647a08b43c783799a4e6760ce2504d8a",
+      "size": 29195
     },
     "assets/sprites/monsters/381_s3_front.png": {
-      "sha256": "7dbe7b042e009eb566dc25f7293df3b98c37109a24439839a0650011d014b7b5",
-      "size": 54484
+      "sha256": "d3a6da511384b97d22a927fd2c7bb82c9df856558324a977b2b833635f236e68",
+      "size": 37886
     },
     "assets/sprites/monsters/382_s1_front.png": {
-      "sha256": "86796c6188fce2a00480cdb01220016118ab40ae8ffbe6abf2bba415721ab560",
-      "size": 20209
+      "sha256": "c2a76dd1864ba148329476868e4ef17ee58b19af0a4290c54d2afe40e67bef3d",
+      "size": 22294
     },
     "assets/sprites/monsters/382_s2_front.png": {
-      "sha256": "629819f2812b4a710666235cb18774ab9c2f15e6234c814eee9d0c402a344ff6",
-      "size": 48408
+      "sha256": "2bbb3ff7224040880dffbe5251fb1a5e2ad717ccaa1d937b85d2d2e2fb41cc62",
+      "size": 32736
     },
     "assets/sprites/monsters/382_s3_front.png": {
-      "sha256": "4d9a52460d04034f21b28afb9bff884e9365a919654d9308b7256c93113d7efa",
-      "size": 58138
+      "sha256": "340322b8d84517465261896c2fa307de8f11eb893128e400b7ecf9809290769b",
+      "size": 40039
     },
     "assets/sprites/monsters/383_s1_front.png": {
-      "sha256": "3d953b53cd290bdec1ed9acad9a3d49b29e5bdc1ccf9904957032f4f4b61aa65",
-      "size": 18964
+      "sha256": "f3803dba7ca5c0d2bcd9c2f65e9a7d1d5dbfbe46dd92b6d5b924d6ddbdd765f2",
+      "size": 22365
     },
     "assets/sprites/monsters/383_s2_front.png": {
-      "sha256": "d233f20befac7fa4009b05cfe3184bf652f47736b35dfd930d62b37748330828",
-      "size": 50808
+      "sha256": "d298416419b7a9ce6e35d312ef87fd57bab70a7cca273b3d3fcc31b70b064896",
+      "size": 34777
     },
     "assets/sprites/monsters/383_s3_front.png": {
-      "sha256": "e5a950cb6b8b1aca86f4141638cfaf00725320ff1fa6cb252a616b3990aaa9bf",
-      "size": 62022
+      "sha256": "a6974bd1e511db6a5ea97c85ea7bc956821e69accacd9c68c3aef4c4c97ec9c8",
+      "size": 41771
     },
     "assets/sprites/monsters/384_s1_front.png": {
-      "sha256": "57d247ac5153200ade21a56784edfab743497e23b15c090b79ecdd8603879f44",
-      "size": 38968
+      "sha256": "7691cca5604ac291a2099b94eefba07d303d755c1c04f9afb809a1c37061a8c7",
+      "size": 25798
     },
     "assets/sprites/monsters/384_s2_front.png": {
-      "sha256": "b5dfbf2b09c9ca4ab42f9de5e5a3ffa4e77620ecb4a49c497e56937e3d9ba439",
-      "size": 45070
+      "sha256": "98c6557abb967bd132645a33e018d0e86332cdfae1a80d820049a8c86e3086fb",
+      "size": 39594
     },
     "assets/sprites/monsters/384_s3_front.png": {
-      "sha256": "a927bb35c07291130f1e891923983fb7be0c5c2c594bf9aa10dd62f68413f388",
-      "size": 62152
+      "sha256": "0a79559c8a25d4789bf44c34dcdb9173fe00f39187177df4d1faa5aacb787b64",
+      "size": 43957
     },
     "assets/sprites/monsters/385_s1_front.png": {
-      "sha256": "22ef57bb600c91488be3bd5a62f50dbff3f359ca2442c09b86986688b776cfb3",
-      "size": 37880
+      "sha256": "d21739b8b9c01275db5c2b8351ba1c413b7242b8751eb691754c83be30a1dbd0",
+      "size": 18578
     },
     "assets/sprites/monsters/385_s2_front.png": {
-      "sha256": "3d8af567b2015922c1e4d4df18ac657b7df57c9a91da85b0520c80d67c8981b0",
-      "size": 49204
+      "sha256": "bd1e3c8c88f9e18dace9914ae828577ff64d1dec7679176cddcbb4d62a644b47",
+      "size": 29877
     },
     "assets/sprites/monsters/385_s3_front.png": {
-      "sha256": "442197d7b9a7aa23e4087de7dc6131672ebc49ead2bdff1cf36921e5549c90ed",
-      "size": 45437
+      "sha256": "4eec95f93cb40920dbcd9839a924a8370f67613987cba5957315ac69d0cc5c54",
+      "size": 28844
     },
     "assets/sprites/monsters/386_s1_front.png": {
-      "sha256": "3d29c9a4e39f04780b1f5e761aafa06a73337c5a5a9615f3aa7db7152aee41ed",
-      "size": 36944
+      "sha256": "3afcc5444d476e8c59085b2b724829a3106d5b8b9b4930a1e42b84e3dcdb01b2",
+      "size": 24684
     },
     "assets/sprites/monsters/386_s2_front.png": {
-      "sha256": "010ab6fc869fae88d02146618f3e9b3988a43b61d91b49e00445451c16ea2a48",
-      "size": 40072
+      "sha256": "72978f750f8e76e921534edc315d9a57de516fa253b33b0f8e3a08410fac450b",
+      "size": 29324
     },
     "assets/sprites/monsters/386_s3_front.png": {
-      "sha256": "e26c89911becdebbef906a2f348900ae8cc9f7ab3545e699bd436342be1162fd",
-      "size": 42339
+      "sha256": "6ff38c3e17e836eae366c003797b475052e72943d3142b17fe0b4a9264295e20",
+      "size": 35839
     },
     "assets/sprites/monsters/387_s1_front.png": {
-      "sha256": "1f19f8af80e45ad6a50a90435b5f1e3247f792fb8ceae855319058195ea55534",
-      "size": 25636
+      "sha256": "bebf2bca8a6a49ec44a98619d83000c316faa35933b8158da0d5bb63b1b2d5c0",
+      "size": 20530
     },
     "assets/sprites/monsters/387_s2_front.png": {
-      "sha256": "febe330df3000d2b4f4e16a7b4e8768c9ca7cb5286583bb3d15e8b803df8b922",
-      "size": 30979
+      "sha256": "a28ccd9c70b1f5e4324e525a9dc92fb9eefd600a13625cd635ca5a80cccca608",
+      "size": 23921
     },
     "assets/sprites/monsters/387_s3_front.png": {
-      "sha256": "ea634dac847aad4753be30b79d6b3cee0f4d83d49a36bfbd087dd4932adb2bdb",
-      "size": 34100
+      "sha256": "029ed483445d33a018bb5fcb2702cf6aa7d5896d5d879d2f0cc3100b5b12d4bb",
+      "size": 24791
     },
     "assets/sprites/monsters/388_s1_front.png": {
       "sha256": "80455bf0a8972d995a0a77bad89a7fc19a67ab630efca368f5a2431015a7c4d6",
@@ -6046,152 +6046,152 @@
       "size": 37706
     },
     "assets/sprites/monsters/396_s1_front.png": {
-      "sha256": "dc976206bee0c15f1002ef63538be68c5a87f46967e4a0d7f51d7e3a4d2c0805",
-      "size": 49682
+      "sha256": "81f3eae004da6dd12c8297fe703a7a2817ee738f9c0292805f6cbc6228fd1c01",
+      "size": 24618
     },
     "assets/sprites/monsters/396_s2_front.png": {
-      "sha256": "a0bc819ac623924dc7d8c287cd7486b34cf44976d80851387e4de7e8f8cf74d4",
-      "size": 44762
+      "sha256": "85ff4828c380a74ad5b5312decc17d081b55a5adb07ac92ec7acf88d3b200612",
+      "size": 23198
     },
     "assets/sprites/monsters/397_s1_front.png": {
-      "sha256": "860fe546020dac7dea10c2620d881c0ca7e1aa320c925dd79bf3b2ded39210af",
-      "size": 41189
+      "sha256": "0d5939fec7aa9a56ee054fd72d1c22418263a49fc9fcd30ee06dee4eff928665",
+      "size": 14990
     },
     "assets/sprites/monsters/397_s2_front.png": {
-      "sha256": "2000872e407f008be19e4c07ad22cfbc817672abd6509bbba9630a1bd32bd427",
-      "size": 44172
+      "sha256": "eb0e52327955f2acede6e05c10219ffa7695b0d4eba9adf2da2885074a6e5a19",
+      "size": 25421
     },
     "assets/sprites/monsters/398_s1_front.png": {
-      "sha256": "18c14871406db2f2c791532e8055c438b1f5069e78cc9e34a254214b8edf4fcb",
-      "size": 46414
+      "sha256": "df8b2284c9f3740f3f79123b1e52b466706e243f041cf80f6c327a3d27cbbb00",
+      "size": 16922
     },
     "assets/sprites/monsters/398_s2_front.png": {
-      "sha256": "8134ccbfdc5f74598b27b9384a33f77591b31d174946accd15a9dc850c56cbfd",
-      "size": 46492
+      "sha256": "25b72b624ed0da90ea8613e2d9bc653c33a208a8f09daf7fa2961aaf3984d11d",
+      "size": 27033
     },
     "assets/sprites/monsters/399_s1_front.png": {
-      "sha256": "a0c796e8a82768ac78531aee38f37426b92e21a5db868519a3e493938de2d9f6",
-      "size": 26715
+      "sha256": "0e8cf32fa0717528b9707bd5d6d372b15f9d0130740d90abbc7caf60a0c9a681",
+      "size": 14173
     },
     "assets/sprites/monsters/399_s2_front.png": {
-      "sha256": "2bceb7e143d85217475b6c3a25e149003318b6379ce42133e7534eb79ed4e0bb",
-      "size": 40754
+      "sha256": "a73d60a8f89aa53bfefb15c7f0cfcddebf54bc8d5652fbcae4de67c1b5041908",
+      "size": 12914
     },
     "assets/sprites/monsters/399_s3_front.png": {
-      "sha256": "0a9f34f86a39f65ff62d86ff00c192e419be3f8b3cc4d90ca23182e36f29523b",
-      "size": 46087
+      "sha256": "3ab5a8f196fab343363b5e0f06898d8f11263e8461c7cb74ce603b8e62e83e63",
+      "size": 29790
     },
     "assets/sprites/monsters/400_s1_front.png": {
-      "sha256": "8b7b3fa7e37e95e61b615efd3174ee1d1da85d4effe92bc2fd57375acaa6499c",
-      "size": 39551
+      "sha256": "f1c0c5346dbb7e527776ec3b94b74f348499a43077838b200a6084cd79d9a5ee",
+      "size": 19828
     },
     "assets/sprites/monsters/400_s2_front.png": {
-      "sha256": "5b81c921fab5dfc06dd7bd2af77f1e56fa91ef99e70f100764857456c5f63f6f",
-      "size": 59671
+      "sha256": "12a4ead41a73e2f78bdd605325756e33745ad716690ce728a50d701425b6c60b",
+      "size": 27385
     },
     "assets/sprites/monsters/401_s1_front.png": {
-      "sha256": "71ad379b84c867d6bbb014009adea64710b0fd9de207c7fd7735a30f2a99965f",
-      "size": 42728
+      "sha256": "59d1fb9dd60652364922509c13157643336f1374002d5198cafe347577b8d0bb",
+      "size": 25213
     },
     "assets/sprites/monsters/401_s2_front.png": {
-      "sha256": "6739b9336e2b44ebd08e613febf6e727485ee2948533797c3580d88896044abe",
-      "size": 47235
+      "sha256": "ff9a4a6aca05a71bb9974332300e0ff5cffe94eb0e2a86eeb2e45a0e0f4c5b55",
+      "size": 27333
     },
     "assets/sprites/monsters/402_s1_front.png": {
-      "sha256": "9db8dc9655bbcc750532533bd4268148f3e0f8c81abfb3dfcd3fcba5a9fa8002",
-      "size": 36903
+      "sha256": "bc985f754b4ba57d5f98fd48c8394283471d7e3993b12e9de326144df4517e45",
+      "size": 16924
     },
     "assets/sprites/monsters/402_s2_front.png": {
-      "sha256": "5268f479708cb5d8690a504718d93bf5e84886460e9f913382b5306d1c96cc74",
-      "size": 51118
+      "sha256": "205925115fea9907b33ff17aa9402864a77fdc645ddc5d77bf027e275c69c640",
+      "size": 25714
     },
     "assets/sprites/monsters/402_s3_front.png": {
-      "sha256": "ede9a47e047e6e98995d591ca3fffc5de45b2ecf837d513a73d6fce92820ea41",
-      "size": 53351
+      "sha256": "ee56a40677aa6a7c213811a976bb999650d711b4de2adc4d07cc1d5b0db24c60",
+      "size": 29660
     },
     "assets/sprites/monsters/403_s1_front.png": {
-      "sha256": "597c677ea584cac7f89fbd10f6277b32a8b1603dccaf141157308f7bc1e59136",
-      "size": 37067
+      "sha256": "de45e7b48573ae08b1e7b4cabdfd0e4bdbb2a573558489251784793f84d3c6d5",
+      "size": 22744
     },
     "assets/sprites/monsters/403_s2_front.png": {
-      "sha256": "2b0662c72d7254897e23dd3c503872915af0aba83cf15cc4f69261f907d87d9b",
-      "size": 52539
+      "sha256": "78779264e5019b44ff3387d81db4ae1ed4c831b46e1ecba1b133db7a8548393c",
+      "size": 28823
     },
     "assets/sprites/monsters/403_s3_front.png": {
-      "sha256": "f5700beccdcc29ef567066d8eeab9708664d881f478d68e41f5e1c0e7bf6c27c",
-      "size": 46463
+      "sha256": "6e29360c78763c894e68b372dbae9d58981d3fa559d56bc3d82e742fdc93850f",
+      "size": 34122
     },
     "assets/sprites/monsters/404_s1_front.png": {
-      "sha256": "33f2ff7eea2fafb027031e96d6d027f457a5a2c469669210e1eb2b347e558248",
-      "size": 42034
+      "sha256": "ef51c73c2aecf82e3cfa4dfe5135770b329ae5165ae1a4c3d4b44e2882b5ef53",
+      "size": 20086
     },
     "assets/sprites/monsters/404_s2_front.png": {
-      "sha256": "6a6f3639b225aa13f71a3d02ff850deba12d5316cdeb6caca059f9644ada598a",
-      "size": 42738
+      "sha256": "4ec9af8ae4c5e6f23c7a4fa78a01cdad6338b3cb83d13b74be9e72576d63221a",
+      "size": 25504
     },
     "assets/sprites/monsters/404_s3_front.png": {
-      "sha256": "5cc16fd2e913f57cbdf2b1dcc015e3eabf517c8ee5c6a1aeadcaab479de29167",
-      "size": 35335
+      "sha256": "889b4eb6cc5698af8bbc7da4687f92165eb7aee33ac69782a428aafb2f2caeeb",
+      "size": 26702
     },
     "assets/sprites/monsters/405_s1_front.png": {
-      "sha256": "7f044e074bc368f7bff118c33da47931b251a0ec3828466ded14b4ebcd8d8078",
-      "size": 44389
+      "sha256": "4d20fcd78e3363784000882bccf33d8a2552ebb2e47ba64928589f31c10bc903",
+      "size": 19589
     },
     "assets/sprites/monsters/405_s2_front.png": {
-      "sha256": "b2ca4728d153a6e342c8861569a36f5db66454e7ef66924faf1694a0365eeab5",
-      "size": 46365
+      "sha256": "dcffd0d8ba49c8eb3f066e94d5cf1a401061bacc1676af8a9d3f80e4193ff426",
+      "size": 21702
     },
     "assets/sprites/monsters/405_s3_front.png": {
-      "sha256": "e00182d256d28d62a6890de3e0ccc2bf1230807a1b69b5ee5f1d5b9448ab41a4",
-      "size": 37530
+      "sha256": "950ed0252ac73045abfb317d0745665801095a20b7c8cc1f6b7538f91ebfb650",
+      "size": 26142
     },
     "assets/sprites/monsters/406_s1_front.png": {
-      "sha256": "a90ce910dd90ea5d5bb7cb3edfcf78ad8d73f3518abf1d7b6f2d19c819e1813e",
-      "size": 38969
+      "sha256": "0ff9dc3f4eb828abbfc45cab2f33f208a6ef53f2b0b19b9083802c3d33a85c9d",
+      "size": 15997
     },
     "assets/sprites/monsters/406_s2_front.png": {
-      "sha256": "0879a2f190b2ea36aa7cd2a81d6ccfa73c45e171a16d5ac914f92354030afa94",
-      "size": 53160
+      "sha256": "98c0498d3163352a3b352025bc1fc82bbcb29437181f5ea40ada3c8d9c679247",
+      "size": 27830
     },
     "assets/sprites/monsters/406_s3_front.png": {
-      "sha256": "c76d296386469ce70dd12d88a8a080f825f9c568d1d0d339945d668f6fc3d917",
-      "size": 54519
+      "sha256": "e8a74ed71791a3533f90320c04af1b83a0940c9f1751ece6102a47cf62267c79",
+      "size": 28640
     },
     "assets/sprites/monsters/407_s1_front.png": {
-      "sha256": "1553dfcde7696d05d5a1fa24b1a639f9b5088b8cdedffb4c8b9930a6cdfd6bc2",
-      "size": 34262
+      "sha256": "be057367c931f4d83019dce1e8d99fcb9e9ae81178ba7b25962d5133c618b0ab",
+      "size": 21286
     },
     "assets/sprites/monsters/407_s2_front.png": {
-      "sha256": "34cfe9cdd029368ded9c7c5d8a38687136b101533df70828f5b73c3d27b2e62b",
-      "size": 41246
+      "sha256": "7f3cc438f8dd203fac2d9d29ed623d8141dba15220fdc5a3725c75a5b24c4453",
+      "size": 27472
     },
     "assets/sprites/monsters/407_s3_front.png": {
-      "sha256": "ae1b409668789cd9e9d4bcf71c244fe49b7b0f40089b129bceb8c05cef46c175",
-      "size": 44070
+      "sha256": "43a0b19f525f8ce38e3e38cb6b51fd7aae6a7e8f033e69bd556e7c83aee09b32",
+      "size": 40945
     },
     "assets/sprites/monsters/408_s1_front.png": {
-      "sha256": "f3ac2e731628d392e5a3c43383b760907e2edc8d0a2853a2f124f0a96f3c4c55",
-      "size": 37188
+      "sha256": "67f7d682219bd9c1043b6df6a7048e9db4cd8f124802becbe8fe29731c66bdb8",
+      "size": 18017
     },
     "assets/sprites/monsters/408_s2_front.png": {
-      "sha256": "8566923dc18c4b9b978d0c95a293da08a39ab64a5a0668077b09710b85c3f8d0",
-      "size": 41114
+      "sha256": "e6cb73c93c0e6f33d2e80ab40aed76bf9f861e26b4d846fb14ff5afe181b8cd6",
+      "size": 20686
     },
     "assets/sprites/monsters/408_s3_front.png": {
-      "sha256": "d98e256ed161d97d444d30709f4348382a62261b0ad73c327212909643d8f1e4",
-      "size": 45536
+      "sha256": "8dae159864f54b6dab4e4c3be6c30acd26ae6f2a01d1db0af5a4b00ccb0f2f0b",
+      "size": 32236
     },
     "assets/sprites/monsters/409_s1_front.png": {
-      "sha256": "0390ed2302aa716a16eb3b9ce751a20648f9cf99a8c32fcf3f30726042c40389",
-      "size": 33424
+      "sha256": "888a499a4184e47c2e6ff126528719d7f9474031bdac750dc933d9f4b3bb9bcf",
+      "size": 15871
     },
     "assets/sprites/monsters/409_s2_front.png": {
-      "sha256": "b63c983f501ca47293c4b2dd7cbda56d16269f16f1c9b98f4d99bce7471d51b7",
-      "size": 42832
+      "sha256": "d9ff883aedf4baf7ad552e02d72e159e228215adb87b343edd5d9370829099af",
+      "size": 25525
     },
     "assets/sprites/monsters/409_s3_front.png": {
-      "sha256": "52b3ec1d48754599ae17d2aaf83850bc9e5b1f59a50ba0cdc7f943b183d37350",
-      "size": 46474
+      "sha256": "053c49cfd725aa60b8b89e6dd30b97cc4265a2b4c6f12339817a77d86a6e4e45",
+      "size": 26429
     },
     "data/abilities.json": {
       "sha256": "c825abfd7829485ade299a5b7c9eb377e69d0d4efbf020f349b82ccde777b5f6",
@@ -6462,7 +6462,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "0c0affb095700b73423a836b586b28ccf5d331e6d5e7b1c120d69a1f1a4cf6ec",
+      "sha256": "7974decd8187fb7c4ac8dadf49c51336ed9ccaf95f2d053fa16dda2d29bfb174",
       "size": 23252
     },
     "manifest.json": {
