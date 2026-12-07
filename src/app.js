@@ -57,7 +57,7 @@ import {
   TradeRoomClient, packMonsterForTrade, unpackTradedMonster,
   ensureOriginUid, validateTradeOffer, validateIncomingTrade, recordSentOriginUid, unrecordSentOriginUid,
 } from './engine/tradeSystem.js';
-import { SoundEngine } from './audio/soundEngine.js';
+import { SoundEngine } from './audio/soundEngine.js?v=1.16.12';
 import { OverworldRenderer, getTransparentMonsterCanvas, getPropFootprint } from './render/overworldRenderer.js';
 import { renderBattleArena, preloadBattleArenaBg } from './render/battleArenaRenderer.js';
 import { getBattleIdleCanvas } from './render/battleIdleRenderer.js';
@@ -203,7 +203,7 @@ const ZONE_BGM_MAP = {
 
 function playZoneBgm(zoneId) {
   if (ZONE_BGM_MAP[zoneId]) {
-    app.sound.playBgm(ZONE_BGM_MAP[zoneId]);
+    app.sound.playZoneBgm(zoneId, ZONE_BGM_MAP[zoneId]);
     return;
   }
   const z = app.core.registry.zonesById.get(zoneId);
