@@ -4,7 +4,7 @@
  */
 
 import { SoulboundDataRegistry, DATA_FILES } from './dataLoader.js';
-import { ProgressionEngine, SHINY_BASE_ODDS, MAX_PARTY_SIZE, expRequiredForLevel, rollIsShiny } from './progressionEngine.js';
+import { ProgressionEngine, SHINY_BASE_ODDS, MAX_PARTY_SIZE, expRequiredForLevel, rollIsShiny } from './progressionEngine.js?v=1.16.18';
 import { BattleEngine } from './battleEngine.js';
 import { WorldEngine } from './worldEngine.js?v=1.16.17';
 import { StoryEngine, SAVE_STORAGE_PREFIX } from './storyEngine.js';

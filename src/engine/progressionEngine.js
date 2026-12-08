@@ -439,7 +439,9 @@ export class ProgressionEngine {
 
     for (const rule of candidates) {
       if (monster.level < Number(rule.min_level || 1)) continue;
-      if (rule.time_of_day && rule.time_of_day !== 'Any' && rule.time_of_day !== timeOfDay) continue;
+      // Midnight stays a separate world-clock phase, but also counts as night for evolution.
+      if (rule.time_of_day && rule.time_of_day !== 'Any' && rule.time_of_day !== timeOfDay
+          && !(rule.time_of_day === 'Night' && timeOfDay === 'Midnight')) continue;
 
       if (['level_up', 'level_trust', 'level_day', 'level_night'].includes(rule.trigger_type) && trigger === 'level_up') {
         return rule;

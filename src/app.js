@@ -11,7 +11,7 @@
  *  - 8 Regional Shops (Buy/Sell 40%) & 16-bit Web Audio SoundEngine
  */
 
-import { createSoulboundCore } from './engine/index.js?v=1.16.17';
+import { createSoulboundCore } from './engine/index.js?v=1.16.18';
 import { questBattleIds, questTimeMatches } from './engine/storyEngine.js';
 import { buildNpcDialog, getNpcConversation } from './engine/npcConversations.js';
 import { recordAchievementBattle } from './engine/achievements.js';
@@ -65,7 +65,7 @@ import { PACT_SUMMON_SECONDS, PACT_SUMMON_STAGGER, pactSummonPose, drawPactSummo
 import { BattleVfxEngine } from './render/battleVfxEngine.js?v=1.16.14';
 import { BattleTurnDirector } from './render/battleTurnDirector.js';
 import { playEvolutionCutscene } from './render/evolutionCutscene.js';
-import { PokemonMenuController, formatPlaytime } from './ui/pokemonMenuSystem.js?v=1.16.14';
+import { PokemonMenuController, formatPlaytime } from './ui/pokemonMenuSystem.js?v=1.16.18';
 import { MinimapAndWorldMap } from './ui/worldMapWidget.js?v=1.16.16';
 import { renderBattleHudPlate, renderMoveButton, renderTypeBadges, renderTribeBadge, renderRarityBadge, renderStatusBadge, ELEMENT_META, STATUS_META, escapeHtml } from './ui/uiComponents.js';
 
@@ -271,6 +271,7 @@ async function boot() {
       progression: app.core.progression,
       story: app.core.story,
       getSave: () => app.save,
+      getTimeOfDay: (save) => app.core.world.getTimeOfDay(save?.world?.in_game_minutes ?? 540),
       onTabChange: () => app.sound.playSfx('sfx_ui_select'),
       onSaveChanged: () => { refreshOverworldHud(); },
       onSaveAchievement: (save) => app.core.story.saveToSlot(save, app.activeSaveSlot),
