@@ -72,6 +72,7 @@ export class PokemonMenuController {
     this.progression = deps.progression;
     this.story = deps.story;
     this.getSave = deps.getSave;
+    this.getTimeOfDay = deps.getTimeOfDay || (() => 'Day');
     this.onTabChange = deps.onTabChange || (() => {});
     this.onSaveChanged = deps.onSaveChanged || (() => {});
     this.onSaveAchievement = deps.onSaveAchievement || (() => {});
@@ -696,7 +697,7 @@ export class PokemonMenuController {
       const heldItem = m.held_item_id ? this.registry.itemsById.get(m.held_item_id) : null;
       const caughtZ = m.caught_zone_id ? this.registry.zonesById.get(m.caught_zone_id) : null;
       const evos = (this.registry.evolutionsBySpecies.get(m.species_id) || []).filter((e) => Number(e.from_stage) === Number(m.stage));
-      const readyEvo = this.progression.checkEvolutionReady(m, { trigger: 'level_up', timeOfDay: 'Day', storyFlags: (save.quests && save.quests.story_flags) || {} });
+      const readyEvo = this.progression.checkEvolutionReady(m, { trigger: 'level_up', timeOfDay: this.getTimeOfDay(save), storyFlags: (save.quests && save.quests.story_flags) || {} });
 
       const natStatTxt = nat && nat.boost_stat && nat.nerf_stat
         ? ` (+${nat.boost_stat.toUpperCase()} / -${nat.nerf_stat.toUpperCase()})`
@@ -1685,7 +1686,7 @@ export class PokemonMenuController {
       const idx = Number(evoBtn.dataset.partyEvolve);
       const mon = (save.party || [])[idx];
       if (!mon) return;
-      const rule = this.progression.checkEvolutionReady(mon, { trigger: 'level_up', timeOfDay: 'Day', storyFlags: (save.quests && save.quests.story_flags) || {} });
+      const rule = this.progression.checkEvolutionReady(mon, { trigger: 'level_up', timeOfDay: this.getTimeOfDay(save), storyFlags: (save.quests && save.quests.story_flags) || {} });
       if (rule) {
         if (this.onRequestEvolve) {
           this.onRequestEvolve(mon, rule, null);
@@ -1981,7 +1982,7 @@ export class PokemonMenuController {
         const rule = this.progression.checkEvolutionReady(mon, {
           trigger: 'item',
           itemId,
-          timeOfDay: 'Day',
+          timeOfDay: this.getTimeOfDay(save),
           storyFlags: (save.quests && save.quests.story_flags) || {},
         });
         if (!rule) {

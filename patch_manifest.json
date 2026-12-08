@@ -1,9 +1,9 @@
 {
-  "version": "1.16.17",
-  "buildTime": "2026-12-08T00:08:44Z",
-  "notes": "หอดูดาวจักรกลดาราต้องมีอสูรในทีม Lv.55 ขึ้นไปก่อนเข้าทั้งประตูและวาร์ปจากสารานุกรม ทางออกใช้ได้ตามเดิม",
+  "version": "1.16.18",
+  "buildTime": "2026-12-08T00:49:59Z",
+  "notes": "เมนูวิวัฒนาการอ่านเวลาในเกมจริง ช่วงเที่ยงคืนนับเป็นกลางคืนสำหรับวิวัฒนาการ ไม่เปลี่ยนเลเวลหรือไอเทมที่ต้องใช้",
   "fileCount": 1707,
-  "totalBytes": 112571305,
+  "totalBytes": 112571692,
   "files": {
     "assets/audio/battle/bgm_battle_boss.ogg": {
       "sha256": "1030494fdf5fe9f174ff26a9eefb3703dcbe46131e1b09d12f6e71a885a2ca0a",
@@ -6654,7 +6654,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "3983c9e0e426b7c15d0a6a1ccdddf110fa81c0e6a711e98e6cfc3024d06b818b",
+      "sha256": "5e553fc9ec4830c7a4c2a213ccb2088c47a627e41eb350698689f95310040b69",
       "size": 23254
     },
     "manifest.json": {
@@ -6666,8 +6666,8 @@
       "size": 73317
     },
     "src/app.js": {
-      "sha256": "312821118a98e3cdd8981f2376bb0f7cc212a1d5fbe97aaa40fff8ca5d2b2edf",
-      "size": 351495
+      "sha256": "48a45d09340c7347e865d3d8691246c86f0dcd3eff2bc7e443c5fd732a151746",
+      "size": 351591
     },
     "src/audio/handheldSfx.js": {
       "sha256": "cf56fa9e87ce6bc9e0ac6b0acc235260405cd02b69713ce82247890022324636",
@@ -6710,8 +6710,8 @@
       "size": 4932
     },
     "src/engine/index.js": {
-      "sha256": "2d1dec1e61c5064757213f31b7ef4779cb1fad2ed298594737b541100e5dbb31",
-      "size": 1355
+      "sha256": "74300a3967ac9db6bab2030749eb8542458b5d163b3f1dc2a3ee29c207c233f2",
+      "size": 1365
     },
     "src/engine/lunarEvents.js": {
       "sha256": "14a9af3e9191da2c315eb980cecd134979c47968405dfdb906bdd985ca26f1df",
@@ -6722,8 +6722,8 @@
       "size": 1378
     },
     "src/engine/progressionEngine.js": {
-      "sha256": "388090d4816ebada1e3d92e67d8d53c792ad95943054c819c6d8e74008c7e584",
-      "size": 44506
+      "sha256": "8e3d84b7eb3974645d5a5784b4cf9f91ee2f9eb785ccfb789181992abc75b4c0",
+      "size": 44673
     },
     "src/engine/pvpSystem.js": {
       "sha256": "70f8a01071d72139e484ce0dc4834da147e69f491ff3a302ad94cadb342e9879",
@@ -6822,8 +6822,8 @@
       "size": 30104
     },
     "src/ui/pokemonMenuSystem.js": {
-      "sha256": "c506bdf62dbc7ef6e876d23e869fe71220b7b2dbb1c0bc6b3e63565572675471",
-      "size": 161161
+      "sha256": "f5c47a29b08bf6c0fbcc0f05bca219d58fe76e1dda715d1a5237319efb571f3c",
+      "size": 161275
     },
     "src/ui/uiComponents.js": {
       "sha256": "eaa93a219e946b50e618b796d7614e815b49857d0d60302654550fa267ad2847",
