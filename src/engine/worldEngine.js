@@ -400,6 +400,11 @@ export class WorldEngine {
       return { allowed: true };
     }
 
+    // Always let players leave the observatory, even if they changed teams inside.
+    if (targetZoneId === 'zone_monolith_3_spire' && saveState?.world?.current_zone_id === 'zone_astral_observatory') {
+      return { allowed: true };
+    }
+
     // Act 2 Climax: Monolith III Spire (Lv.26-33)
     if (targetZoneId === 'zone_monolith_3_spire') {
       const champsDone = Boolean(flags.champ_valen_defeated && flags.champ_aurelia_defeated && flags.champ_sylva_defeated);
@@ -461,6 +466,15 @@ export class WorldEngine {
         };
       }
       return { allowed: true };
+    }
+
+    if (targetZoneId === 'zone_astral_observatory' && maxPartyLv < z.min_level) {
+      return {
+        allowed: false,
+        title: `🔒 หอดูดาวจักรกลดารา: ต้องมีอสูร Lv.${z.min_level} ขึ้นไป`,
+        reason: `ต้องมีอสูรอย่างน้อย 1 ตัวในทีมที่มี Lv.${z.min_level} ขึ้นไปก่อนเข้าหอดูดาว (ระดับสูงสุดในทีมตอนนี้ Lv.${maxPartyLv})`,
+        minLevel: z.min_level,
+      };
     }
 
     // Act 5 Endgame Port, Uncharted Wilds, Safari Isle, Rift Depths & Midnight Moon Tower

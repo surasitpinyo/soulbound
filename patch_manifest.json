@@ -1,9 +1,9 @@
 {
-  "version": "1.16.16",
-  "buildTime": "2026-12-07T23:57:30Z",
-  "notes": "ปรับจุดลงวาร์ป 7 จุด ทิศผังโลกซิลเวอร์–ป่าศักดิ์สิทธิ์ และข้อความนำทางเมื่อยังเข้าไม่ได้ ไม่เปลี่ยนเส้นเชื่อม",
+  "version": "1.16.17",
+  "buildTime": "2026-12-08T00:08:44Z",
+  "notes": "หอดูดาวจักรกลดาราต้องมีอสูรในทีม Lv.55 ขึ้นไปก่อนเข้าทั้งประตูและวาร์ปจากสารานุกรม ทางออกใช้ได้ตามเดิม",
   "fileCount": 1707,
-  "totalBytes": 112570152,
+  "totalBytes": 112571305,
   "files": {
     "assets/audio/battle/bgm_battle_boss.ogg": {
       "sha256": "1030494fdf5fe9f174ff26a9eefb3703dcbe46131e1b09d12f6e71a885a2ca0a",
@@ -6654,7 +6654,7 @@
       "size": 42936
     },
     "index.html": {
-      "sha256": "ce741572b7a61319804345cd6191985b2982ea83583e0667674fd71275760d74",
+      "sha256": "3983c9e0e426b7c15d0a6a1ccdddf110fa81c0e6a711e98e6cfc3024d06b818b",
       "size": 23254
     },
     "manifest.json": {
@@ -6666,8 +6666,8 @@
       "size": 73317
     },
     "src/app.js": {
-      "sha256": "2cbe80e3994fd8722db712f8bda6ebb24fa267afc08209d3df0da37beacec8c2",
-      "size": 351193
+      "sha256": "312821118a98e3cdd8981f2376bb0f7cc212a1d5fbe97aaa40fff8ca5d2b2edf",
+      "size": 351495
     },
     "src/audio/handheldSfx.js": {
       "sha256": "cf56fa9e87ce6bc9e0ac6b0acc235260405cd02b69713ce82247890022324636",
@@ -6710,8 +6710,8 @@
       "size": 4932
     },
     "src/engine/index.js": {
-      "sha256": "14ca2b953c7f7e6056453decbc409c28fe028e4655fbe1c3109524c03d583533",
-      "size": 1345
+      "sha256": "2d1dec1e61c5064757213f31b7ef4779cb1fad2ed298594737b541100e5dbb31",
+      "size": 1355
     },
     "src/engine/lunarEvents.js": {
       "sha256": "14a9af3e9191da2c315eb980cecd134979c47968405dfdb906bdd985ca26f1df",
@@ -6770,8 +6770,8 @@
       "size": 5779
     },
     "src/engine/worldEngine.js": {
-      "sha256": "1b987da34e8b4e6d0aaacde3df8b6e5ef90f5ca59942c47b2b9b3b6687e470fd",
-      "size": 33917
+      "sha256": "40046ac8190ea432eea9fcddc34634ff2dfe1c0c9c2a412dc7ce47141532ccc6",
+      "size": 34758
     },
     "src/render/battleArenaRenderer.js": {
       "sha256": "dca8bf4cf35f38f48a85bd3a549b81ffa949eb19d298bf113d76e758ad5f61c2",

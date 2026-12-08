@@ -11,7 +11,7 @@
  *  - 8 Regional Shops (Buy/Sell 40%) & 16-bit Web Audio SoundEngine
  */
 
-import { createSoulboundCore } from './engine/index.js';
+import { createSoulboundCore } from './engine/index.js?v=1.16.17';
 import { questBattleIds, questTimeMatches } from './engine/storyEngine.js';
 import { buildNpcDialog, getNpcConversation } from './engine/npcConversations.js';
 import { recordAchievementBattle } from './engine/achievements.js';
@@ -315,6 +315,13 @@ async function boot() {
         const zName = z ? z.name_th : target.zoneId;
         closeMenu();
         if (warpNow) {
+          if (target.zoneId === 'zone_astral_observatory') {
+            const access = app.core.world.checkZoneAccess(app.save, target.zoneId);
+            if (!access.allowed) {
+              openOverworldDialog(access.title, access.reason);
+              return;
+            }
+          }
           await transitionToZone(target.zoneId);
           refreshQuestGuideHud();
           showToast(`✈️ วาร์ปมาตามหา ${target.speciesName} ที่ ${zName} แล้ว!`);
